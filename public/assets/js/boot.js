@@ -1,4 +1,11 @@
 (()=>{const cfg=window.__KINEXIS_CFG__||{};
+/** Production-only GA4 (Prompt 4). Non-prod hosts never load the live GA ID.
+ *  Playwright may inject G-TEST* for local assertions — that stays allowed. */
+(function gateProductionGa() {
+  const host = (location.hostname || "").toLowerCase();
+  const ok = host === "kinexisdigital.com" || host === "www.kinexisdigital.com";
+  if (!ok && !/^G-TEST/i.test(String(cfg.ga || ""))) cfg.ga = "";
+})();
 const root = document.documentElement;
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ua = navigator.userAgent || "";
@@ -1283,19 +1290,34 @@ document.addEventListener("submit", async (event) => {
     ? cfg.metaContentNameByForm[metaForm]
     : "";
   data.set("kx_form_path", location.pathname);
-  if (conversion === "preview" || conversion === "audit") {
-    data.set("kx_conversion", conversion);
-    appendAttribution(data);
-  }
+  let landingPage = location.pathname;
+  try {
+    landingPage = (sessionStorage.getItem("kinexis_first_landing") || location.pathname).slice(0, 300);
+  } catch { /* Storage may be blocked — form must still submit. */ }
+  data.set("kx_landing_page", landingPage);
+  try {
+    const readyPerf = typeof form.__kxReadyPerf === "number"
+      ? form.__kxReadyPerf
+      : (typeof window.__KINEXIS_FORM_READY_PERF__ === "number"
+        ? window.__KINEXIS_FORM_READY_PERF__
+        : (typeof performance !== "undefined" ? performance.now() : 0));
+    const elapsed = Math.round((typeof performance !== "undefined" ? performance.now() : readyPerf) - readyPerf);
+    data.set("kx_form_elapsed_ms", String(Number.isFinite(elapsed) ? elapsed : ""));
+  } catch { /* ignore */ }
+  if (conversion === "preview" || conversion === "audit") data.set("kx_conversion", conversion);
+  try { appendAttribution(data); } catch { /* Storage may be blocked. */ }
   const isCountedLead = Boolean(metaContentName) && !String(data.get("request") || "").trim();
   let metaEventId = "";
+  let transactionId = "";
   if (isCountedLead) {
     try { metaEventId = crypto.randomUUID(); } catch { /* unavailable */ }
+    try { transactionId = metaEventId || crypto.randomUUID(); } catch { /* unavailable */ }
     if (metaEventId) {
       data.set("kx_meta_form", metaForm);
       data.set("kx_event_id", metaEventId);
       data.set("kx_form_path", location.pathname);
     }
+    if (transactionId) data.set("kx_transaction_id", transactionId);
   }
   const button = form.querySelector("button[type=submit]");
   button?.classList.add("is-loading");
@@ -1305,6 +1327,7 @@ document.addEventListener("submit", async (event) => {
     const res = await fetch("/api/contact", { method: "POST", headers: { Accept: "application/json" }, body: data });
     const body = await res.json().catch(() => ({}));
     if (res.ok) {
+      const accepted = body.accepted !== false;
       form.reset();
       form.classList.add("is-done");
       if (msg) {
@@ -1329,16 +1352,28 @@ document.addEventListener("submit", async (event) => {
           }
         }
       }
+      // Spam soft-drop: thank-you UI only — no GA4 / Meta / diagnostics.
+      if (!accepted) return;
+      const inquiryType = conversion === "preview" ? "preview"
+        : conversion === "audit" ? "audit"
+        : (metaForm === "intake_form" ? "intake"
+          : (metaForm === "strategy_call" ? "strategy-call" : "contact"));
+      const tradeRaw = String(data.get("trade") || data.get("industry") || "").trim().toLowerCase();
+      const tradeEnum = /^(plumbing|landscaping|roofing|tree|tree-care|hvac|electrical|garage-doors|painting|remodeling)$/.test(tradeRaw)
+        ? tradeRaw : "";
       const leadPayload = {
         form_id: form.getAttribute("name") || form.id || metaForm || "lead",
-        form_name: metaContentName || metaForm || "lead",
         page_path: location.pathname,
-        source: String(data.get("source") || ""),
-        landing_page: String(data.get("landing_page") || location.pathname),
+        source: String(data.get("kx_attr_utm_source") || "direct").slice(0, 100),
+        landing_page: String(data.get("kx_landing_page") || location.pathname).slice(0, 300),
+        method: "form",
+        inquiry_type: inquiryType,
+        ...(tradeEnum ? { trade: tradeEnum } : {}),
+        ...(transactionId ? { transaction_id: transactionId } : {}),
       };
       const formVariant = form.classList.contains("form--slim") ? "slim" : "full";
       if (isCountedLead) {
-        // Canonical GA4 key event for every mapped lead form.
+        // Double-click protection is leadFormsInFlight; transaction_id is for GA correlation only.
         track("generate_lead", leadPayload);
       }
       if (conversion === "preview") {
@@ -1365,7 +1400,11 @@ document.addEventListener("submit", async (event) => {
       return;
     }
     if (res.status === 503) {
-      const lines = [...data.entries()].filter((entry) => entry[0] !== "_gotcha" && typeof entry[1] === "string" && entry[1].trim() !== "").map(([key, value]) => key + ": " + value).join("\n");
+      const lines = [...data.entries()].filter((entry) => {
+        const key = entry[0];
+        if (key === "_gotcha" || key.startsWith("kx_")) return false;
+        return typeof entry[1] === "string" && entry[1].trim() !== "";
+      }).map(([key, value]) => key + ": " + value).join("\n");
       location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(copy.mailSubject) + "&body=" + encodeURIComponent(lines);
       if (msg) {
         msg.replaceChildren();
@@ -1529,6 +1568,24 @@ function appendAttribution(data) {
     }
   }
 }
+
+try {
+  window.__KINEXIS_FORM_READY_PERF__ = typeof performance !== "undefined" ? performance.now() : 0;
+} catch { window.__KINEXIS_FORM_READY_PERF__ = 0; }
+try {
+  if (!sessionStorage.getItem("kinexis_first_landing")) {
+    sessionStorage.setItem("kinexis_first_landing", location.pathname);
+  }
+} catch { /* Storage may be disabled. */ }
+document.addEventListener("focusin", (event) => {
+  const form = event.target instanceof Element ? event.target.closest("form[data-lead]") : null;
+  if (!(form instanceof HTMLFormElement)) return;
+  if (form.dataset.kxReadyPerf) return;
+  form.dataset.kxReadyPerf = "1";
+  try {
+    form.__kxReadyPerf = typeof performance !== "undefined" ? performance.now() : 0;
+  } catch { form.__kxReadyPerf = 0; }
+}, true);
 
 const PENDING_TRACK_KEY = "kinexis_pending_track_v1";
 const QUEUEABLE_GA = new Set(["generate_lead", "purchase", "subscription_created"]);
@@ -1876,22 +1933,13 @@ document.addEventListener("click", (event) => {
   if (!(link instanceof HTMLAnchorElement)) return;
   const href = link.getAttribute("href") || "";
   if (href.startsWith("tel:")) {
-    const leadPayload = {
-      form_id: "phone_tap",
-      form_name: "phone_tap",
-      page_path: location.pathname,
+    // Phone taps are diagnostic only — NOT generate_lead / Meta Lead (Prompt 4).
+    track("phone_tap", {
       link_url: href,
-    };
-    track("generate_lead", leadPayload);
-    track("phone_tap", { link_url: href, page_path: location.pathname, event_role: "diagnostic" });
-    let phoneEventId = "";
-    try { phoneEventId = crypto.randomUUID(); } catch { /* unavailable */ }
-    trackMeta("Lead", {
-      content_name: "phone_tap",
-      form_path: location.pathname,
-      content_category: location.pathname,
-      lang: document.documentElement.lang.toLowerCase().startsWith("es") ? "es" : "en",
-    }, phoneEventId ? { eventID: phoneEventId } : undefined);
+      page_path: location.pathname,
+      event_role: "diagnostic",
+      method: "tel",
+    });
     return;
   }
   if (!cfg.ga || !/^G-[A-Z0-9]+$/.test(cfg.ga)) return;

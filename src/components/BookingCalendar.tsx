@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/lib/site";
 
 const TZ = "America/Chicago";
@@ -109,6 +109,15 @@ export default function BookingCalendar({ copy = BOOKING_EN }: { copy?: BookingC
   const [msg, setMsg] = useState<React.ReactNode>("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const formReadyPerf = useRef<number | null>(null);
+
+  useEffect(() => {
+    try {
+      formReadyPerf.current = typeof performance !== "undefined" ? performance.now() : 0;
+    } catch {
+      formReadyPerf.current = 0;
+    }
+  }, []);
 
   const cells = useMemo(() => {
     const count = new Date(cursor.year, cursor.month + 1, 0).getDate();
@@ -161,6 +170,32 @@ export default function BookingCalendar({ copy = BOOKING_EN }: { copy?: BookingC
     data.set("topic", "strategy-call");
     data.set("date", labelDay(day, copy.dateLocale));
     data.set("time", `${labelTime(time)} Central`);
+    data.set("kx_form_path", location.pathname);
+    let landingPage = location.pathname;
+    let source = "direct";
+    try {
+      landingPage = (sessionStorage.getItem("kinexis_first_landing") || location.pathname).slice(0, 300);
+      const raw = sessionStorage.getItem("kinexis_first_touch_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, string>;
+        if (typeof parsed.utm_source === "string" && parsed.utm_source.trim()) {
+          source = parsed.utm_source.trim().slice(0, 100);
+          data.set("kx_attr_utm_source", source);
+        }
+        for (const key of ["utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "referrer"] as const) {
+          const value = parsed[key];
+          if (typeof value === "string" && value.trim()) data.set(`kx_attr_${key}`, value.trim().slice(0, 300));
+        }
+      }
+    } catch {
+      /* Storage may be blocked. */
+    }
+    data.set("kx_landing_page", landingPage);
+    try {
+      const ready = formReadyPerf.current ?? (typeof performance !== "undefined" ? performance.now() : 0);
+      const elapsed = Math.round((typeof performance !== "undefined" ? performance.now() : ready) - ready);
+      data.set("kx_form_elapsed_ms", String(Number.isFinite(elapsed) ? elapsed : ""));
+    } catch { /* ignore */ }
     const metaForm = form.dataset.metaForm || "";
     let metaEventId = "";
     if (metaForm) {
@@ -176,15 +211,23 @@ export default function BookingCalendar({ copy = BOOKING_EN }: { copy?: BookingC
     setBusy(true);
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { Accept: "application/json" }, body: data });
-      const body = await res.json().catch(() => ({})) as { error?: string };
+      const body = await res.json().catch(() => ({})) as { error?: string; accepted?: boolean };
       if (res.ok) {
+        const accepted = body.accepted !== false;
+        setDone(true);
+        setMsg("");
+        if (!accepted) return;
         window.dispatchEvent(new CustomEvent("kinexis:track", {
           detail: {
             name: "generate_lead",
             params: {
               form_id: metaForm || "strategy-call",
-              form_name: "strategy_call",
               page_path: location.pathname,
+              source,
+              landing_page: landingPage,
+              method: "form",
+              inquiry_type: "strategy-call",
+              ...(metaEventId ? { transaction_id: metaEventId } : {}),
             },
           },
         }));
@@ -194,12 +237,14 @@ export default function BookingCalendar({ copy = BOOKING_EN }: { copy?: BookingC
           if (trackMetaLead) trackMetaLead(pendingMetaLead.form, pendingMetaLead.path, pendingMetaLead.eventId);
           else (window.__KINEXIS_PENDING_META_LEADS__ ??= []).push(pendingMetaLead);
         }
-        setDone(true);
-        setMsg("");
         return;
       }
       if (res.status === 503) {
-        const lines = [...data.entries()].filter((entry): entry is [string, string] => entry[0] !== "_gotcha" && typeof entry[1] === "string" && entry[1].trim() !== "").map(([key, value]) => `${key}: ${value}`).join("\n");
+        const lines = [...data.entries()].filter((entry): entry is [string, string] => {
+          const key = entry[0];
+          if (key === "_gotcha" || key.startsWith("kx_")) return false;
+          return typeof entry[1] === "string" && entry[1].trim() !== "";
+        }).map(([key, value]) => `${key}: ${value}`).join("\n");
         window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Strategy call request")}&body=${encodeURIComponent(lines)}`;
         setMsg(<>{copy.mail} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>);
         return;

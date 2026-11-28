@@ -21,7 +21,7 @@ export const FUNNEL_EVENTS = {
   },
   generate_lead: {
     status: "live",
-    source: "boot.js; canonical GA4 primary conversion for mapped lead forms, strategy-call bookings, and phone taps",
+    source: "boot.js; canonical GA4 primary conversion for mapped lead forms and strategy-call bookings (phone taps are diagnostic only)",
   },
   audit_request: {
     status: "live",
