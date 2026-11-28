@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS } from "@/lib/content";
+import { selectRelatedBlogPosts } from "@/lib/related-blog-posts";
 import { contentMetadata } from "@/lib/seo";
 import { ArticleSchema } from "@/components/JsonLd";
 import { PageHero, Section, CtaBand, Faq } from "@/components/ui";
@@ -54,10 +55,8 @@ export default async function BlogPostPage({ params }: Props) {
     day: "numeric",
   });
 
-  const related = POSTS
-    .filter((p) => p.slug !== post.slug && p.category === post.category)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3);
+  // Ring + trade partner (not newest-only) so older/hold-trade posts still get inlinks.
+  const related = selectRelatedBlogPosts(post, POSTS);
 
   return (
     <>

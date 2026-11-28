@@ -7,6 +7,7 @@ import { getIndustry } from "@/data/industries";
 import { portfolioCardFile, portfolioCardSrcSet, PROJECTS } from "@/data/portfolio";
 import { LIVE_SITES } from "@/data/liveSites";
 import { POSTS } from "@/lib/content";
+import { selectRelatedBlogPosts } from "@/lib/related-blog-posts";
 import { PAGES } from "@/lib/pages";
 import { esPost, esPostForLocale } from "@/i18n/posts-es";
 import { localizedIndustries, localizeIndustry } from "@/i18n/industries-es";
@@ -1013,16 +1014,19 @@ function PostView({ locale, slug, lang }: { locale: Locale; slug: string; lang: 
   const coverImage = spanishBlogImage(post.slug);
   const href = (path: string) => L(locale, path);
   const tx = (text: string) => (locale === "es-ES" ? spainize(text) : text);
-  const related = POSTS
-    .filter((candidate) => candidate.slug !== slug && candidate.category === source.category)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .flatMap((candidate) => {
-      const translated = locale === "es-ES" || locale === "es-419"
-        ? esPostForLocale(candidate.slug, locale)
-        : esPost(candidate.slug);
-      return translated ? [{ candidate, translated }] : [];
-    })
-    .slice(0, 3);
+  const esPool = POSTS.filter((candidate) => {
+    const translated = locale === "es-ES" || locale === "es-419"
+      ? esPostForLocale(candidate.slug, locale)
+      : esPost(candidate.slug);
+    return Boolean(translated);
+  });
+  // Same ring as EN — do not drop hold-trade posts; partner first when present.
+  const related = selectRelatedBlogPosts(source, esPool).flatMap((candidate) => {
+    const translated = locale === "es-ES" || locale === "es-419"
+      ? esPostForLocale(candidate.slug, locale)
+      : esPost(candidate.slug);
+    return translated ? [{ candidate, translated }] : [];
+  });
   const formattedDate = new Date(source.date).toLocaleDateString(locale === "es-ES" ? "es-ES" : "es-US", {
     year: "numeric",
     month: "long",

@@ -732,3 +732,18 @@ export function industryCostPostPath(slug: string): string {
 export function industryPagesPostPath(slug: string): string {
   return `/blog/${SEO_POST_STEM[slug]?.pages ?? `${slug}-website-pages`}`;
 }
+
+/**
+ * Cost ↔ pages trade partner for related-guide rings.
+ * Uses the SEO stem map when stems differ (e.g. plumber ↔ plumbing), then
+ * falls back to swapping `-website-cost` / `-website-pages`.
+ */
+export function blogTradePartnerSlug(slug: string): string | undefined {
+  for (const pair of Object.values(SEO_POST_STEM)) {
+    if (pair.cost === slug) return pair.pages;
+    if (pair.pages === slug) return pair.cost;
+  }
+  if (slug.endsWith("-website-cost")) return `${slug.slice(0, -"-website-cost".length)}-website-pages`;
+  if (slug.endsWith("-website-pages")) return `${slug.slice(0, -"-website-pages".length)}-website-cost`;
+  return undefined;
+}
