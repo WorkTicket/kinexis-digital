@@ -15,11 +15,11 @@ export const metadata = pageMetadata("portfolio");
 
 const PORTFOLIO_FAQS = [
   {
-    q: "What's the difference between a template site and a custom site?",
-    a: "Both are built for calls and clarity. A template direction is a starting point we customize for your services, colors, and calls to action. If you want something fully unique, share the look you like and we design it into your free homepage preview — no custom-design add-on charge for a standard website.",
+    q: "What's the difference between a template site and a Kinexis site?",
+    a: "Both are built for calls and clarity. A template direction is a starting point we adapt for your services, colors, and calls to action. If you want something fully unique, share the look you like and we design it into your free homepage preview — no separate design add-on charge for a standard website.",
   },
   {
-    q: "Can you build me a fully custom site?",
+    q: "Can you build a site that's fully designed around my business?",
     a: "Yes. Start with any plan, share the direction you want, and we prepare a free homepage preview around that look. As long as it is a website build, professional design is included, not a separate upgrade fee.",
   },
   {
