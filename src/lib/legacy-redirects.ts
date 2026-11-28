@@ -144,6 +144,11 @@ export const LEGACY_REDIRECTS = [
   ...localized("/case-studies/ecommerce-store-growth", "/portfolio"),
   ...localized("/case-studies/saas-platform-growth", "/portfolio"),
   ...localized("/case-studies/dental-practice-local-seo", "/portfolio"),
+  ...localized("/case-studies/premium-ecommerce-brand", "/portfolio"),
+  ...localized("/case-studies/b2b-consulting-firm", "/portfolio"),
+  ...localized("/case-studies/saas-analytics-platform", "/portfolio"),
+  ...localized("/case-studies/fintech-app-startup", "/portfolio"),
+  ...localized("/clients", "/portfolio"),
   // Spanish mirrors have no case-study pages yet — keep locale catch-alls.
   { source: "/es/case-studies/:path*", destination: "/es/portfolio", statusCode: 301 as const },
   { source: "/es-es/case-studies/:path*", destination: "/es/portfolio", statusCode: 301 as const },
