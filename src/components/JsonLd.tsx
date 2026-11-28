@@ -252,7 +252,8 @@ function productEntity(url: string, plan: { slug: string; name: string; tagline:
     description: plan.tagline,
     image: `${SITE.url}${SITE.ogImage}`,
     category: "Website design plan",
-    brand: { "@id": orgId() },
+    // Inline Brand — @id to ProfessionalService tripped GSC "Invalid object type for field brand".
+    brand: { "@type": "Brand", name: SITE.name },
     offers: {
       "@type": "Offer",
       price,
@@ -260,6 +261,15 @@ function productEntity(url: string, plan: { slug: string; name: string; tagline:
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       url,
+      // 30-day money-back on every plan (no shipping — this is a service).
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "US",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 30,
+        refundType: "https://schema.org/FullRefund",
+        url: `${SITE.url}/terms`,
+      },
       ...(monthly ? { priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", unitCode: "MON" } } : {}),
     },
   };
