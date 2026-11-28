@@ -189,8 +189,8 @@ export async function POST(request: Request) {
   const name = String(form.get("name") ?? "").trim();
   const email = String(form.get("email") ?? "").trim();
   const phone = String(form.get("phone") ?? "").trim();
-  const formReadyRaw = String(form.get("kx_form_ready_at") ?? "").trim();
-  const formReadyAtMs = /^\d{10,16}$/.test(formReadyRaw) ? Number(formReadyRaw) : null;
+  const elapsedRaw = String(form.get("kx_form_elapsed_ms") ?? "").trim();
+  const formElapsedMs = /^-?\d+(\.\d+)?$/.test(elapsedRaw) ? Number(elapsedRaw) : null;
   let turnstileEnabled = false;
   let turnstileSecret = "";
   try {
@@ -207,18 +207,18 @@ export async function POST(request: Request) {
   const spam = checkSpam({
     gotcha: String(form.get("_gotcha") ?? ""),
     email,
-    formReadyAtMs,
+    formElapsedMs,
     turnstileToken: String(form.get("cf-turnstile-response") ?? form.get("kx_turnstile") ?? ""),
     turnstileEnabled: turnstileEnabled && Boolean(turnstileSecret),
   });
   if (spam.reject) {
-    // Neutral success for bots — no email, CRM, or Meta.
-    return privateJson({ ok: true });
+    // Neutral success for bots — no email, CRM, or Meta. Client must skip generate_lead.
+    return privateJson({ ok: true, accepted: false, reason: spam.reason });
   }
   if (turnstileEnabled && turnstileSecret) {
     const token = String(form.get("cf-turnstile-response") ?? form.get("kx_turnstile") ?? "").trim();
     const ok = await verifyTurnstile(token, turnstileSecret, clientIp(request) || undefined);
-    if (!ok) return privateJson({ ok: true });
+    if (!ok) return privateJson({ ok: true, accepted: false, reason: "turnstile" });
   }
   if (!name || name.length > 120) {
     return visitorError("Please add your name.", 400);
@@ -271,6 +271,7 @@ export async function POST(request: Request) {
       key === "kx_event_id" ||
       key === "kx_form_path" ||
       key === "kx_form_ready_at" ||
+      key === "kx_form_elapsed_ms" ||
       key === "kx_turnstile" ||
       key === "cf-turnstile-response" ||
       key === "kx_landing_page" ||
@@ -382,7 +383,7 @@ export async function POST(request: Request) {
       } catch {
         /* CRM is best-effort; email already sent. */
       }
-      return privateJson({ ok: true });
+      return privateJson({ ok: true, accepted: true });
     }
     if (sent === "unconfigured") {
       return visitorError(`We could not send that from the site. Call ${SITE.phone} or email ${SITE.email}.`, 503);

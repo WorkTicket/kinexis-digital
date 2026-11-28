@@ -466,6 +466,96 @@ test.describe("marketing journeys", () => {
     expect(JSON.stringify(events)).not.toContain("visitor@example.test");
   });
 
+  test("spam soft-drop shows thanks but fires no generate_lead", async ({ page }) => {
+    await installMockAnalytics(page);
+    await page.route("**/api/contact", (route) => route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: true, accepted: false, reason: "too_fast" }),
+    }));
+    await page.goto("/");
+    await waitForBoot(page);
+    const form = page.locator('form[data-conversion="preview"]').first();
+    await form.locator('input[name="name"]').fill("Test Visitor");
+    await form.locator('input[name="email"]').fill("visitor@example.test");
+    await form.locator('input[name="business"]').fill("Test Business");
+    await form.locator('input[name="trade"]').fill("Plumbing");
+    await form.locator('button[type="submit"]').click();
+    await expect(form).toHaveClass(/is-done/);
+    expect((await gaEvents(page)).map((event) => event.name)).not.toContain("generate_lead");
+    expect((await gaEvents(page)).map((event) => event.name)).not.toContain("preview_form_submit");
+  });
+
+  test("blocked sessionStorage still submits contact forms", async ({ page }) => {
+    await installMockAnalytics(page);
+    await page.addInitScript(() => {
+      const boom = () => { throw new Error("blocked"); };
+      Object.defineProperty(window, "sessionStorage", {
+        configurable: true,
+        value: {
+          getItem: boom,
+          setItem: boom,
+          removeItem: boom,
+          clear: boom,
+          key: boom,
+          length: 0,
+        },
+      });
+    });
+    let posted = 0;
+    await page.route("**/api/contact", async (route) => {
+      posted += 1;
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, accepted: true }) });
+    });
+    await page.goto("/");
+    await waitForBoot(page);
+    const form = page.locator('form[data-conversion="preview"]').first();
+    await form.locator('input[name="name"]').fill("Test Visitor");
+    await form.locator('input[name="email"]').fill("visitor@example.test");
+    await form.locator('input[name="business"]').fill("Test Business");
+    await form.locator('input[name="trade"]').fill("Plumbing");
+    await form.locator('button[type="submit"]').click();
+    await expect(form).toHaveClass(/is-done/);
+    expect(posted).toBe(1);
+    expect((await gaEvents(page)).filter((event) => event.name === "generate_lead")).toHaveLength(1);
+  });
+
+  test("localhost never sends production GA id", async ({ page }) => {
+    const gaHits: string[] = [];
+    await page.route("https://www.googletagmanager.com/**", (route) => {
+      gaHits.push(route.request().url());
+      return route.abort();
+    });
+    await page.route("https://www.google-analytics.com/**", (route) => {
+      gaHits.push(route.request().url());
+      return route.abort();
+    });
+    await page.addInitScript(() => {
+      const target = window as Window & { __KINEXIS_CFG__?: Record<string, unknown> };
+      const current: Record<string, unknown> = { ...(target.__KINEXIS_CFG__ || {}) };
+      Object.defineProperty(target, "__KINEXIS_CFG__", {
+        configurable: true,
+        get: () => current,
+        set: (next: Record<string, unknown>) => {
+          Object.assign(current, next || {});
+          // Force the live measurement ID; boot must blank it on localhost.
+          current.ga = "G-Z8245BRX2L";
+        },
+      });
+      Object.assign(current, target.__KINEXIS_CFG__ || {}, { ga: "G-Z8245BRX2L" });
+    });
+    await page.goto("/");
+    // Do not use waitForBoot — it requires G-TEST*; this case proves the live ID is gated off.
+    await page.waitForFunction(() =>
+      [...document.scripts].some((script) => (script.src || "").includes("boot.min.js"))
+        && typeof (window as Window & { __KINEXIS_TRACK_META_LEAD__?: unknown }).__KINEXIS_TRACK_META_LEAD__ === "function"
+        && (window as Window & { __KINEXIS_CFG__?: { ga?: string } }).__KINEXIS_CFG__?.ga === "",
+    );
+    await page.dispatchEvent("body", "pointerdown");
+    await page.waitForTimeout(500);
+    expect(gaHits.join("\n")).not.toContain("G-Z8245BRX2L");
+  });
+
   test("preview primary conversion is singular across GA4 and Meta", async ({ page }) => {
     await installMockAnalytics(page, true, true);
     await page.route("**/api/contact", (route) => route.fulfill({
@@ -970,8 +1060,8 @@ test.describe("marketing journeys", () => {
     expect(denied.lastConsent?.analytics_storage).toBe("denied");
     expect(denied.meta.some((args) => args[0] === "consent" && args[1] === "revoke")).toBe(true);
     expect(denied.meta.filter((args) => args[0] === "track" && args[1] === "PageView")).toHaveLength(1);
-    // Re-accepting ads flushes the Lead queued while ads were withdrawn.
-    expect(denied.meta.filter((args) => args[0] === "track" && args[1] === "Lead").length).toBe(beforeWithdraw.metaLeads + 1);
+    // Phone taps are diagnostic only — they must never queue Meta Lead (even across consent flips).
+    expect(denied.meta.filter((args) => args[0] === "track" && args[1] === "Lead").length).toBe(0);
 
     await setConsent(page, true, true);
     const reaccepted = await page.evaluate(() => {

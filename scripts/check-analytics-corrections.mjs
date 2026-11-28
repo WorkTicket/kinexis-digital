@@ -42,9 +42,24 @@ assert.deepEqual(attribution.sanitizeMarketingAttribution({
   referrer: "javascript:alert(1)",
 }), {});
 
+const hostsBundle = await build({
+  entryPoints: ["src/lib/ga-production-host.ts"],
+  bundle: true,
+  format: "esm",
+  platform: "node",
+  write: false,
+});
+const hostsSource = hostsBundle.outputFiles[0]?.contents;
+assert.ok(hostsSource);
+const hosts = await import(`data:text/javascript;base64,${Buffer.from(hostsSource).toString("base64")}`);
+assert.deepEqual(hosts.productionAnalyticsHosts().sort(), ["kinexisdigital.com", "www.kinexisdigital.com"]);
+
 const boot = await readFile(path.join(root, "public/assets/js/boot.js"), "utf8");
 assert.match(boot, /track\("generate_lead",\s*leadPayload\)/);
 assert.match(boot, /event_role:\s*"diagnostic"/);
+assert.match(boot, /kx_form_elapsed_ms/);
+assert.match(boot, /accepted !== false/);
+assert.match(boot, /kinexisdigital\.com/);
 assert.match(boot, /QUEUEABLE_GA/);
 assert.match(boot, /flushPendingTrack/);
 assert.match(boot, /setTimeout\(loadGa,\s*45000\)/);

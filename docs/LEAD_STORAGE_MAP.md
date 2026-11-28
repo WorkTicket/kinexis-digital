@@ -30,11 +30,10 @@ Browser form[data-lead]
 Missing as a persisted CRM row (email body is not a CRM): booked/held/won/lost, cash/MRR, fulfilment hours, durable qualification flags, weekly filterable score.  
 **Prepared:** `migrations-lead/0002_form_crm_leads.sql` + `src/lib/form-crm.ts` behind `FORM_CRM_WRITE=1` (default off). **Not applied.**
 
-## Integration path (Command Center)
+**FACT:** `LEAD_DB` is not bound in `wrangler.jsonc` today. Enabling CRM write also needs a new D1 database, a wrangler binding, and Colton approval. Dashboard vars alone are not enough and can be overwritten on deploy.
 
-**INFERENCE:** Long-term source of truth for sales pipeline is Command Center (`POST /leads/ingest` on ops staging). Website should remain the capture edge; after Colton approves, either:
+## Integration path (Command Center) — recommended
 
-1. Enable `LEAD_DB` + `FORM_CRM_WRITE=1` on the website Worker, then sync to CC, or  
-2. Post accepted forms to CC ingest with a Worker secret (never `NEXT_PUBLIC_*`).
+**INFERENCE:** Prefer Command Center `POST /leads/ingest` (after CC PRs 1–2 merge) over a website D1, so Pipeline/Scorecard stay one source of truth. Email remains primary delivery; CC post is best-effort after mail success and must never block the response.
 
 Do not run `build_crm.py --force`. Do not apply migrations without Colton OK.

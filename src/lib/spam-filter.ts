@@ -1,6 +1,7 @@
 /**
  * Server-side spam heuristics for /api/contact.
- * Honeypot (_gotcha) stays in the route. Turnstile is prepared but OFF unless enabled.
+ * Honeypot (_gotcha) stays in the route. Turnstile is prepared server-side only —
+ * OFF unless enabled; do not flip on until a client widget + Colton-approved keys exist.
  */
 
 const DISPOSABLE_DOMAINS = new Set([
@@ -17,14 +18,14 @@ const DISPOSABLE_DOMAINS = new Set([
   "getnada.com",
 ]);
 
-/** Minimum ms between form render marker and submit. */
+/** Minimum client-reported elapsed ms (performance.now delta) before submit is trusted. */
 export const MIN_FORM_AGE_MS = 2000;
 
 export type SpamCheckInput = {
   gotcha?: string | null;
   email?: string | null;
-  formReadyAtMs?: number | null;
-  nowMs?: number;
+  /** Client-measured elapsed ms since form ready (performance.now delta). Not wall clock. */
+  formElapsedMs?: number | null;
   turnstileToken?: string | null;
   turnstileEnabled?: boolean;
 };
@@ -43,18 +44,23 @@ export function isDisposableEmail(email: string | null | undefined): boolean {
 
 /**
  * Soft/hard spam gate. Honeypot and too-fast return reject:true so the route
- * can answer {ok:true} without creating CRM records or firing Meta/email.
+ * can answer {ok:true, accepted:false} without creating CRM records or sending email.
  * Disposable email only sets spam_suspect (still deliver — may be real).
+ *
+ * Too-fast uses client-reported elapsed ms only (no server vs client wall clock).
+ * Missing / negative / NaN / non-finite elapsed => fail-open (accept).
  */
 export function checkSpam(input: SpamCheckInput): SpamCheckResult {
   const reasons: string[] = [];
   if (String(input.gotcha ?? "").trim()) {
     return { reject: true, reason: "honeypot", spam_suspect: true };
   }
-  const now = input.nowMs ?? Date.now();
-  const ready = Number(input.formReadyAtMs);
-  if (Number.isFinite(ready) && ready > 0 && now - ready < MIN_FORM_AGE_MS) {
-    return { reject: true, reason: "too_fast", spam_suspect: true };
+  // null/undefined must fail-open. Note: Number(null) === 0, so do not Number() first.
+  if (input.formElapsedMs != null) {
+    const elapsed = Number(input.formElapsedMs);
+    if (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < MIN_FORM_AGE_MS) {
+      return { reject: true, reason: "too_fast", spam_suspect: true };
+    }
   }
   if (input.turnstileEnabled) {
     if (!String(input.turnstileToken ?? "").trim()) {

@@ -1290,12 +1290,22 @@ document.addEventListener("submit", async (event) => {
     ? cfg.metaContentNameByForm[metaForm]
     : "";
   data.set("kx_form_path", location.pathname);
-  data.set("kx_landing_page", (sessionStorage.getItem("kinexis_first_landing") || location.pathname).slice(0, 300));
-  if (!data.get("kx_form_ready_at")) {
-    try { data.set("kx_form_ready_at", String(window.__KINEXIS_FORM_READY_AT__ || Date.now())); } catch { /* ignore */ }
-  }
+  let landingPage = location.pathname;
+  try {
+    landingPage = (sessionStorage.getItem("kinexis_first_landing") || location.pathname).slice(0, 300);
+  } catch { /* Storage may be blocked — form must still submit. */ }
+  data.set("kx_landing_page", landingPage);
+  try {
+    const readyPerf = typeof form.__kxReadyPerf === "number"
+      ? form.__kxReadyPerf
+      : (typeof window.__KINEXIS_FORM_READY_PERF__ === "number"
+        ? window.__KINEXIS_FORM_READY_PERF__
+        : (typeof performance !== "undefined" ? performance.now() : 0));
+    const elapsed = Math.round((typeof performance !== "undefined" ? performance.now() : readyPerf) - readyPerf);
+    data.set("kx_form_elapsed_ms", String(Number.isFinite(elapsed) ? elapsed : ""));
+  } catch { /* ignore */ }
   if (conversion === "preview" || conversion === "audit") data.set("kx_conversion", conversion);
-  appendAttribution(data);
+  try { appendAttribution(data); } catch { /* Storage may be blocked. */ }
   const isCountedLead = Boolean(metaContentName) && !String(data.get("request") || "").trim();
   let metaEventId = "";
   let transactionId = "";
@@ -1317,6 +1327,7 @@ document.addEventListener("submit", async (event) => {
     const res = await fetch("/api/contact", { method: "POST", headers: { Accept: "application/json" }, body: data });
     const body = await res.json().catch(() => ({}));
     if (res.ok) {
+      const accepted = body.accepted !== false;
       form.reset();
       form.classList.add("is-done");
       if (msg) {
@@ -1341,6 +1352,8 @@ document.addEventListener("submit", async (event) => {
           }
         }
       }
+      // Spam soft-drop: thank-you UI only — no GA4 / Meta / diagnostics.
+      if (!accepted) return;
       const inquiryType = conversion === "preview" ? "preview"
         : conversion === "audit" ? "audit"
         : (metaForm === "intake_form" ? "intake"
@@ -1360,14 +1373,8 @@ document.addEventListener("submit", async (event) => {
       };
       const formVariant = form.classList.contains("form--slim") ? "slim" : "full";
       if (isCountedLead) {
-        // Canonical GA4 key event — once per transaction_id (retries/double-click).
-        const dedupeKey = "kx_ga_lead_" + (transactionId || metaEventId || leadPayload.form_id);
-        let already = false;
-        try { already = sessionStorage.getItem(dedupeKey) === "1"; } catch { /* ignore */ }
-        if (!already) {
-          try { sessionStorage.setItem(dedupeKey, "1"); } catch { /* ignore */ }
-          track("generate_lead", leadPayload);
-        }
+        // Double-click protection is leadFormsInFlight; transaction_id is for GA correlation only.
+        track("generate_lead", leadPayload);
       }
       if (conversion === "preview") {
         track("preview_form_submit", {
@@ -1393,7 +1400,11 @@ document.addEventListener("submit", async (event) => {
       return;
     }
     if (res.status === 503) {
-      const lines = [...data.entries()].filter((entry) => entry[0] !== "_gotcha" && typeof entry[1] === "string" && entry[1].trim() !== "").map(([key, value]) => key + ": " + value).join("\n");
+      const lines = [...data.entries()].filter((entry) => {
+        const key = entry[0];
+        if (key === "_gotcha" || key.startsWith("kx_")) return false;
+        return typeof entry[1] === "string" && entry[1].trim() !== "";
+      }).map(([key, value]) => key + ": " + value).join("\n");
       location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(copy.mailSubject) + "&body=" + encodeURIComponent(lines);
       if (msg) {
         msg.replaceChildren();
@@ -1559,11 +1570,22 @@ function appendAttribution(data) {
 }
 
 try {
-  window.__KINEXIS_FORM_READY_AT__ = Date.now();
+  window.__KINEXIS_FORM_READY_PERF__ = typeof performance !== "undefined" ? performance.now() : 0;
+} catch { window.__KINEXIS_FORM_READY_PERF__ = 0; }
+try {
   if (!sessionStorage.getItem("kinexis_first_landing")) {
     sessionStorage.setItem("kinexis_first_landing", location.pathname);
   }
 } catch { /* Storage may be disabled. */ }
+document.addEventListener("focusin", (event) => {
+  const form = event.target instanceof Element ? event.target.closest("form[data-lead]") : null;
+  if (!(form instanceof HTMLFormElement)) return;
+  if (form.dataset.kxReadyPerf) return;
+  form.dataset.kxReadyPerf = "1";
+  try {
+    form.__kxReadyPerf = typeof performance !== "undefined" ? performance.now() : 0;
+  } catch { form.__kxReadyPerf = 0; }
+}, true);
 
 const PENDING_TRACK_KEY = "kinexis_pending_track_v1";
 const QUEUEABLE_GA = new Set(["generate_lead", "purchase", "subscription_created"]);

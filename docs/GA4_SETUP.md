@@ -15,6 +15,10 @@ US opt-in via `kinexis_consent` cookie. Analytics denied until accept. This task
 
 Mark **only** `generate_lead` as a GA4 key event. Keep `preview_form_submit`, `audit_request`, and `phone_tap` as diagnostics (`event_role: diagnostic`).
 
+## Turnstile
+
+Server-side siteverify is prepared behind `TURNSTILE_ENABLED` + `TURNSTILE_SECRET`. There is **no client widget** in this PR. Keep the flag **OFF** until Colton approves keys and a widget ships — otherwise every form would soft-drop.
+
 ## History filter
 
 For historical pollution from preview/localhost (if any), create a GA4 exploration filtered to hostname = `www.kinexisdigital.com`.

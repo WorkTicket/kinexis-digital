@@ -23,22 +23,18 @@ const honey = checkSpam({ gotcha: "bot" });
 assert.equal(honey.reject, true);
 assert.equal(honey.reason, "honeypot");
 
-const fast = checkSpam({ formReadyAtMs: Date.now() - 100, nowMs: Date.now() });
+const fast = checkSpam({ formElapsedMs: 100 });
 assert.equal(fast.reject, true);
 assert.equal(fast.reason, "too_fast");
 
-const ok = checkSpam({
-  formReadyAtMs: Date.now() - (MIN_FORM_AGE_MS + 50),
-  nowMs: Date.now(),
-  email: "owner@example.com",
-});
+const ok = checkSpam({ formElapsedMs: MIN_FORM_AGE_MS + 50, email: "owner@example.com" });
 assert.equal(ok.reject, false);
 
-const soft = checkSpam({
-  formReadyAtMs: Date.now() - (MIN_FORM_AGE_MS + 50),
-  nowMs: Date.now(),
-  email: "x@yopmail.com",
-});
+assert.equal(checkSpam({ formElapsedMs: null }).reject, false, "missing elapsed fail-open");
+assert.equal(checkSpam({ formElapsedMs: -5 }).reject, false, "negative elapsed fail-open");
+assert.equal(checkSpam({ formElapsedMs: Number.NaN }).reject, false, "NaN elapsed fail-open");
+
+const soft = checkSpam({ formElapsedMs: 5000, email: "x@yopmail.com" });
 assert.equal(soft.reject, false);
 assert.equal(soft.spam_suspect, true);
 

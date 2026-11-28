@@ -20,7 +20,7 @@ GA4 loads only on `kinexisdigital.com` / `www.kinexisdigital.com` for the live I
 
 ## Deduplication and lead qualification
 
-Guards: in-flight `WeakSet` + `transaction_id` / sessionStorage dedupe for `generate_lead`. Failed response → zero events. Analytics never sends name/email/phone/business/city free text. Server CRM row is prepared behind `FORM_CRM_WRITE` + `LEAD_DB` (default off). Pre-qualification hint flags: see `docs/LEAD_QUALITY_RULES.md`.
+Guards: in-flight `WeakSet` for double-submit; `transaction_id` is GA correlation only (does not dedupe). Server spam soft-drop returns `{ok:true,accepted:false}` → thank-you UI with zero GA/Meta. Failed response → zero events. Analytics never sends name/email/phone/business/city free text. Server CRM row is prepared behind `FORM_CRM_WRITE` + `LEAD_DB` (default off; `LEAD_DB` unbound). Pre-qualification hint flags: see `docs/LEAD_QUALITY_RULES.md`.
 
 **Owner action:** set GA4 `generate_lead` as the single key conversion; keep diagnostics non-key.
 
