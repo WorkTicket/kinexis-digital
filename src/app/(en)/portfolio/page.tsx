@@ -20,7 +20,7 @@ const PORTFOLIO_FAQS = [
   },
   {
     q: "Can you build me a fully custom site?",
-    a: "Yes. Start with any plan, share the direction you want, and we prepare a free homepage preview around that look. As long as it is a website build, custom design is included — not a separate upgrade fee.",
+    a: "Yes. Start with any plan, share the direction you want, and we prepare a free homepage preview around that look. As long as it is a website build, professional design is included, not a separate upgrade fee.",
   },
   {
     q: "If I show you a website I love, can you make something similar?",

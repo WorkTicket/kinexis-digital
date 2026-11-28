@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+const EN_REDIRECTED_RELATED = [
+  "/blog/pagina-web-para-plomeros",
+  "/blog/como-pedir-resenas-en-google",
+];
+
 test.describe("Related blog ring (GSC Fix 1)", () => {
   test("EN post renders 3 related links with no 404s", async ({ page, request }) => {
     await page.goto("/blog/pool-service-website-cost");
@@ -11,6 +16,7 @@ test.describe("Related blog ring (GSC Fix 1)", () => {
     expect(hrefs[0]).toBe("/blog/pool-service-website-pages");
     for (const href of hrefs) {
       expect(href.startsWith("/blog/")).toBeTruthy();
+      expect(EN_REDIRECTED_RELATED.includes(href), href).toBeFalsy();
       const res = await request.get(href);
       expect(res.status(), href).toBe(200);
     }

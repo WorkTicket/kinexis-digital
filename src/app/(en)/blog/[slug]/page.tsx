@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS } from "@/lib/content";
+import { EN_REDIRECTED_BLOG_SLUGS } from "@/lib/i18n";
 import { selectRelatedBlogPosts } from "@/lib/related-blog-posts";
 import { contentMetadata } from "@/lib/seo";
 import { ArticleSchema } from "@/components/JsonLd";
@@ -56,7 +57,9 @@ export default async function BlogPostPage({ params }: Props) {
   });
 
   // Ring + trade partner (not newest-only) so older/hold-trade posts still get inlinks.
-  const related = selectRelatedBlogPosts(post, POSTS);
+  // Skip EN Spanish-slug posts — those URLs 301 to /es and must not appear as EN related links.
+  const relatedPool = POSTS.filter((candidate) => !EN_REDIRECTED_BLOG_SLUGS.has(candidate.slug));
+  const related = selectRelatedBlogPosts(post, relatedPool);
 
   return (
     <>
