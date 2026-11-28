@@ -86,7 +86,8 @@ function ogAlternateLocales(languages: Record<string, string> | undefined, curre
 }
 
 export function absoluteUrl(path: string) {
-  return path === "/" ? SITE.url : `${SITE.url}${path}`;
+  // Match sitemap homepage form (trailing slash) so hreflang/canonical agree.
+  return path === "/" ? `${SITE.url}/` : `${SITE.url}${path}`;
 }
 
 function absoluteLanguages(languages?: Record<string, string>) {
