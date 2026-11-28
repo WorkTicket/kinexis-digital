@@ -347,7 +347,7 @@ export default async function PhoenixPreviewLp() {
               <HL text="More Calls. Better Website." mark="Better Website" />
             </h2>
             <p>
-              Lead System is $0 down, then $197/mo — custom website up to 10 pages, Google review requests, and call
+              Lead System is $0 down, then $197/mo — professional website up to 10 pages, Google review requests, and call
               tracking with a monthly report. Missed-call text-back is optional.
             </p>
             <p className="btn-row">

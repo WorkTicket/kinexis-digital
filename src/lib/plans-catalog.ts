@@ -182,7 +182,7 @@ export const PLAN_COMPARISON: { group: string; rows: [string, string, string, st
   {
     group: "The site",
     rows: [
-      ["Professional custom website", "Yes", "Yes", "Yes", "Yes"],
+      ["Professional website", "Yes", "Yes", "Yes", "Yes"],
       ["Hosting, SSL and backups", "Yes", "Yes", "Yes", "12 months"],
       ["Domain (year 1)", "Included", "Included", "Included", "Included"],
       ["Contact forms", "Yes", "Yes", "Yes", "Yes"],

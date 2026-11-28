@@ -648,7 +648,7 @@ export const ES_PILLAR_POSTS_MORE: Record<string, EsPost> = {
       },
       {
         "h2": "Lanzamiento sin sorpresas de plan",
-        "html": "<p>Todos los planes empiezan con vista previa gratis de portada en 2 días hábiles, sin tarjeta. Tras aprobar y mandar fotos de trabajos, logo y horario, lanzamiento suele ser unos 5 días hábiles, confirmado por escrito.</p><p>Diseño web personalizado dentro de alcance estándar; no es línea separada de «diseño custom». Páginas extra en Website: $99 c/u.</p><p>Cancela mensual cuando quieras; sitio en período pagado; hosting termina salvo compra archivos $1,497 o Own It. Devolución 30 días; garantía leads 60 días en Lead System/Plus.</p><p><a href=\"/contact\">Pide vista previa</a> si la lista convence de que tu sitio actual no gana la llamada en cocina.</p>"
+        "html": "<p>Todos los planes empiezan con vista previa gratis de portada en 2 días hábiles, sin tarjeta. Tras aprobar y mandar fotos de trabajos, logo y horario, lanzamiento suele ser unos 5 días hábiles, confirmado por escrito.</p><p>Diseño web profesional dentro de alcance estándar; no es una línea de precio aparte. Páginas extra en Website: $99 c/u.</p><p>Cancela mensual cuando quieras; sitio en período pagado; hosting termina salvo compra archivos $1,497 o Own It. Devolución 30 días; garantía leads 60 días en Lead System/Plus.</p><p><a href=\"/contact\">Pide vista previa</a> si la lista convence de que tu sitio actual no gana la llamada en cocina.</p>"
       },
       {
         "h2": "Datos locales visibles para buscadores y humanos",

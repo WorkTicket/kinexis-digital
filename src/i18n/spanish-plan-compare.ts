@@ -47,7 +47,7 @@ export const ES_PLAN_COMPARISON: ComparisonSection[] = [
   {
     group: "El sitio",
     rows: [
-      ["Sitio web profesional a medida", "Sí", "Sí", "Sí", "Sí"],
+      ["Sitio web profesional", "Sí", "Sí", "Sí", "Sí"],
       ["Hosting, SSL y respaldos", "Sí", "Sí", "Sí", "12 meses"],
       ["Dominio (año 1)", "Incluido", "Incluido", "Incluido", "Incluido"],
       ["Formularios de contacto", "Sí", "Sí", "Sí", "Sí"],
