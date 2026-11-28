@@ -24,6 +24,8 @@ import {
 } from "@/lib/request-security";
 import nodemailer from "nodemailer";
 import { ATTRIBUTION_FIELDS, sanitizeMarketingAttribution } from "@/lib/marketing-attribution";
+import { checkSpam, verifyTurnstile } from "@/lib/spam-filter";
+import { inferInquiryType, maybeWriteFormCrm } from "@/lib/form-crm";
 
 const MAX_FILE = 4 * 1024 * 1024;
 const MAX_FILES = 9;
@@ -184,11 +186,40 @@ export async function POST(request: Request) {
   const oversized = rejectReadOversize(formDataByteLength(form), MAX_REQUEST);
   if (oversized) return oversized;
 
-  if (String(form.get("_gotcha") ?? "").trim()) return privateJson({ ok: true });
-
   const name = String(form.get("name") ?? "").trim();
   const email = String(form.get("email") ?? "").trim();
   const phone = String(form.get("phone") ?? "").trim();
+  const formReadyRaw = String(form.get("kx_form_ready_at") ?? "").trim();
+  const formReadyAtMs = /^\d{10,16}$/.test(formReadyRaw) ? Number(formReadyRaw) : null;
+  let turnstileEnabled = false;
+  let turnstileSecret = "";
+  try {
+    const ctx = getCloudflareContext();
+    const env = ctx.env as CloudflareEnv & {
+      TURNSTILE_ENABLED?: string;
+      TURNSTILE_SECRET?: string;
+    };
+    turnstileEnabled = env.TURNSTILE_ENABLED === "1";
+    turnstileSecret = env.TURNSTILE_SECRET?.trim() || "";
+  } catch {
+    /* local / missing context */
+  }
+  const spam = checkSpam({
+    gotcha: String(form.get("_gotcha") ?? ""),
+    email,
+    formReadyAtMs,
+    turnstileToken: String(form.get("cf-turnstile-response") ?? form.get("kx_turnstile") ?? ""),
+    turnstileEnabled: turnstileEnabled && Boolean(turnstileSecret),
+  });
+  if (spam.reject) {
+    // Neutral success for bots — no email, CRM, or Meta.
+    return privateJson({ ok: true });
+  }
+  if (turnstileEnabled && turnstileSecret) {
+    const token = String(form.get("cf-turnstile-response") ?? form.get("kx_turnstile") ?? "").trim();
+    const ok = await verifyTurnstile(token, turnstileSecret, clientIp(request) || undefined);
+    if (!ok) return privateJson({ ok: true });
+  }
   if (!name || name.length > 120) {
     return visitorError("Please add your name.", 400);
   }
@@ -217,8 +248,8 @@ export async function POST(request: Request) {
   const consent = consentAllowsAttribution(request);
   const conversionValues = form.getAll("kx_conversion");
   const conversion = conversionValues.length === 1 ? conversionValues[0] : null;
-  const isMarketingConversion = conversion === "preview" || conversion === "audit";
-  const attribution = consent.analytics && isMarketingConversion
+  // Always accept first-touch attribution when analytics consent is on (Prompt 4 item 7).
+  const attribution = consent.analytics
     ? sanitizeMarketingAttribution(attributionInput)
     : {};
   if (!consent.ads) {
@@ -239,6 +270,11 @@ export async function POST(request: Request) {
       key === "kx_meta_form" ||
       key === "kx_event_id" ||
       key === "kx_form_path" ||
+      key === "kx_form_ready_at" ||
+      key === "kx_turnstile" ||
+      key === "cf-turnstile-response" ||
+      key === "kx_landing_page" ||
+      key === "kx_transaction_id" ||
       key.startsWith("kx_attr_") ||
       value instanceof File
     ) continue;
@@ -305,6 +341,46 @@ export async function POST(request: Request) {
           email: email || undefined,
           phone: phone || undefined,
         });
+      }
+      try {
+        const ctx = getCloudflareContext();
+        const env = ctx.env as CloudflareEnv & {
+          FORM_CRM_WRITE?: string;
+          LEAD_DB?: {
+            prepare: (sql: string) => { bind: (...args: unknown[]) => { run: () => Promise<unknown> } };
+          };
+        };
+        const inquiryType = inferInquiryType({
+          topic,
+          conversion: typeof conversion === "string" ? conversion : null,
+          isUpdate,
+          metaForm: metaFormValue || undefined,
+        });
+        await maybeWriteFormCrm(env, {
+          name: safeName,
+          email: email || undefined,
+          phone: phone || undefined,
+          trade: String(form.get("trade") ?? form.get("industry") ?? "").trim() || undefined,
+          city: String(form.get("city") ?? "").trim() || undefined,
+          state: String(form.get("state") ?? "").trim() || undefined,
+          businessName: String(form.get("business") ?? form.get("company") ?? "").trim() || undefined,
+          hasWebsite: String(form.get("has_website") ?? "").trim() || undefined,
+          websiteUrl: String(form.get("website") ?? form.get("website_url") ?? "").trim() || undefined,
+          startTimeline: String(form.get("start_timeline") ?? form.get("timeline") ?? "").trim() || undefined,
+          decisionMaker: String(form.get("decision_maker") ?? "").trim() || undefined,
+          budgetFit: String(form.get("budget_fit") ?? "").trim() || undefined,
+          inquiryType,
+          formPath: metaFormPath || "/",
+          metaForm: metaFormValue || undefined,
+          eventId: metaEventId || undefined,
+          attribution,
+          landingPage: String(form.get("kx_landing_page") ?? form.get("landing_page") ?? "").trim() || undefined,
+          consentAnalytics: consent.analytics,
+          consentAds: consent.ads,
+          spamSuspect: spam.spam_suspect,
+        });
+      } catch {
+        /* CRM is best-effort; email already sent. */
       }
       return privateJson({ ok: true });
     }

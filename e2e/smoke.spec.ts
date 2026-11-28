@@ -906,11 +906,12 @@ test.describe("marketing journeys", () => {
       document.querySelector('a[href^="tel:"]')?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     await firePhoneTap();
-    await expect.poll(async () => (await gaEvents(page)).filter((event) => event.name === "generate_lead").length).toBe(1);
+    // Phone taps are diagnostic only — never generate_lead / Meta Lead (Prompt 4).
+    await expect.poll(async () => (await gaEvents(page)).filter((event) => event.name === "generate_lead").length).toBe(0);
     await expect.poll(async () => (await gaEvents(page)).filter((event) => event.name === "phone_tap").length).toBe(1);
 
     await setConsent(page, true, true);
-    await firePhoneTap();
+    await page.dispatchEvent("body", "pointerdown");
     await expect.poll(() => page.evaluate(() => Boolean((window as Window & { fbq?: { queue?: unknown[] } }).fbq?.queue?.length))).toBe(true);
 
     const beforeWithdraw = await page.evaluate(() => {
@@ -920,6 +921,7 @@ test.describe("marketing journeys", () => {
       return {
         gaEvents: events.length,
         pageViews: events.filter((args) => args[1] === "page_view").length,
+        phoneTaps: events.filter((args) => args[1] === "phone_tap").length,
         metaPageViews: fbq?.queue?.filter((args) => args[0] === "track" && args[1] === "PageView").length ?? 0,
         metaInitializations: fbq?.queue?.filter((args) => args[0] === "init").length ?? 0,
         metaLeads: fbq?.queue?.filter((args) => args[0] === "track" && args[1] === "Lead").length ?? 0,
@@ -927,7 +929,7 @@ test.describe("marketing journeys", () => {
     });
     expect(beforeWithdraw.metaPageViews).toBe(1);
     expect(beforeWithdraw.metaInitializations).toBe(1);
-    expect(beforeWithdraw.metaLeads).toBeGreaterThanOrEqual(1);
+    expect(beforeWithdraw.metaLeads).toBe(0);
 
     await setConsent(page, true, false);
     await firePhoneTap();
@@ -942,10 +944,10 @@ test.describe("marketing journeys", () => {
         revoked: fbq?.queue?.some((args) => args[0] === "consent" && args[1] === "revoke") ?? false,
       };
     });
-    // generate_lead + phone_tap still record in GA after ads withdrawal; Meta Lead does not.
-    expect(adsWithdrawn.gaEvents).toBe(beforeWithdraw.gaEvents + 2);
+    // Only phone_tap records after ads withdrawal; no Meta Lead for tel taps.
+    expect(adsWithdrawn.gaEvents).toBe(beforeWithdraw.gaEvents + 1);
     expect(adsWithdrawn.adStorage).toBe("denied");
-    expect(adsWithdrawn.leads).toBe(beforeWithdraw.metaLeads);
+    expect(adsWithdrawn.leads).toBe(0);
     expect(adsWithdrawn.revoked).toBe(true);
 
     await setConsent(page, true, true);

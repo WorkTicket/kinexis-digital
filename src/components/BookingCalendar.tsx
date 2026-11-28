@@ -183,8 +183,12 @@ export default function BookingCalendar({ copy = BOOKING_EN }: { copy?: BookingC
             name: "generate_lead",
             params: {
               form_id: metaForm || "strategy-call",
-              form_name: "strategy_call",
               page_path: location.pathname,
+              source: "direct",
+              landing_page: location.pathname,
+              method: "form",
+              inquiry_type: "strategy-call",
+              ...(metaEventId ? { transaction_id: metaEventId } : {}),
             },
           },
         }));
