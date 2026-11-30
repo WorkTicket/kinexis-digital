@@ -1619,8 +1619,10 @@ html.lp-route body{--announce-h:0px}
 .case-study__actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:26px}
 .case-study__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--border)}
 .case-study__facts div{min-width:0}
+.case-study__facts div:last-child{grid-column:1/-1}
 .case-study__facts dt{margin-bottom:5px;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .case-study__facts dd{margin:0;color:var(--text);font-size:.9rem;font-weight:700;overflow-wrap:anywhere}
+.case-study__facts div:last-child dd{white-space:nowrap}
 .case-study__facts a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .case-study__overview{margin:0;padding:12px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sticker)}
 .case-study__overview a{display:block}
@@ -3382,7 +3384,8 @@ body.is-leaving{opacity:0;transition:opacity .2s ease}
   .portfolio--main .shot:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px rgba(10,18,48,.35)}
 }
 .portfolio--main .shot__page{height:100%;overflow:hidden;background:#f4f7ff}
-.portfolio--main .shot__img,.portfolio--live .shot__img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;max-width:none}
+.portfolio--main .shot__img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;max-width:none}
+.portfolio--live .shot .shot__img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;max-width:none}
 @media (max-width:560px){
   .portfolio--main{grid-template-columns:1fr}
 }
@@ -3405,7 +3408,7 @@ body.is-leaving{opacity:0;transition:opacity .2s ease}
 .portfolio--live .shot{height:auto;aspect-ratio:4/3;border:0;border-radius:0;box-shadow:none}
 .portfolio--live .shot .shot__page{position:absolute;inset:0;height:auto;overflow:hidden}
 .portfolio--live .shot:hover{transform:none;box-shadow:none}
-.portfolio--live .shot.shot--static .shot__track{transform:none!important}
+.portfolio--live .shot.shot--static .shot__track{height:100%;transform:none!important}
 /* Match template “View This Project”: navy on card hover, orange only on button hover. */
 .live-site:focus-visible .shot__cta-overlay{opacity:1;pointer-events:auto}
 @media (hover:hover) and (pointer:fine){
