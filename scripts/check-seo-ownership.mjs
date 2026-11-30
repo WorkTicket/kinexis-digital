@@ -80,7 +80,14 @@ for (const row of KEYWORD_OWNERSHIP) {
   } else if (owns.startsWith("/industries/")) {
     const slug = owns.slice("/industries/".length);
     assert.ok(industrySlugs.has(slug), `Owned industry hub missing: ${owns}`);
-  } else if (owns === "/pricing" || owns === "/web-design" || owns === "/seo-services" || owns === "/portfolio") {
+  } else if (
+    owns === "/pricing" ||
+    owns === "/web-design" ||
+    owns === "/seo-services" ||
+    owns === "/portfolio" ||
+    owns === "/services" ||
+    owns === "/industries"
+  ) {
     assert.ok(pagePaths.has(owns), `Owned page missing from PAGES: ${owns}`);
   }
 }
