@@ -173,12 +173,12 @@ assert.equal(ledger.sqlite.prepare("SELECT COUNT(*) AS n FROM invoices WHERE pay
 const captureUrl = `${origin}/api/checkout/capture?token=${state.orderId}`;
 const firstCapture = await routes.captureGet(new Request(captureUrl));
 assert.equal(firstCapture.status, 303);
-assert.match(firstCapture.headers.get("location") ?? "", /\/pay\/thanks\?kind=invoice&status=paid$/);
+assert.match(firstCapture.headers.get("location") ?? "", /\/pay\/thanks\?kind=invoice&status=paid(?:&value=\d+(?:\.\d{1,2})?)?$/);
 assert.equal((await routes.getInvoice(invoice.id))?.status, "paid");
 assert.equal((await routes.getInvoice(invoice.id))?.paypalCaptureId, state.captureId);
 const secondCapture = await routes.captureGet(new Request(captureUrl));
 assert.equal(secondCapture.status, 303);
-assert.match(secondCapture.headers.get("location") ?? "", /\/pay\/thanks\?kind=invoice&status=paid$/);
+assert.match(secondCapture.headers.get("location") ?? "", /\/pay\/thanks\?kind=invoice&status=paid(?:&value=\d+(?:\.\d{1,2})?)?$/);
 assert.equal(ledger.sqlite.prepare("SELECT COUNT(*) AS n FROM payment_events WHERE paypal_capture_id = ? AND outcome = 'applied'").get(state.captureId).n, 1);
 
 const malformed = await routes.captureGet(new Request(`${origin}/api/checkout/capture?token=not-an-order`));
