@@ -186,8 +186,15 @@ export default function BookingCalendar({ copy = BOOKING_EN }: { copy?: BookingC
               params: {
                 form_id: metaForm || "strategy-call",
                 form_name: "strategy_call",
+                lead_source: String(data.get("source") || "direct"),
                 page_path: location.pathname,
               },
+            },
+          }));
+          window.dispatchEvent(new CustomEvent("kinexis:track", {
+            detail: {
+              name: "strategy_call_request",
+              params: { page_path: location.pathname, event_role: "diagnostic" },
             },
           }));
         }

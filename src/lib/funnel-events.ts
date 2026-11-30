@@ -23,6 +23,10 @@ export const FUNNEL_EVENTS = {
     status: "live",
     source: "boot.js; canonical GA4 primary for accepted mapped marketing forms and accepted strategy-call bookings (not tel: taps)",
   },
+  strategy_call_request: {
+    status: "live",
+    source: "BookingCalendar after the strategy-call handoff is accepted; diagnostic only",
+  },
   audit_request: {
     status: "live",
     source: "boot.js after successful website-audit form submission (diagnostic; generate_lead is primary)",

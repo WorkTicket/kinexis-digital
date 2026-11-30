@@ -1334,7 +1334,7 @@ document.addEventListener("submit", async (event) => {
         form_id: form.getAttribute("name") || form.id || metaForm || "lead",
         form_name: metaContentName || metaForm || "lead",
         page_path: location.pathname,
-        source: String(data.get("source") || ""),
+        lead_source: String(data.get("source") || "direct"),
         landing_page: String(data.get("landing_page") || location.pathname),
       };
       const formVariant = form.classList.contains("form--slim") ? "slim" : "full";
@@ -1602,6 +1602,7 @@ function flushPendingTrack(channel) {
 }
 
 function track(name, params, options) {
+  if (!isProductionAnalyticsHost()) return;
   if (!consentAllowsAnalytics()) {
     if (!options?.skipQueue && QUEUEABLE_GA.has(name)) queuePendingTrack("ga", name, params);
     return;
@@ -1653,6 +1654,7 @@ function clearMetaArm() {
   metaArmed = false;
 }
 function ensureMeta() {
+  if (!isProductionAnalyticsHost()) return false;
   if (!consentAllowsAds()) return false;
   if (!cfg.metaPixel || !/^\d{5,20}$/.test(cfg.metaPixel)) return false;
   if (metaBooted) {
@@ -1748,6 +1750,10 @@ function englishPath(pathname) {
   return pathname;
 }
 
+function isProductionAnalyticsHost() {
+  return location.hostname === "www.kinexisdigital.com" || location.hostname === "kinexisdigital.com";
+}
+
 let gaLoaded = false;
 let gaTimer = 0;
 let gaArmed = false;
@@ -1759,6 +1765,7 @@ function clearGaArm() {
   gaArmed = false;
 }
 function loadGa() {
+  if (!isProductionAnalyticsHost()) return;
   if (!consentAllowsAnalytics()) return;
   if (!cfg.ga || !/^G-[A-Z0-9]+$/.test(cfg.ga)) return;
   if (gaLoaded) return;
@@ -1878,17 +1885,7 @@ document.addEventListener("click", (event) => {
   if (!(link instanceof HTMLAnchorElement)) return;
   const href = link.getAttribute("href") || "";
   if (href.startsWith("tel:")) {
-    // GA4: diagnostic phone_tap only — never generate_lead (KX-AUD-02).
-    // Meta: keep existing Lead + content_name phone_tap semantics.
-    track("phone_tap", { page_path: location.pathname, event_role: "diagnostic" });
-    let phoneEventId = "";
-    try { phoneEventId = crypto.randomUUID(); } catch { /* unavailable */ }
-    trackMeta("Lead", {
-      content_name: "phone_tap",
-      form_path: location.pathname,
-      content_category: location.pathname,
-      lang: document.documentElement.lang.toLowerCase().startsWith("es") ? "es" : "en",
-    }, phoneEventId ? { eventID: phoneEventId } : undefined);
+    track("phone_tap", { link_url: "tel", page_path: location.pathname, event_role: "diagnostic", method: "tel" });
     return;
   }
   if (!cfg.ga || !/^G-[A-Z0-9]+$/.test(cfg.ga)) return;
