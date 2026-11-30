@@ -99,8 +99,8 @@ export default function CostGuides({
               prefetch={false}
             >
               {guide.badge ? <span className="cost-guides__badge">{guide.badge}</span> : null}
-              <span className="cost-guides__name">{guide.name}</span>
-              <span className="cost-guides__meta trust-hl">{guide.title}</span>
+              {guide.name ? <span className="cost-guides__name">{guide.name}</span> : null}
+              {guide.title ? <span className="cost-guides__meta trust-hl">{guide.title}</span> : null}
             </Link>
           </li>
         ))}

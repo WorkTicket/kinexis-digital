@@ -282,6 +282,12 @@ export default async function IndustryPage({ params }: Props) {
             { href: industryCostPostPath(industry.slug), name: `${industry.name} Website Cost`, title: "What this trade costs with Kinexis", iconSlug: industry.slug },
             { href: industryPagesPostPath(industry.slug), name: "Pages This Business Needs", title: "The page list for this kind of work", icon: "layers" },
             { href: "/blog/wix-vs-squarespace-vs-managed-website-contractors", name: "DIY vs Managed", title: "Wix vs Squarespace vs a managed website", icon: "desktop" },
+            ...(industry.slug === "landscaping"
+              ? [
+                  { href: "/blog/lawn-care-website-pages", name: "lawn care website pages", title: "" },
+                  { href: "/blog/lawn-care-website-cost", name: "lawn care website cost", title: "" },
+                ]
+              : []),
           ]}
         />
       </Section>
