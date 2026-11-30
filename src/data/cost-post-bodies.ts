@@ -78,7 +78,13 @@ function otherTradesHtml(currentSlug: string) {
   const links = LIVE_COST_SLUGS.filter((slug) => slug !== currentSlug)
     .map((slug) => `<li><a href="${industryCostPostPath(slug)}">${labels[slug]}</a></li>`)
     .join("");
-  return `<p>Same four plans; trade differences are pages and proof:</p><ul>${links}</ul>`;
+  const lawnCareCrossLink =
+    currentSlug === "landscaping"
+      ? `<li><a href="${industryCostPostPath("yard-care")}">lawn care website cost</a></li>`
+      : currentSlug === "yard-care"
+        ? `<li><a href="${industryCostPostPath("landscaping")}">landscaping website cost</a></li>`
+        : "";
+  return `<p>Same four plans; trade differences are pages and proof:</p><ul>${links}${lawnCareCrossLink}</ul>`;
 }
 
 function withArticle(article: CostTradeSpec["article"], noun: string) {
