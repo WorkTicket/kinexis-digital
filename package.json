@@ -51,6 +51,7 @@
     "check:invoice-security": "node scripts/check-invoice-security.mjs && node scripts/check-payment-integrity.mjs && node scripts/check-paypal-order-service.mjs && node scripts/check-invoice-ledger.mjs && node scripts/check-invoice-routes.mjs && node scripts/check-invoice-import.mjs && node scripts/check-payment-reconciliation.mjs",
     "check:route-integration": "npm run check:contact && npm run check:reviews && npm run check:invoice-security && npm run check:conferbot",
     "check:structured-data": "node scripts/check-structured-data.mjs",
+    "check:sitemap-indexing": "node scripts/check-sitemap-indexing.mjs",
     "check:paypal-sandbox": "node scripts/check-paypal-sandbox.mjs",
     "test:e2e": "playwright test",
     "lighthouse:budget": "node scripts/lighthouse-budget.mjs",

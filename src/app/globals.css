@@ -128,7 +128,7 @@
   /* Extra lift so the chat launcher clears the centered float bar on phones.
      Value = approximate float-cta height + 12px gap (safe-area is in --sticky-stack). */
   --chat-lift:0px;
-  --float-bar-h:0px;
+  --float-bar-h:96px;
   --chrome-top:var(--sat);
 }
 html:not(.no-float){--consent-fab-slot:52px}
@@ -147,6 +147,11 @@ html{
   --font-poppins:"poppins Fallback",Arial,sans-serif!important;
   --font-poppins-display:"poppinsDisplay","poppinsDisplay Fallback",Arial,sans-serif;
 }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--brand-cobalt,#0b3dff);
+  outline-offset:2px;
+}
+.footer :focus-visible,.announce :focus-visible{outline-color:#fff}
 html.is-meta-webview{--iab-extra:14px}
 /* Meta/IG/Messenger in-app browsers: safer viewport math + sticky header insets. */
 html.is-meta-webview .header{
@@ -812,6 +817,11 @@ html.lp-route body{--announce-h:0px}
 .logo__img--stacked{width:186px;height:auto;transform:none}
 @media (max-width:680px){:root{--header-h:76px}.logo__img{height:46px;max-width:230px;transform:translateY(-5px)}.logo__img--stacked{width:160px;max-width:none;transform:none}}
 .nav{display:flex;flex:1 1 auto;flex-wrap:nowrap;justify-content:space-evenly;align-items:center;gap:clamp(10px,1.25vw,20px);min-width:0;margin-left:0;white-space:nowrap}
+.header-language-links{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-head);font-size:.8rem;font-weight:800;white-space:nowrap}
+.header-language-links__item{display:inline-flex;align-items:center;gap:4px}
+.header-language-links a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:4px;color:var(--brand-navy);text-decoration:none;border-radius:8px}
+.header-language-links a[aria-current="page"]{color:var(--muted)}
+.header-language-links--mobile{display:none}
 /* Desktop inline nav needs ~1320px once Spanish labels + the preview CTA are counted.
    Below that, collapse to the hamburger before links collide with the logo/CTA. */
 @media (min-width:1321px){
@@ -871,7 +881,7 @@ html.lp-route body{--announce-h:0px}
   .nav>a:focus-visible,
   .nav>.mega>.mega__btn:focus-visible{
     color:#c44e00;
-    outline:3px solid color-mix(in srgb,var(--accent) 32%,transparent);outline-offset:2px;
+    outline:3px solid var(--brand-cobalt);outline-offset:2px;
   }
   .nav>a:focus-visible::before,
   .nav>.mega>.mega__btn:focus-visible::before{
@@ -1128,7 +1138,7 @@ html.lp-route body{--announce-h:0px}
 .hero__film.is-playing{opacity:1}
 @media (prefers-reduced-motion:no-preference){.hero__film{transition:opacity .45s ease}}
 .hero .hero__play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
-.hero .hero__play:focus-visible{outline:none}
+.hero .hero__play:focus-visible{outline:3px solid var(--brand-cobalt);outline-offset:4px}
 .hero .hero__play:focus-visible .play{outline:3px solid var(--brand-cobalt);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){
   .play{transition:none}
@@ -1228,10 +1238,15 @@ html.lp-route body{--announce-h:0px}
 /* FAQ blocks are taller than the 720px placeholder; size-containment lets
    summaries paint over the following SiteAudit CTA and fails target-size. */
 .section:has(details.faq){content-visibility:visible}
+/* PlanCompare notes are taller than the 720px section placeholder; skipped paint
+   lets white CTA emphasis sample over plan-notes (#f4f7ff) and fails color-contrast. */
+.section:has(.plan-compare){content-visibility:visible;contain-intrinsic-size:none}
 /* Skip layout/paint for below-fold bands (including the first section after a page hero). */
 /* industry-audit stays off content-visibility — placeholder sizing overlaps
    the FAQ footer link and fails Lighthouse target-size on mobile. */
-.price,.cta-band,.footer,.pricing-terms,.guarantee-stack,.mobile-plan-compare,.reviews-block{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* cta-band stays off content-visibility — skipped paint leaves white .hl-emphasis
+   over the page tint (#f4f7ff) and fails color-contrast (portfolio desktop a11y). */
+.price,.footer,.pricing-terms,.guarantee-stack,.mobile-plan-compare,.reviews-block{content-visibility:auto;contain-intrinsic-size:auto 900px}
 /* Desktop-only comparison table is display:none on small screens; keep it out of the mobile render tree cost when shown. */
 .pricing-comparison-table{content-visibility:auto;contain-intrinsic-size:auto 1200px}
 .section>.container{position:relative;z-index:2}
@@ -1422,7 +1437,7 @@ html.lp-route body{--announce-h:0px}
 .trade-index__item:hover{background:#f4f7ff}
 .trade-index__item:hover .trade-index__name{color:var(--accent-dark)}
 .trade-index__item:hover .trade-index__go{background:var(--brand-orange);color:var(--brand-navy);transform:translateX(3px)}
-.trade-index__item:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--brand-cobalt);position:relative;z-index:1}
+.trade-index__item:focus-visible{outline:3px solid var(--brand-cobalt);outline-offset:-3px;box-shadow:inset 0 0 0 3px var(--brand-cobalt);position:relative;z-index:1}
 .trade-index__item:hover:focus-visible{box-shadow:inset 0 0 0 3px var(--brand-cobalt)}
 .trade-index__item--more{background:var(--bg-tint)}
 .trade-index__item--more .trade-index__more-mark{
@@ -1444,7 +1459,7 @@ html.lp-route body{--announce-h:0px}
   background:var(--brand-navy);color:var(--brand-orange);transform:scale(1.05);
 }
 .trade-index__outro-link:focus-visible{
-  outline:none;border-radius:12px;box-shadow:0 0 0 3px var(--brand-cobalt);
+  outline:3px solid var(--brand-cobalt);outline-offset:2px;border-radius:12px;box-shadow:0 0 0 3px var(--brand-cobalt);
 }
 .trade-index__more-mark{
   display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -1604,8 +1619,10 @@ html.lp-route body{--announce-h:0px}
 .case-study__actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:26px}
 .case-study__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--border)}
 .case-study__facts div{min-width:0}
+.case-study__facts div:last-child{grid-column:1/-1}
 .case-study__facts dt{margin-bottom:5px;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .case-study__facts dd{margin:0;color:var(--text);font-size:.9rem;font-weight:700;overflow-wrap:anywhere}
+.case-study__facts div:last-child dd{white-space:nowrap}
 .case-study__facts a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 .case-study__overview{margin:0;padding:12px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sticker)}
 .case-study__overview a{display:block}
@@ -2665,6 +2682,9 @@ code{background:var(--bg-tint);padding:.1em .4em;border-radius:6px;font-size:.9e
   .two-col,.two-col--book{grid-template-columns:1fr}
 }
 @media (max-width:1320px){
+  .header-language-links--desktop{display:none}
+  .nav .header-language-links--mobile{display:flex;justify-content:center;width:100%;min-height:44px}
+  .nav .header-language-links--mobile a{min-width:44px;min-height:44px}
   .nav__extra{
     display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;
     padding-top:14px;margin-top:0;border-top:0;
@@ -2708,6 +2728,9 @@ code{background:var(--bg-tint);padding:.1em .4em;border-radius:6px;font-size:.9e
       color:color-mix(in srgb,var(--brand-navy) 78%,transparent);
     }
   }
+}
+@media (pointer:coarse){
+  .header-language-links a{min-width:44px;min-height:44px}
 }
 
 /* =====================================================================
@@ -2854,8 +2877,11 @@ html.no-audit [data-site-audit]{display:none!important}
 /* ---------- CTA band (cobalt closer — matches homepage section--lead) ---------- */
 .cta-band{
   position:relative;overflow:visible;padding:92px 0;color:#fff;border-top:0;
-  background:linear-gradient(145deg,var(--accent-dark) 0%,var(--accent) 55%,#0a4dff 100%);
+  /* Opaque fallback so contrast never samples page tint if the gradient is delayed. */
+  background-color:var(--accent-dark);
+  background-image:linear-gradient(145deg,var(--accent-dark) 0%,var(--accent) 55%,#0a4dff 100%);
 }
+.cta-band .hl-emphasis{color:#fff}
 .cta-band .container{position:relative;z-index:2}
 .cta-band h2{font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin-bottom:.4em}
 .cta-band p{font-size:1.1rem;color:rgba(255,255,255,.88);opacity:1;margin-bottom:1.4em}
@@ -3358,7 +3384,8 @@ body.is-leaving{opacity:0;transition:opacity .2s ease}
   .portfolio--main .shot:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px rgba(10,18,48,.35)}
 }
 .portfolio--main .shot__page{height:100%;overflow:hidden;background:#f4f7ff}
-.portfolio--main .shot__img,.portfolio--live .shot__img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;max-width:none}
+.portfolio--main .shot__img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;max-width:none}
+.portfolio--live .shot .shot__img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;max-width:none}
 @media (max-width:560px){
   .portfolio--main{grid-template-columns:1fr}
 }
@@ -3381,7 +3408,7 @@ body.is-leaving{opacity:0;transition:opacity .2s ease}
 .portfolio--live .shot{height:auto;aspect-ratio:4/3;border:0;border-radius:0;box-shadow:none}
 .portfolio--live .shot .shot__page{position:absolute;inset:0;height:auto;overflow:hidden}
 .portfolio--live .shot:hover{transform:none;box-shadow:none}
-.portfolio--live .shot.shot--static .shot__track{transform:none!important}
+.portfolio--live .shot.shot--static .shot__track{height:100%;transform:none!important}
 /* Match template “View This Project”: navy on card hover, orange only on button hover. */
 .live-site:focus-visible .shot__cta-overlay{opacity:1;pointer-events:auto}
 @media (hover:hover) and (pointer:fine){
@@ -5524,9 +5551,55 @@ p,li,blockquote{ text-wrap:pretty }
   .container{padding-left:14px;padding-right:14px}
   .compare__row{font-size:clamp(.62rem,3vw,.72rem)}
   .compare__head>div{font-size:clamp(.58rem,2.8vw,.68rem)}
-  .hero.hero--fit h1{font-size:1.55rem}
+  .hero.hero--fit h1{font-size:1.75rem}
   .page-hero h1{font-size:clamp(1.7rem,8vw,2.1rem)}
   .logo__img{height:32px;max-width:86px}
+}
+
+/* UX guide: keep interior artwork from pushing mobile page actions below the fold. */
+@media (max-width:599px){
+  .page-hero--split .page-hero__art .art-wrap{max-height:200px;overflow:hidden}
+  .page-hero--split .page-hero__art .hero-art{max-height:200px;width:auto;margin-inline:auto}
+}
+
+/* UX guide: align campaign artwork boxes with the supplied desktop/mobile crops. */
+@media (min-width:861px){
+  .campaign-page-art{aspect-ratio:16/9}
+  .campaign-page-art__img{width:100%;height:100%;object-fit:cover}
+}
+@media (max-width:860px){
+  .campaign-page-art{aspect-ratio:4/5}
+  .campaign-page-art__img{width:100%;height:100%;object-fit:cover}
+}
+
+@media (min-width:768px) and (max-width:1023px){
+  .hero{min-height:auto;align-items:flex-start;padding-block:32px}
+}
+
+/* Keep short landscape phones actionable without the floating dock. */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .announce{display:none}
+  .header{--header-h:52px}
+  .logo__img{height:32px;max-height:32px}
+  .float-cta{display:none!important}
+  .hero h1,.page-hero h1{font-size:28px;line-height:1.15}
+  .hero__text{display:flex;flex-direction:column}
+  .hero__text .hero__btns{order:2}
+  .hero__text .ticks{order:3}
+  .burger,.header__cta--site,.announce a{min-height:44px}
+}
+
+@media (max-width:399px){
+  .industry-lead__promise{width:100%;max-width:none}
+}
+.container--narrow>p{max-width:68ch}
+body.has-float main{padding-bottom:calc(var(--float-bar-h,96px) + 16px)}
+body.has-float .consent-fab{display:none!important}
+@media (max-width:860px){
+  body.has-float .float-cta{
+    width:min(420px,calc(100% - 28px - var(--sal) - var(--sar)));
+  }
+  body.has-float .float-cta__label{width:auto;flex:1 1 100px}
 }
 
 /* Contact page: compact two-column form with a clear direct-contact rail. */

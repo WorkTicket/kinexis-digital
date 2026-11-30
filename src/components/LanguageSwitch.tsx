@@ -15,19 +15,43 @@ export default function LanguageSwitch({
   label,
   className,
   mirroredPaths,
+  variant = "dropdown",
 }: {
   locale: Locale;
   label: string;
   className?: string;
+  variant?: "dropdown" | "links";
   /** Server-computed English paths that have a Spanish page. */
   mirroredPaths: readonly string[];
 }) {
-  const current = LANGS.find((item) => item.locale === locale) ?? LANGS[0];
+  const currentLocale = locale === "en" ? "en" : "es-419";
+  const current = LANGS.find((item) => item.locale === currentLocale) ?? LANGS[0];
   // Build-time / no-JS fallback: locale homes.
   const fallbackPath = locale === "en" ? "/" : "/es";
   const mirrorJson = JSON.stringify(mirroredPaths);
   const fallbackJson = JSON.stringify(ENGLISH_FALLBACK_PATHS);
   const utilityJson = JSON.stringify(SPANISH_UTILITY_PATHS);
+  if (variant === "links") {
+    return (
+      <span className={`header-language-links ${className ?? ""}`} data-lang-switch="">
+        {LANGS.map((item, index) => (
+          <span className="header-language-links__item" key={item.locale}>
+            {index > 0 ? <span aria-hidden="true">/</span> : null}
+            <a
+              href={switchHref(item.locale, fallbackPath, mirroredPaths)}
+              hrefLang={item.hrefLang}
+              lang={item.hrefLang}
+              data-set-lang={item.locale}
+              data-lang-locale={item.locale}
+              aria-current={item.locale === currentLocale ? "page" : undefined}
+            >
+              {item.locale === "en" ? "EN" : "ES"}
+            </a>
+          </span>
+        ))}
+      </span>
+    );
+  }
   return (
     <>
       <details className={className ?? "footer-language"} data-lang-switch="">
@@ -50,10 +74,10 @@ export default function LanguageSwitch({
               lang={item.hrefLang}
               data-set-lang={item.locale}
               data-lang-locale={item.locale}
-              aria-current={item.locale === locale ? "page" : undefined}
+              aria-current={item.locale === currentLocale ? "page" : undefined}
             >
               <span>{item.name}</span>
-              {item.locale === locale && <span aria-hidden="true">✓</span>}
+              {item.locale === currentLocale && <span aria-hidden="true">✓</span>}
             </a>
           ))}
         </nav>

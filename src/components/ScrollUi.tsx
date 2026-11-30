@@ -7,15 +7,15 @@ import { SITE, telHref } from "@/lib/site";
 export default function ScrollUi({ locale }: { locale: Locale }) {
   const es = locale !== "en";
   return (
-    <div className="float-cta" inert>
+    <aside className="float-cta" aria-label={es ? "Acciones rápidas" : "Quick actions"} inert>
       <span className="float-cta__label">
         {es ? <>Vista previa <b>gratis</b></> : <>Free <b>homepage preview</b></>}
       </span>
       <a className="btn btn--ghost float-cta__call" href={telHref(SITE.phone)}>{es ? "Llamar" : "Call"}</a>
       <Link className="btn btn--primary float-cta__preview" href={withLocale(locale, "/contact")} prefetch={false}>
         <span className="float-cta__preview-full">{es ? "Solicitar mi vista previa gratis" : "Get My Free Preview"}</span>
-        <span className="float-cta__preview-short">{es ? "Vista previa" : "Free Preview"}</span>
+        <span className="float-cta__preview-short">{es ? "Vista previa gratis" : "Free Preview"}</span>
       </Link>
-    </div>
+    </aside>
   );
 }

@@ -758,6 +758,7 @@ function resetFloat() {
   bar?.classList.remove("is-in");
   bar?.setAttribute("inert", "");
   root.classList.remove("sticky-chrome-in");
+  document.body?.classList.remove("has-float");
 }
 function onNavigate() {
   heroStop();
@@ -794,6 +795,7 @@ if (bar) {
       bar.classList.remove("is-in");
       bar.setAttribute("inert", "");
       root.classList.remove("sticky-chrome-in");
+      document.body?.classList.remove("has-float");
       return;
     }
     const sentinel = document.querySelector(".hero__btns, .page-hero");
@@ -813,6 +815,7 @@ if (bar) {
     const shown = past && roomy && !covered;
     bar.classList.toggle("is-in", shown);
     root.classList.toggle("sticky-chrome-in", shown);
+    document.body?.classList.toggle("has-float", shown);
     if (shown) bar.removeAttribute("inert");
     else bar.setAttribute("inert", "");
   };
@@ -842,8 +845,8 @@ document.addEventListener("click", (event) => {
   if (megaBtn) {
     const mega = megaBtn.closest("[data-mega]");
     if (mega) {
-      // Mobile/tablet: tap toggles. Desktop uses hover/focus (below).
-      if (!desktopMega()) setMega(!mega.classList.contains("is-open"), mega);
+      // Native button activation handles pointer, Enter, and Space deliberately.
+      setMega(!mega.classList.contains("is-open"), mega);
     }
     return;
   }
@@ -939,12 +942,6 @@ document.addEventListener("pointerout", (event) => {
   if (to instanceof Node && mega.contains(to)) return;
   clearTimeout(megaTimer);
   megaTimer = setTimeout(() => setMega(false), 200);
-});
-document.addEventListener("focusin", (event) => {
-  const mega = event.target instanceof Element ? event.target.closest("[data-mega]") : null;
-  if (!mega || !desktopMega()) return;
-  clearTimeout(megaTimer);
-  setMega(true, mega);
 });
 document.addEventListener("focusout", (event) => {
   const mega = event.target instanceof Element ? event.target.closest("[data-mega]") : null;
@@ -1329,32 +1326,34 @@ document.addEventListener("submit", async (event) => {
           }
         }
       }
+      const accepted = body && body.accepted === true;
       const leadPayload = {
         form_id: form.getAttribute("name") || form.id || metaForm || "lead",
         form_name: metaContentName || metaForm || "lead",
         page_path: location.pathname,
-        source: String(data.get("source") || ""),
+        lead_source: String(data.get("source") || "direct"),
         landing_page: String(data.get("landing_page") || location.pathname),
       };
       const formVariant = form.classList.contains("form--slim") ? "slim" : "full";
-      if (isCountedLead) {
-        // Canonical GA4 key event for every mapped lead form.
+      // GA4 primary only after accepted marketing delivery (not honeypot / generic 200).
+      if (accepted && isCountedLead) {
         track("generate_lead", leadPayload);
       }
-      if (conversion === "preview") {
+      if (accepted && conversion === "preview") {
         track("preview_form_submit", {
           form_variant: formVariant,
           page_path: location.pathname,
           event_role: "diagnostic",
         });
-      } else if (conversion === "audit") {
+      } else if (accepted && conversion === "audit") {
         track("audit_request", {
           form_id: form.getAttribute("name") || form.id || "audit",
           page_path: location.pathname,
           event_role: "diagnostic",
         });
       }
-      if (metaEventId) {
+      // Meta Lead stays on the existing form map + event ID; still requires accepted handoff.
+      if (accepted && metaEventId) {
         const pendingMetaLead = { form: metaForm, path: location.pathname, eventId: metaEventId };
         if (window.__KINEXIS_TRACK_META_LEAD__) {
           window.__KINEXIS_TRACK_META_LEAD__(pendingMetaLead.form, pendingMetaLead.path, pendingMetaLead.eventId);
@@ -1600,6 +1599,7 @@ function flushPendingTrack(channel) {
 }
 
 function track(name, params, options) {
+  if (!isProductionAnalyticsHost()) return;
   if (!consentAllowsAnalytics()) {
     if (!options?.skipQueue && QUEUEABLE_GA.has(name)) queuePendingTrack("ga", name, params);
     return;
@@ -1651,6 +1651,7 @@ function clearMetaArm() {
   metaArmed = false;
 }
 function ensureMeta() {
+  if (!isProductionAnalyticsHost()) return false;
   if (!consentAllowsAds()) return false;
   if (!cfg.metaPixel || !/^\d{5,20}$/.test(cfg.metaPixel)) return false;
   if (metaBooted) {
@@ -1746,6 +1747,12 @@ function englishPath(pathname) {
   return pathname;
 }
 
+function isProductionAnalyticsHost() {
+  return location.hostname === "www.kinexisdigital.com"
+    || location.hostname === "kinexisdigital.com"
+    || (cfg.analyticsTestHost === "localhost" && location.hostname === "localhost");
+}
+
 let gaLoaded = false;
 let gaTimer = 0;
 let gaArmed = false;
@@ -1757,6 +1764,7 @@ function clearGaArm() {
   gaArmed = false;
 }
 function loadGa() {
+  if (!isProductionAnalyticsHost()) return;
   if (!consentAllowsAnalytics()) return;
   if (!cfg.ga || !/^G-[A-Z0-9]+$/.test(cfg.ga)) return;
   if (gaLoaded) return;
@@ -1876,22 +1884,7 @@ document.addEventListener("click", (event) => {
   if (!(link instanceof HTMLAnchorElement)) return;
   const href = link.getAttribute("href") || "";
   if (href.startsWith("tel:")) {
-    const leadPayload = {
-      form_id: "phone_tap",
-      form_name: "phone_tap",
-      page_path: location.pathname,
-      link_url: href,
-    };
-    track("generate_lead", leadPayload);
-    track("phone_tap", { link_url: href, page_path: location.pathname, event_role: "diagnostic" });
-    let phoneEventId = "";
-    try { phoneEventId = crypto.randomUUID(); } catch { /* unavailable */ }
-    trackMeta("Lead", {
-      content_name: "phone_tap",
-      form_path: location.pathname,
-      content_category: location.pathname,
-      lang: document.documentElement.lang.toLowerCase().startsWith("es") ? "es" : "en",
-    }, phoneEventId ? { eventID: phoneEventId } : undefined);
+    track("phone_tap", { link_url: "tel", page_path: location.pathname, event_role: "diagnostic", method: "tel" });
     return;
   }
   if (!cfg.ga || !/^G-[A-Z0-9]+$/.test(cfg.ga)) return;

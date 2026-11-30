@@ -25,6 +25,13 @@ const postSlugs = new Set(POSTS.map((p) => p.slug));
 const pagePaths = new Set(Object.values(PAGES).map((p) => normalizeOwnedPath(p.path)));
 const industrySlugs = new Set(INDUSTRIES.map((i) => i.slug));
 
+for (const industry of INDUSTRIES.filter((item) => item.status === "live")) {
+  assert.ok(
+    !/pricing|cost/i.test(industry.metaTitle),
+    `Hub title targets pricing intent: ${industry.slug}`,
+  );
+}
+
 for (const slug of FORBIDDEN_BLOG_SLUGS) {
   assert.ok(!postSlugs.has(slug), `Forbidden blog slug present (cannibalizes /pricing): ${slug}`);
 }
@@ -73,7 +80,14 @@ for (const row of KEYWORD_OWNERSHIP) {
   } else if (owns.startsWith("/industries/")) {
     const slug = owns.slice("/industries/".length);
     assert.ok(industrySlugs.has(slug), `Owned industry hub missing: ${owns}`);
-  } else if (owns === "/pricing" || owns === "/web-design" || owns === "/seo-services" || owns === "/portfolio") {
+  } else if (
+    owns === "/pricing" ||
+    owns === "/web-design" ||
+    owns === "/seo-services" ||
+    owns === "/portfolio" ||
+    owns === "/services" ||
+    owns === "/industries"
+  ) {
     assert.ok(pagePaths.has(owns), `Owned page missing from PAGES: ${owns}`);
   }
 }

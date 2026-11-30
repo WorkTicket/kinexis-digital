@@ -5,6 +5,7 @@ import { POSTS } from "@/lib/content";
 import { contentMetadata } from "@/lib/seo";
 import { ArticleSchema } from "@/components/JsonLd";
 import { PageHero, Section, CtaBand, Faq } from "@/components/ui";
+import PreviewBar from "@/components/PreviewBar";
 import { BlogFigureList } from "@/components/BlogFigures";
 import { EN_POST_CONTENT } from "@/data/posts-en";
 import { BLOG_IMAGE_WIDTHS, IMAGE_SIZES, imageSrcSet, imageVariant, still } from "@/lib/image-sources";
@@ -75,6 +76,7 @@ export default async function BlogPostPage({ params }: Props) {
         className="page-hero--article"
         eyebrow={post.category}
         h1={post.title}
+        previewBar={false}
         sub={
           <span className="blog-post__byline">
             <span className="blog-post__author">Kinexis Digital</span>
@@ -125,13 +127,25 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="blog-post__content prose">
               <p className="blog-post__lead">{content.lead}</p>
 
-              {content.sections.map((section, idx) => (
-                <section key={idx} className="blog-section">
-                  <h2>{section.h2}</h2>
-                  <div className="blog-section__body" dangerouslySetInnerHTML={{ __html: section.html }} />
-                  <BlogFigureList slug={slug} index={idx} sectionCount={content.sections.length} />
-                </section>
-              ))}
+              {content.sections.map((section, idx) => {
+                const introEnd = idx === 0 ? section.html.search(/<\/p>/i) + 4 : 0;
+                const placePreviewAfterIntro = idx === 0 && introEnd > 3;
+                return (
+                  <section key={idx} className="blog-section">
+                    <h2>{section.h2}</h2>
+                    {placePreviewAfterIntro ? (
+                      <>
+                        <div className="blog-section__body" dangerouslySetInnerHTML={{ __html: section.html.slice(0, introEnd) }} />
+                        <PreviewBar locale="en" />
+                        <div className="blog-section__body" dangerouslySetInnerHTML={{ __html: section.html.slice(introEnd) }} />
+                      </>
+                    ) : (
+                      <div className="blog-section__body" dangerouslySetInnerHTML={{ __html: section.html }} />
+                    )}
+                    <BlogFigureList slug={slug} index={idx} sectionCount={content.sections.length} />
+                  </section>
+                );
+              })}
 
               {content.faqs?.length ? (
                 <section className="blog-section blog-section--faq">

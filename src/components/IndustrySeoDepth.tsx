@@ -8,6 +8,7 @@ import {
 } from "@/data/industry-seo-depth";
 import { DeferredImg } from "./DeferredImg";
 import { HL } from "./ui";
+import { articleForIndustry } from "@/lib/industry-grammar";
 
 function tradeNoun(industry: Industry) {
   if (industry.slug === "hvac") return "HVAC";
@@ -33,6 +34,7 @@ export default function IndustrySeoDepth({
   if (!depth) return null;
 
   const noun = tradeNoun(industry);
+  const article = articleForIndustry(industry.slug);
   const es = locale === "es";
   const displayName = es
     ? industry.slug === "hvac" ? "HVAC" : industry.name.toLocaleLowerCase()
@@ -53,8 +55,8 @@ export default function IndustrySeoDepth({
       }
     : {
         examples: `${industry.name} Website Example`,
-        pages: `Pages We Build for a ${industry.name} Website`,
-        cost: `What a ${industry.name} Website Costs With Kinexis`,
+        pages: `Pages We Build for ${article} ${industry.name} Website`,
+        cost: `What ${article} ${industry.name} Website Costs With Kinexis`,
         process: "From Free Preview to Launch",
         demo: "Demo template",
         visit: "Visit",

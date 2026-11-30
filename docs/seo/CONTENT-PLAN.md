@@ -82,6 +82,13 @@ One primary URL per commercial intent. Secondaries support; they do not get a se
 | Keyword / intent | Owns it | Notes |
 |---|---|---|
 | contractor website design | `/web-design` | Service page |
+| contractor web design / web design for contractors / general contractor website design / website design contractor | `/web-design` | Synonyms |
+| websites for contractors | `/industries` | Industry directory |
+| home service website design | `/services` | Services overview |
+| web design roofers | `/industries/roofing` | Trade hub |
+| landscaping SEO / contractor SEO / plumbing SEO | `/seo-services` | Commercial SEO service |
+| home services SEO | `/blog/local-seo-get-found-get-called` | Guide intent |
+| lawn care website design | `/blog/lawn-care-website-pages` | Temporary owner until `/industries/lawn-care` is live |
 | plumber website design / website design for plumbers | `/industries/plumbing` | Hub |
 | landscaping website design | `/industries/landscaping` | Hub |
 | HVAC / electrician / roofing / garage door / pressure washing / … design | `/industries/{trade}` | Matching live hub |
@@ -90,6 +97,13 @@ One primary URL per commercial intent. Secondaries support; they do not get a se
 | contractor website cost / how much does a contractor website cost | **`/pricing`** | **Do not create a blog cost article for this** |
 | plumber website cost | `/blog/plumber-website-cost` | Trade cost series |
 | landscaping / HVAC / … website cost | `/blog/{trade}-website-cost` | Same series |
+| plumbing website design pricing / plumber website pricing | `/blog/plumber-website-cost` | Pricing intent; hub titles target design, not pricing |
+| HVAC website design pricing | `/blog/hvac-website-cost` | Pricing intent; hub titles target design, not pricing |
+| electrician website design pricing | `/blog/electrician-website-cost` | Pricing intent; hub titles target design, not pricing |
+| roofing website design pricing | `/blog/roofing-website-cost` | Pricing intent; hub titles target design, not pricing |
+| garage door website design pricing | `/blog/garage-door-website-cost` | Pricing intent; hub titles target design, not pricing |
+| landscaping website design pricing | `/blog/landscaping-website-cost` | Pricing intent; hub titles target design, not pricing |
+| tree service website design pricing | `/blog/tree-service-website-cost` | Pricing intent; hub titles target design, not pricing |
 | contractor website checklist / what to put on the site | `/blog/web-design-for-contractors` | Shared checklist |
 | contractor website not generating leads / mistakes | `/blog/website-mistakes-that-cost-you-calls` | Keep purpose separate from conversion article |
 | turn clicks into calls / conversion | `/blog/turn-clicks-into-calls` | Separate from mistakes |

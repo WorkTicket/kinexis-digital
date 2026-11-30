@@ -268,7 +268,7 @@ test.describe("marketing journeys", () => {
     ] as const;
     for (const [spanishPath, englishPath] of equivalents) {
       await page.goto(spanishPath);
-      const englishLink = page.locator('[data-lang-locale="en"]');
+      const englishLink = page.locator('.header-language-links--desktop [data-lang-locale="en"]');
       await expect(englishLink).toHaveAttribute("href", englishPath);
       const response = await page.request.get(englishPath, { maxRedirects: 0 });
       expect(response.status()).toBe(200);
@@ -278,7 +278,7 @@ test.describe("marketing journeys", () => {
   test("translated checkout utility switches between Spanish and English routes", async ({ page }) => {
     for (const [spanishPath, englishPath] of [["/es/pay", "/pay"], ["/es/pay/thanks", "/pay/thanks"]] as const) {
       await page.goto(spanishPath);
-      await expect(page.locator('[data-lang-locale="en"]')).toHaveAttribute("href", englishPath);
+      await expect(page.locator('.header-language-links--desktop [data-lang-locale="en"]')).toHaveAttribute("href", englishPath);
       await expect(page.locator("html")).toHaveAttribute("lang", "es");
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     }
@@ -439,7 +439,7 @@ test.describe("marketing journeys", () => {
       return route.fulfill({
         status: submissions === 1 ? 502 : 200,
         contentType: "application/json",
-        body: JSON.stringify(submissions === 1 ? { error: "Mock delivery failure" } : { ok: true }),
+        body: JSON.stringify(submissions === 1 ? { error: "Mock delivery failure" } : { ok: true, accepted: true }),
       });
     });
     await page.goto("/");
@@ -471,7 +471,7 @@ test.describe("marketing journeys", () => {
     await page.route("**/api/contact", (route) => route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ ok: true }),
+      body: JSON.stringify({ ok: true, accepted: true }),
     }));
     await page.goto("/");
     await waitForBoot(page);
@@ -497,7 +497,7 @@ test.describe("marketing journeys", () => {
     let submitted = "";
     await page.route("**/api/contact", async (route) => {
       submitted = route.request().postData() || "";
-      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, accepted: true }) });
     });
     await page.goto("/?utm_source=first_source&utm_campaign=first_campaign&utm_source=ambiguous&gclid=click-id&fbclid=fb-id");
     await waitForBoot(page);
@@ -543,7 +543,7 @@ test.describe("marketing journeys", () => {
     await page.route("**/api/contact", (route) => route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ ok: true }),
+      body: JSON.stringify({ ok: true, accepted: true }),
     }));
     await page.goto("/");
     await waitForBoot(page);
@@ -569,7 +569,7 @@ test.describe("marketing journeys", () => {
     await page.route("**/api/contact", (route) => route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ ok: true }),
+      body: JSON.stringify({ ok: true, accepted: true }),
     }));
     await page.goto("/audit");
     await waitForBoot(page);
@@ -598,7 +598,7 @@ test.describe("marketing journeys", () => {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({ ok: true }),
+        body: JSON.stringify({ ok: true, accepted: true }),
       });
     });
     const forms = [
@@ -619,7 +619,16 @@ test.describe("marketing journeys", () => {
       await page.goto(item.path);
       await waitForBoot(page);
       if (item.kind === "booking") {
-        await page.locator(".booking-cal__day:not([disabled])").first().click();
+        const enabledDays = page.locator(".booking-cal__day:not([disabled])");
+        await page.locator(".booking-cal__days").waitFor({ state: "visible" });
+        await page.waitForFunction(() => document.querySelectorAll(".booking-cal__day").length > 0);
+        if (await enabledDays.count() === 0) {
+          const nextMonth = page.getByRole("button", { name: "Next month" });
+          await expect(nextMonth).toBeEnabled();
+          await nextMonth.click();
+        }
+        await expect(enabledDays.first()).toBeVisible();
+        await enabledDays.first().click();
         await page.locator(".booking-cal__slots button").first().click();
       }
       const form = page.locator(item.selector);
@@ -676,7 +685,7 @@ test.describe("marketing journeys", () => {
     let updateSubmission = "";
     await page.route("**/api/contact", async (route) => {
       updateSubmission = route.request().postDataBuffer()?.toString("latin1") || "";
-      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, accepted: true }) });
     });
     await page.goto("/update");
     await waitForBoot(page);
@@ -906,11 +915,23 @@ test.describe("marketing journeys", () => {
       document.querySelector('a[href^="tel:"]')?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     await firePhoneTap();
-    await expect.poll(async () => (await gaEvents(page)).filter((event) => event.name === "generate_lead").length).toBe(1);
     await expect.poll(async () => (await gaEvents(page)).filter((event) => event.name === "phone_tap").length).toBe(1);
+    expect((await gaEvents(page)).filter((event) => event.name === "generate_lead")).toHaveLength(0);
+    expect(await page.evaluate(() => {
+      const queue: unknown[] = (window as unknown as { fbq?: { queue?: unknown[] } }).fbq?.queue ?? [];
+      return queue.filter((entry): entry is unknown[] => Array.isArray(entry))
+        .filter((args) => args[0] === "track" && args[1] === "Lead").length;
+    })).toBe(0);
 
     await setConsent(page, true, true);
     await firePhoneTap();
+    expect((await gaEvents(page)).filter((event) => event.name === "generate_lead")).toHaveLength(0);
+    expect(await page.evaluate(() => {
+      const queue: unknown[] = (window as unknown as { fbq?: { queue?: unknown[] } }).fbq?.queue ?? [];
+      return queue.filter((entry): entry is unknown[] => Array.isArray(entry))
+        .filter((args) => args[0] === "track" && args[1] === "Lead").length;
+    })).toBe(0);
+    await page.evaluate(() => window.__KINEXIS_TRACK_META_LEAD__?.("home", "/", "consent-test-accepted"));
     await expect.poll(() => page.evaluate(() => Boolean((window as Window & { fbq?: { queue?: unknown[] } }).fbq?.queue?.length))).toBe(true);
 
     const beforeWithdraw = await page.evaluate(() => {
@@ -927,10 +948,11 @@ test.describe("marketing journeys", () => {
     });
     expect(beforeWithdraw.metaPageViews).toBe(1);
     expect(beforeWithdraw.metaInitializations).toBe(1);
-    expect(beforeWithdraw.metaLeads).toBeGreaterThanOrEqual(1);
+    expect(beforeWithdraw.metaLeads).toBe(1);
 
     await setConsent(page, true, false);
     await firePhoneTap();
+    await page.evaluate(() => window.__KINEXIS_TRACK_META_LEAD__?.("home", "/", "consent-test-pending"));
     const adsWithdrawn = await page.evaluate(() => {
       const dataLayer = (window as Window & { dataLayer?: unknown[] }).dataLayer ?? [];
       const entries = dataLayer.map((item) => Array.from(item as ArrayLike<unknown>) as unknown[]);
@@ -942,8 +964,8 @@ test.describe("marketing journeys", () => {
         revoked: fbq?.queue?.some((args) => args[0] === "consent" && args[1] === "revoke") ?? false,
       };
     });
-    // generate_lead + phone_tap still record in GA after ads withdrawal; Meta Lead does not.
-    expect(adsWithdrawn.gaEvents).toBe(beforeWithdraw.gaEvents + 2);
+    // phone_tap still records in GA after ads withdrawal; Meta Lead does not. No generate_lead on tel.
+    expect(adsWithdrawn.gaEvents).toBe(beforeWithdraw.gaEvents + 1);
     expect(adsWithdrawn.adStorage).toBe("denied");
     expect(adsWithdrawn.leads).toBe(beforeWithdraw.metaLeads);
     expect(adsWithdrawn.revoked).toBe(true);
@@ -968,7 +990,7 @@ test.describe("marketing journeys", () => {
     expect(denied.lastConsent?.analytics_storage).toBe("denied");
     expect(denied.meta.some((args) => args[0] === "consent" && args[1] === "revoke")).toBe(true);
     expect(denied.meta.filter((args) => args[0] === "track" && args[1] === "PageView")).toHaveLength(1);
-    // Re-accepting ads flushes the Lead queued while ads were withdrawn.
+    // Re-accepting ads flushes the independently queued accepted-lead event.
     expect(denied.meta.filter((args) => args[0] === "track" && args[1] === "Lead").length).toBe(beforeWithdraw.metaLeads + 1);
 
     await setConsent(page, true, true);

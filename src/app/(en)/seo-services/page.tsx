@@ -9,9 +9,9 @@ export default function Page() {
   return (
     <>
       <PageSchema page="seo-services" faqs={SEO_FAQS} />
-      <PageHero className="seo-hero" h1="SEO That Helps The Right People Find You" mark="Find You" sub="We improve the technical setup, pages, and content that help customers discover your business through Google." image="local-seo" imageAlt="Map pins and a local search panel" />
+      <PageHero className="seo-hero" h1="Contractor SEO That Helps the Right Customers Find You" mark="Find You" sub="We improve the technical setup, pages, and content that help customers discover your business through Google." image="local-seo" imageAlt="Map pins and a local search panel" />
       <Section>
-        <h2 className="center"><HL text="What We Work On" mark="Work On" /></h2>
+        <h2 className="center"><HL text="What Contractor SEO Covers" mark="Covers" /></h2>
         <div className="grid grid--3">
           <IconCard title="Technical Setup" text="We check crawling, indexing, speed, mobile use, sitemaps, and structured data so Google can read the site." icon="technical-seo" />
           <IconCard title="Page Improvements" text="We refine titles, descriptions, headings, and internal links around how your customers actually search." icon="on-page-optimization" />
@@ -32,7 +32,15 @@ export default function Page() {
           <h2 className="center">Common SEO Questions</h2>
         <Faq items={SEO_FAQS} />
       </Section>
-      <CtaBand h="Want A Site Built To Get Found?" mark="Built To Get Found" sub="Start with a free homepage preview built for search and local calls." btn="Get My Free Preview" href="/contact" />
+      <CtaBand
+        h="Want A Clear Next Step On Search?"
+        mark="Next Step On Search"
+        sub="Request a website audit focused on crawlability, titles, and call paths—or book a short strategy call. No pilot price or ranking promise without a written quote."
+        btn="Request A Free Audit"
+        href="/audit"
+        secondary="Book A Strategy Call"
+        secondaryHref="/strategy-call"
+      />
     </>
   );
 }

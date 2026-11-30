@@ -43,6 +43,10 @@ const COPY = {
   },
 } as const;
 
+export function cookiePreferencesLabel(locale: "en" | "es-419" | "es-ES") {
+  return COPY[locale === "en" ? "en" : "es"].prefs;
+}
+
 const COOKIE_SVG = (
   <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
     <circle cx="24" cy="24" r="21.5" fill="#0b3dff" />
@@ -155,6 +159,11 @@ export default function CookieConsent({
       <script
         dangerouslySetInnerHTML={{
           __html: `(function(){var r=document.getElementById("kx-consent");if(!r)return;r.__kxConsentKeyboardReady=!0;var banner=r.querySelector("[data-consent-banner]"),fab=r.querySelector("[data-consent-fab]"),lastOpen=!1;function open(){return document.documentElement.classList.contains("consent-open")}function items(){return banner?[...banner.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(function(e){return e.getClientRects().length&&!e.closest("[hidden]")}):[]}function focusFirst(){var a=items();if(a[0])a[0].focus({preventScroll:!0})}function restoreFocus(){if(fab&&!fab.hidden){var s=getComputedStyle(fab);if(s.display!=="none"&&s.visibility!=="hidden"&&Number(s.opacity)>.05){fab.focus({preventScroll:!0});if(document.activeElement===fab)return}}var target=document.querySelector("#content");if(!target)return;var had=target.hasAttribute("tabindex");if(!had)target.setAttribute("tabindex","-1");target.focus({preventScroll:!0});if(!had)target.addEventListener("blur",function(){target.removeAttribute("tabindex")},{once:!0})}function sync(){var now=open();if(now&&!lastOpen)requestAnimationFrame(focusFirst);if(!now&&lastOpen)requestAnimationFrame(restoreFocus);lastOpen=now}new MutationObserver(sync).observe(document.documentElement,{attributes:!0,attributeFilter:["class"]});new MutationObserver(sync).observe(r,{subtree:!0,childList:!0,attributes:!0,attributeFilter:["hidden","class"]});document.addEventListener("focusin",function(e){if(open()&&banner&&!banner.contains(e.target))focusFirst()});document.addEventListener("keydown",function(e){if(!open())return;if(e.key==="Escape"){e.preventDefault();var reject=r.querySelector("[data-consent-reject]");if(reject)reject.click();return}if(e.key!=="Tab")return;var a=items();if(!a.length)return;var first=a[0],last=a[a.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});sync()})()`,
+        }}
+      />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `document.addEventListener("click",function(e){var t=e.target instanceof Element?e.target.closest("[data-consent-open]"):null;if(t){e.preventDefault();window.dispatchEvent(new Event("kinexis:open-consent"))}});`,
         }}
       />
     </div>

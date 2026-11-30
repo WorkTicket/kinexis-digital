@@ -8,6 +8,7 @@ import { LeaveFacebookReview } from "./FacebookReviews";
 import { LeaveTrustpilotReview } from "./TrustpilotReviews";
 import { UnifiedReviewCard } from "./UnifiedReviewCard";
 import { HL } from "./ui";
+import type { ReviewSource } from "@/lib/review-display";
 
 type ReviewsSectionProps = {
   /** Homepage band: curated quotes + CTA to /reviews only. */
@@ -19,6 +20,8 @@ type ReviewsSectionProps = {
   sub?: string;
   ctaLabel?: string;
   ctaHref?: string;
+  locale?: "en" | "es";
+  sourceLabels?: Partial<Record<ReviewSource, string>>;
 };
 
 /** Recent reviews for the homepage and project pages — one shared card format. */
@@ -31,6 +34,8 @@ export default async function ReviewsSection({
   sub,
   ctaLabel = "Read More Reviews",
   ctaHref = "/reviews",
+  locale = "en",
+  sourceLabels,
 }: ReviewsSectionProps) {
   // Homepage keeps curated quotes only so the first paint never waits on
   // Facebook / Trustpilot / KV. Live aggregation stays on /reviews.
@@ -48,7 +53,7 @@ export default async function ReviewsSection({
         <h2 className="center"><HL text={title} mark={mark} /></h2>
         {sub ? <p className="center muted">{sub}</p> : null}
         <div className="review-cards">
-          {reviews.map((review) => <UnifiedReviewCard key={review.id} review={review} />)}
+          {reviews.map((review) => <UnifiedReviewCard key={review.id} review={review} locale={locale} sourceLabels={sourceLabels} />)}
         </div>
         <div className="review-actions spaced">
           <Link className="btn btn--primary" href={ctaHref} prefetch={false}>{ctaLabel}</Link>

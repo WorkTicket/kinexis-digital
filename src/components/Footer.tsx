@@ -13,6 +13,7 @@ import LanguageSwitch from "./LanguageSwitch";
 import { FOOTER_LOGO_WIDTHS, IMAGE_SIZES, footerLogoSrc, footerLogoSrcSet } from "@/lib/image-sources";
 import { SITE, telHref } from "@/lib/site";
 import { TRUSTPILOT_PROFILE_URL } from "@/lib/trustpilot";
+import { cookiePreferencesLabel } from "./CookieConsent";
 
 const legalLink =
   "rounded-sm text-sm text-white/65 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-bright";
@@ -152,6 +153,14 @@ export default function Footer({ locale }: { locale: Locale }) {
               label={chrome.language}
               mirroredPaths={MIRROR_PATHS}
             />
+            <button
+              type="button"
+              className={legalLink}
+              data-consent-open=""
+              aria-label={cookiePreferencesLabel(locale)}
+            >
+              {cookiePreferencesLabel(locale)}
+            </button>
             <nav aria-label={chrome.legal} className="footer-policies">
               <Link className={legalLink} href={hrefFor("/terms")} prefetch={false}>{chrome.terms}</Link>
               <span className="footer-policies__dot" aria-hidden="true" />
