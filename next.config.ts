@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   experimental: {
     cpus: 4,
+    globalNotFound: true,
     // Keep the shared site stylesheet in its hashed, independently cacheable
     // asset. The full production sheet is ~250 KiB; inlining it duplicates that
     // payload in every HTML response and in the RSC stream. Keep it blocking:

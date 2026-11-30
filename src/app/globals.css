@@ -147,6 +147,11 @@ html{
   --font-poppins:"poppins Fallback",Arial,sans-serif!important;
   --font-poppins-display:"poppinsDisplay","poppinsDisplay Fallback",Arial,sans-serif;
 }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--brand-cobalt,#0b3dff);
+  outline-offset:2px;
+}
+.footer :focus-visible,.announce :focus-visible{outline-color:#fff}
 html.is-meta-webview{--iab-extra:14px}
 /* Meta/IG/Messenger in-app browsers: safer viewport math + sticky header insets. */
 html.is-meta-webview .header{
@@ -871,7 +876,7 @@ html.lp-route body{--announce-h:0px}
   .nav>a:focus-visible,
   .nav>.mega>.mega__btn:focus-visible{
     color:#c44e00;
-    outline:3px solid color-mix(in srgb,var(--accent) 32%,transparent);outline-offset:2px;
+    outline:3px solid var(--brand-cobalt);outline-offset:2px;
   }
   .nav>a:focus-visible::before,
   .nav>.mega>.mega__btn:focus-visible::before{
@@ -1128,7 +1133,7 @@ html.lp-route body{--announce-h:0px}
 .hero__film.is-playing{opacity:1}
 @media (prefers-reduced-motion:no-preference){.hero__film{transition:opacity .45s ease}}
 .hero .hero__play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
-.hero .hero__play:focus-visible{outline:none}
+.hero .hero__play:focus-visible{outline:3px solid var(--brand-cobalt);outline-offset:4px}
 .hero .hero__play:focus-visible .play{outline:3px solid var(--brand-cobalt);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){
   .play{transition:none}
@@ -1427,7 +1432,7 @@ html.lp-route body{--announce-h:0px}
 .trade-index__item:hover{background:#f4f7ff}
 .trade-index__item:hover .trade-index__name{color:var(--accent-dark)}
 .trade-index__item:hover .trade-index__go{background:var(--brand-orange);color:var(--brand-navy);transform:translateX(3px)}
-.trade-index__item:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--brand-cobalt);position:relative;z-index:1}
+.trade-index__item:focus-visible{outline:3px solid var(--brand-cobalt);outline-offset:-3px;box-shadow:inset 0 0 0 3px var(--brand-cobalt);position:relative;z-index:1}
 .trade-index__item:hover:focus-visible{box-shadow:inset 0 0 0 3px var(--brand-cobalt)}
 .trade-index__item--more{background:var(--bg-tint)}
 .trade-index__item--more .trade-index__more-mark{
@@ -1449,7 +1454,7 @@ html.lp-route body{--announce-h:0px}
   background:var(--brand-navy);color:var(--brand-orange);transform:scale(1.05);
 }
 .trade-index__outro-link:focus-visible{
-  outline:none;border-radius:12px;box-shadow:0 0 0 3px var(--brand-cobalt);
+  outline:3px solid var(--brand-cobalt);outline-offset:2px;border-radius:12px;box-shadow:0 0 0 3px var(--brand-cobalt);
 }
 .trade-index__more-mark{
   display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
