@@ -268,7 +268,7 @@ test.describe("marketing journeys", () => {
     ] as const;
     for (const [spanishPath, englishPath] of equivalents) {
       await page.goto(spanishPath);
-      const englishLink = page.locator('[data-lang-locale="en"]');
+      const englishLink = page.locator('.header-language-links--desktop [data-lang-locale="en"]');
       await expect(englishLink).toHaveAttribute("href", englishPath);
       const response = await page.request.get(englishPath, { maxRedirects: 0 });
       expect(response.status()).toBe(200);
@@ -278,7 +278,7 @@ test.describe("marketing journeys", () => {
   test("translated checkout utility switches between Spanish and English routes", async ({ page }) => {
     for (const [spanishPath, englishPath] of [["/es/pay", "/pay"], ["/es/pay/thanks", "/pay/thanks"]] as const) {
       await page.goto(spanishPath);
-      await expect(page.locator('[data-lang-locale="en"]')).toHaveAttribute("href", englishPath);
+      await expect(page.locator('.header-language-links--desktop [data-lang-locale="en"]')).toHaveAttribute("href", englishPath);
       await expect(page.locator("html")).toHaveAttribute("lang", "es");
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     }
