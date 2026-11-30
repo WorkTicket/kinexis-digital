@@ -1331,7 +1331,7 @@ document.addEventListener("submit", async (event) => {
         form_id: form.getAttribute("name") || form.id || metaForm || "lead",
         form_name: metaContentName || metaForm || "lead",
         page_path: location.pathname,
-        source: String(data.get("source") || ""),
+        lead_source: String(data.get("source") || "direct"),
         landing_page: String(data.get("landing_page") || location.pathname),
       };
       const formVariant = form.classList.contains("form--slim") ? "slim" : "full";
@@ -1599,6 +1599,7 @@ function flushPendingTrack(channel) {
 }
 
 function track(name, params, options) {
+  if (!isProductionAnalyticsHost()) return;
   if (!consentAllowsAnalytics()) {
     if (!options?.skipQueue && QUEUEABLE_GA.has(name)) queuePendingTrack("ga", name, params);
     return;
@@ -1650,6 +1651,7 @@ function clearMetaArm() {
   metaArmed = false;
 }
 function ensureMeta() {
+  if (!isProductionAnalyticsHost()) return false;
   if (!consentAllowsAds()) return false;
   if (!cfg.metaPixel || !/^\d{5,20}$/.test(cfg.metaPixel)) return false;
   if (metaBooted) {
@@ -1745,6 +1747,10 @@ function englishPath(pathname) {
   return pathname;
 }
 
+function isProductionAnalyticsHost() {
+  return location.hostname === "www.kinexisdigital.com" || location.hostname === "kinexisdigital.com";
+}
+
 let gaLoaded = false;
 let gaTimer = 0;
 let gaArmed = false;
@@ -1756,6 +1762,7 @@ function clearGaArm() {
   gaArmed = false;
 }
 function loadGa() {
+  if (!isProductionAnalyticsHost()) return;
   if (!consentAllowsAnalytics()) return;
   if (!cfg.ga || !/^G-[A-Z0-9]+$/.test(cfg.ga)) return;
   if (gaLoaded) return;

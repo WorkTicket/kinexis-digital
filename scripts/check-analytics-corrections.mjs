@@ -43,20 +43,25 @@ assert.deepEqual(attribution.sanitizeMarketingAttribution({
 }), {});
 
 const boot = await readFile(path.join(root, "public/assets/js/boot.js"), "utf8");
+const bookingCalendar = await readFile(path.join(root, "src/components/BookingCalendar.tsx"), "utf8");
 assert.match(boot, /track\("generate_lead",\s*leadPayload\)/);
 assert.match(boot, /accepted\s*&&\s*isCountedLead/);
 assert.match(boot, /body\.accepted\s*===\s*true/);
-const telBranch = boot.match(/if \(href\.startsWith\("tel:"\)\) \{([\s\S]*?)\n  \}/)?.[1];
-assert.ok(telBranch, "tel: click branch must exist");
-assert.doesNotMatch(
-  telBranch,
-  /generate_lead|trackMeta\(["']Lead|link_url:\s*href/,
-  "tel: clicks must not send a lead, Meta Lead, or raw telephone URL",
-);
-assert.match(
-  telBranch,
-  /track\("phone_tap",\s*\{\s*link_url:\s*"tel",\s*page_path:\s*location\.pathname,\s*event_role:\s*"diagnostic",\s*method:\s*"tel"\s*\}\)/,
-);
+const telStart = boot.indexOf('if (href.startsWith("tel:"))');
+const telEnd = boot.indexOf("return;", telStart);
+assert.notEqual(telStart, -1, "tel: click branch must exist");
+assert.notEqual(telEnd, -1, "tel: click branch must return");
+const telBranch = boot.slice(telStart, telEnd);
+assert.doesNotMatch(telBranch, /generate_lead|trackMeta\("Lead"|link_url:\s*href/);
+assert.match(telBranch, /track\("phone_tap",\s*\{\s*link_url:\s*"tel",\s*page_path:\s*location\.pathname,\s*event_role:\s*"diagnostic",\s*method:\s*"tel"\s*\}\)/);
+assert.match(boot, /lead_source:\s*String\(data\.get\("source"\)\s*\|\|\s*"direct"\)/);
+assert.doesNotMatch(boot, /(?:^|[,{]\s*)source:\s*String\(data\.get\("source"\)/);
+assert.match(boot, /function isProductionAnalyticsHost\(\)[\s\S]*?location\.hostname === "www\.kinexisdigital\.com" \|\| location\.hostname === "kinexisdigital\.com"/);
+assert.match(boot, /function track\(name, params, options\) \{\s*if \(!isProductionAnalyticsHost\(\)\) return;/);
+assert.match(boot, /function ensureMeta\(\) \{\s*if \(!isProductionAnalyticsHost\(\)\) return false;/);
+assert.match(boot, /function loadGa\(\) \{\s*if \(!isProductionAnalyticsHost\(\)\) return;/);
+assert.match(bookingCalendar, /name:\s*"strategy_call_request"[\s\S]*?event_role:\s*"diagnostic"/);
+assert.match(bookingCalendar, /lead_source:\s*String\(data\.get\("source"\)\s*\|\|\s*"direct"\)/);
 assert.match(boot, /event_role:\s*"diagnostic"/);
 assert.match(boot, /QUEUEABLE_GA/);
 assert.match(boot, /flushPendingTrack/);
