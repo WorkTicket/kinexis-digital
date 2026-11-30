@@ -90,6 +90,13 @@ One primary URL per commercial intent. Secondaries support; they do not get a se
 | contractor website cost / how much does a contractor website cost | **`/pricing`** | **Do not create a blog cost article for this** |
 | plumber website cost | `/blog/plumber-website-cost` | Trade cost series |
 | landscaping / HVAC / … website cost | `/blog/{trade}-website-cost` | Same series |
+| plumbing website design pricing / plumber website pricing | `/blog/plumber-website-cost` | Pricing intent; hub titles target design, not pricing |
+| HVAC website design pricing | `/blog/hvac-website-cost` | Pricing intent; hub titles target design, not pricing |
+| electrician website design pricing | `/blog/electrician-website-cost` | Pricing intent; hub titles target design, not pricing |
+| roofing website design pricing | `/blog/roofing-website-cost` | Pricing intent; hub titles target design, not pricing |
+| garage door website design pricing | `/blog/garage-door-website-cost` | Pricing intent; hub titles target design, not pricing |
+| landscaping website design pricing | `/blog/landscaping-website-cost` | Pricing intent; hub titles target design, not pricing |
+| tree service website design pricing | `/blog/tree-service-website-cost` | Pricing intent; hub titles target design, not pricing |
 | contractor website checklist / what to put on the site | `/blog/web-design-for-contractors` | Shared checklist |
 | contractor website not generating leads / mistakes | `/blog/website-mistakes-that-cost-you-calls` | Keep purpose separate from conversion article |
 | turn clicks into calls / conversion | `/blog/turn-clicks-into-calls` | Separate from mistakes |

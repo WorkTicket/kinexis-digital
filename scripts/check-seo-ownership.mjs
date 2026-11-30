@@ -25,6 +25,13 @@ const postSlugs = new Set(POSTS.map((p) => p.slug));
 const pagePaths = new Set(Object.values(PAGES).map((p) => normalizeOwnedPath(p.path)));
 const industrySlugs = new Set(INDUSTRIES.map((i) => i.slug));
 
+for (const industry of INDUSTRIES.filter((item) => item.status === "live")) {
+  assert.ok(
+    !/pricing|cost/i.test(industry.metaTitle),
+    `Hub title targets pricing intent: ${industry.slug}`,
+  );
+}
+
 for (const slug of FORBIDDEN_BLOG_SLUGS) {
   assert.ok(!postSlugs.has(slug), `Forbidden blog slug present (cannibalizes /pricing): ${slug}`);
 }

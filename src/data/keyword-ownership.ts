@@ -61,6 +61,46 @@ export const KEYWORD_OWNERSHIP: KeywordOwnership[] = [
   { intent: "junk removal website cost", owns: "/blog/junk-removal-website-cost" },
   { intent: "tree service website cost", owns: "/blog/tree-service-website-cost" },
   {
+    intent: "plumbing website design pricing",
+    owns: "/blog/plumber-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
+    intent: "plumber website pricing",
+    owns: "/blog/plumber-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
+    intent: "hvac website design pricing",
+    owns: "/blog/hvac-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
+    intent: "electrician website design pricing",
+    owns: "/blog/electrician-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
+    intent: "roofing website design pricing",
+    owns: "/blog/roofing-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
+    intent: "garage door website design pricing",
+    owns: "/blog/garage-door-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
+    intent: "landscaping website design pricing",
+    owns: "/blog/landscaping-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
+    intent: "tree service website design pricing",
+    owns: "/blog/tree-service-website-cost",
+    notes: "Pricing intent; hub must not use Pricing in title",
+  },
+  {
     intent: "contractor website checklist",
     owns: "/blog/web-design-for-contractors",
     notes: "Shared checklist",
