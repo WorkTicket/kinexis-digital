@@ -46,8 +46,17 @@ const boot = await readFile(path.join(root, "public/assets/js/boot.js"), "utf8")
 assert.match(boot, /track\("generate_lead",\s*leadPayload\)/);
 assert.match(boot, /accepted\s*&&\s*isCountedLead/);
 assert.match(boot, /body\.accepted\s*===\s*true/);
-assert.doesNotMatch(boot, /if \(href\.startsWith\("tel:"\)\) \{[\s\S]*?track\("generate_lead"/);
-assert.match(boot, /track\("phone_tap",\s*\{\s*page_path:\s*location\.pathname,\s*event_role:\s*"diagnostic"\s*\}\)/);
+const telBranch = boot.match(/if \(href\.startsWith\("tel:"\)\) \{([\s\S]*?)\n  \}/)?.[1];
+assert.ok(telBranch, "tel: click branch must exist");
+assert.doesNotMatch(
+  telBranch,
+  /generate_lead|trackMeta\(["']Lead|link_url:\s*href/,
+  "tel: clicks must not send a lead, Meta Lead, or raw telephone URL",
+);
+assert.match(
+  telBranch,
+  /track\("phone_tap",\s*\{\s*link_url:\s*"tel",\s*page_path:\s*location\.pathname,\s*event_role:\s*"diagnostic",\s*method:\s*"tel"\s*\}\)/,
+);
 assert.match(boot, /event_role:\s*"diagnostic"/);
 assert.match(boot, /QUEUEABLE_GA/);
 assert.match(boot, /flushPendingTrack/);
