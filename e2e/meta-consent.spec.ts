@@ -73,6 +73,32 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://*.facebook.com/**", (route) => route.abort());
 });
 
+test("keeps analytics off on localhost when the test-host allowlist is absent", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as Window & { __KINEXIS_CFG__?: Record<string, unknown> };
+    let config = w.__KINEXIS_CFG__;
+    Object.defineProperty(w, "__KINEXIS_CFG__", {
+      configurable: true,
+      get: () => config,
+      set: (next: Record<string, unknown>) => {
+        config = { ...next, ga: "G-TEST123", metaPixel: "123456789012345", analyticsTestHost: "" } as Window["__KINEXIS_CFG__"];
+      },
+    });
+  });
+
+  await page.goto("/");
+  await waitForBoot(page);
+  expect(await page.evaluate(() => window.__KINEXIS_CFG__?.analyticsTestHost)).toBe("");
+  await page.evaluate(() => {
+    document.cookie = "kinexis_consent=v1%7Ca%3D1%7Cd%3D1; Path=/; SameSite=Lax";
+    window.dispatchEvent(new Event("kinexis:consent"));
+  });
+  await page.dispatchEvent("body", "pointerdown");
+
+  await expect(page.locator('script[src*="googletagmanager.com"], script[src*="connect.facebook.net"]')).toHaveCount(0);
+  expect(await page.evaluate(() => Boolean(window.gtag || window.fbq))).toBe(false);
+});
+
 test("does not create or call fbq until advertising consent is granted", async ({ page }) => {
   await page.goto("/");
   await expect.poll(() => page.evaluate(() => typeof window.fbq)).toBe("undefined");

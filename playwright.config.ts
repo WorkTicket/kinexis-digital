@@ -30,5 +30,6 @@ export default defineConfig({
         // this port can silently test a stale next start/dev instance.
         reuseExistingServer: false,
         timeout: 120_000,
+        env: { KINEXIS_E2E_ANALYTICS_HOST: "localhost" },
       },
 });

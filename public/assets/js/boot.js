@@ -1748,7 +1748,9 @@ function englishPath(pathname) {
 }
 
 function isProductionAnalyticsHost() {
-  return location.hostname === "www.kinexisdigital.com" || location.hostname === "kinexisdigital.com";
+  return location.hostname === "www.kinexisdigital.com"
+    || location.hostname === "kinexisdigital.com"
+    || (cfg.analyticsTestHost === "localhost" && location.hostname === "localhost");
 }
 
 let gaLoaded = false;
