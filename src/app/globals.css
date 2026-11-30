@@ -5537,10 +5537,48 @@ p,li,blockquote{ text-wrap:pretty }
   .container{padding-left:14px;padding-right:14px}
   .compare__row{font-size:clamp(.62rem,3vw,.72rem)}
   .compare__head>div{font-size:clamp(.58rem,2.8vw,.68rem)}
-  .hero.hero--fit h1{font-size:1.55rem}
+  .hero.hero--fit h1{font-size:1.75rem}
   .page-hero h1{font-size:clamp(1.7rem,8vw,2.1rem)}
   .logo__img{height:32px;max-width:86px}
 }
+
+/* UX guide: keep interior artwork from pushing mobile page actions below the fold. */
+@media (max-width:599px){
+  .page-hero--split .page-hero__art .art-wrap{max-height:200px;overflow:hidden}
+  .page-hero--split .page-hero__art .hero-art{max-height:200px;width:auto;margin-inline:auto}
+}
+
+/* UX guide: align campaign artwork boxes with the supplied desktop/mobile crops. */
+@media (min-width:861px){
+  .campaign-page-art{aspect-ratio:16/9}
+  .campaign-page-art__img{width:100%;height:100%;object-fit:cover}
+}
+@media (max-width:860px){
+  .campaign-page-art{aspect-ratio:4/5}
+  .campaign-page-art__img{width:100%;height:100%;object-fit:cover}
+}
+
+@media (min-width:768px) and (max-width:1023px){
+  .hero{min-height:auto;align-items:flex-start;padding-block:32px}
+}
+
+/* Keep short landscape phones actionable without the floating dock. */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .announce{display:none}
+  .header{--header-h:52px}
+  .logo__img{height:32px;max-height:32px}
+  .float-cta{display:none!important}
+  .hero h1,.page-hero h1{font-size:28px;line-height:1.15}
+  .hero__text{display:flex;flex-direction:column}
+  .hero__text .hero__btns{order:2}
+  .hero__text .ticks{order:3}
+  .burger,.header__cta--site,.announce a{min-height:44px}
+}
+
+@media (max-width:399px){
+  .industry-lead__promise{width:100%;max-width:none}
+}
+.container--narrow>p{max-width:68ch}
 
 /* Contact page: compact two-column form with a clear direct-contact rail. */
 .contact-grid--split{
