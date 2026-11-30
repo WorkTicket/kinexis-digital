@@ -9,9 +9,9 @@ export default function Page() {
   return (
     <>
       <PageSchema page="seo-services" faqs={SEO_FAQS} />
-      <PageHero className="seo-hero" h1="SEO That Helps The Right People Find You" mark="Find You" sub="We improve the technical setup, pages, and content that help customers discover your business through Google." image="local-seo" imageAlt="Map pins and a local search panel" />
+      <PageHero className="seo-hero" h1="Contractor SEO That Helps the Right Customers Find You" mark="Find You" sub="We improve the technical setup, pages, and content that help customers discover your business through Google." image="local-seo" imageAlt="Map pins and a local search panel" />
       <Section>
-        <h2 className="center"><HL text="What We Work On" mark="Work On" /></h2>
+        <h2 className="center"><HL text="What Contractor SEO Covers" mark="Covers" /></h2>
         <div className="grid grid--3">
           <IconCard title="Technical Setup" text="We check crawling, indexing, speed, mobile use, sitemaps, and structured data so Google can read the site." icon="technical-seo" />
           <IconCard title="Page Improvements" text="We refine titles, descriptions, headings, and internal links around how your customers actually search." icon="on-page-optimization" />

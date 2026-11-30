@@ -16,8 +16,8 @@ export default function Page() {
         image="industries"
         imageAlt="Websites designed for a range of local service industries"
         eyebrow="Industries"
-        h1="A Website That Fits Your Business"
-        mark="Your Business"
+        h1="Websites for Contractors, by Trade"
+        mark="by Trade"
         sub="Choose your industry to see how the site can cover its common jobs, useful pages, and day-to-day follow-up."
       >
         <p className="btn-row">
@@ -30,7 +30,7 @@ export default function Page() {
           <div className="trades-feature__copy">
             <p className="eyebrow">Pick your trade</p>
             <h2><HL text="Find The Work You Do" mark="Work You Do" /></h2>
-            <p className="muted">The four plans stay the same. The pages and wording change to match the calls your kind of business actually receives.</p>
+            <p className="muted">The four plans stay the same. The pages and wording change to match the calls your kind of business actually receives. <Link href="/services" prefetch={false}>home service website design</Link></p>
           </div>
           <HomeSectionArtwork
             name="homepage-built-for-your-trade"

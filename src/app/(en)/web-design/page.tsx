@@ -66,7 +66,7 @@ export default function Page() {
       </Section>
 
       <Section>
-        <h2 className="center"><HL text="Websites by Trade" mark="by Trade" /></h2>
+        <h2 className="center"><HL text="Contractor Web Design by Trade" mark="by Trade" /></h2>
         <p className="center muted">Each trade page owns its “website design” query. Use these anchors when you already know the work you sell.</p>
         <CostGuides variant="design" />
       </Section>
@@ -74,7 +74,7 @@ export default function Page() {
       <Section tint narrow>
         <h2 className="center"><HL text="Plans From $97/mo" mark="$97/mo" /></h2>
         <p>Service businesses anywhere in the United States can choose Website at $97/mo, Lead System at $197/mo, Plus at $297/mo, or Own It for $1,497. Monthly plans are $0 down, month-to-month, cancel anytime, with the price locked 24 months.</p>
-        <p>The wording is tailored to your trade and service area. Ongoing SEO is scoped separately after the site is built.</p>
+        <p>The wording is tailored to your trade and service area. Ongoing SEO is scoped separately after the site is built. <Link href="/services" prefetch={false}>home service website design</Link></p>
         <p className="center btn-row spaced">
           <Link className="btn btn--primary" href="/pricing" prefetch={false}>See Plans &amp; Pricing</Link>
           <Link className="btn btn--ghost" href="/portfolio" prefetch={false}>View the Portfolio</Link>
