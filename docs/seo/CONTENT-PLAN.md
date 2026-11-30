@@ -82,6 +82,13 @@ One primary URL per commercial intent. Secondaries support; they do not get a se
 | Keyword / intent | Owns it | Notes |
 |---|---|---|
 | contractor website design | `/web-design` | Service page |
+| contractor web design / web design for contractors / general contractor website design / website design contractor | `/web-design` | Synonyms |
+| websites for contractors | `/industries` | Industry directory |
+| home service website design | `/services` | Services overview |
+| web design roofers | `/industries/roofing` | Trade hub |
+| landscaping SEO / contractor SEO / plumbing SEO | `/seo-services` | Commercial SEO service |
+| home services SEO | `/blog/local-seo-get-found-get-called` | Guide intent |
+| lawn care website design | `/blog/lawn-care-website-pages` | Temporary owner until `/industries/lawn-care` is live |
 | plumber website design / website design for plumbers | `/industries/plumbing` | Hub |
 | landscaping website design | `/industries/landscaping` | Hub |
 | HVAC / electrician / roofing / garage door / pressure washing / … design | `/industries/{trade}` | Matching live hub |

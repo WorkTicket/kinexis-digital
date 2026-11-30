@@ -16,6 +16,26 @@ export type KeywordOwnership = {
 /** Locked ownership rows. Keep in sync with docs/seo/CONTENT-PLAN.md §3. */
 export const KEYWORD_OWNERSHIP: KeywordOwnership[] = [
   { intent: "contractor website design", owns: "/web-design", notes: "Service page" },
+  { intent: "contractor web design", owns: "/web-design" },
+  { intent: "web design for contractors", owns: "/web-design" },
+  { intent: "general contractor website design", owns: "/web-design" },
+  { intent: "website design contractor", owns: "/web-design" },
+  { intent: "websites for contractors", owns: "/industries" },
+  { intent: "home service website design", owns: "/services" },
+  { intent: "web design roofers", owns: "/industries/roofing" },
+  { intent: "landscaping seo", owns: "/seo-services" },
+  { intent: "contractor seo", owns: "/seo-services" },
+  { intent: "plumbing seo", owns: "/seo-services" },
+  {
+    intent: "home services seo",
+    owns: "/blog/local-seo-get-found-get-called",
+    notes: "Guide intent",
+  },
+  {
+    intent: "lawn care website design",
+    owns: "/blog/lawn-care-website-pages",
+    notes: "Temporary until /industries/lawn-care is live; move then",
+  },
   { intent: "plumber website design", owns: "/industries/plumbing", notes: "Hub" },
   { intent: "website design for plumbers", owns: "/industries/plumbing", notes: "Hub synonym" },
   { intent: "landscaping website design", owns: "/industries/landscaping", notes: "Hub" },
