@@ -55,9 +55,11 @@ if (!entries.length) throw new Error(`No <url> entries found in ${sitemapUrl}`);
 
 for (const entry of entries) {
   try {
-    const response = await fetch(entry.url, { redirect: "follow", signal: AbortSignal.timeout(20_000) });
+    const sitemapAddress = new URL(entry.url);
+    const requestUrl = new URL(`${sitemapAddress.pathname}${sitemapAddress.search}`, base);
+    const response = await fetch(requestUrl, { redirect: "follow", signal: AbortSignal.timeout(20_000) });
     if (!response.ok) {
-      failures.push(`${entry.url}: HTTP ${response.status}`);
+      failures.push(`${entry.url}: HTTP ${response.status} from ${requestUrl}`);
       continue;
     }
     const html = await response.text();
