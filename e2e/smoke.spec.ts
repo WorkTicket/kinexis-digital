@@ -917,12 +917,20 @@ test.describe("marketing journeys", () => {
     await firePhoneTap();
     await expect.poll(async () => (await gaEvents(page)).filter((event) => event.name === "phone_tap").length).toBe(1);
     expect((await gaEvents(page)).filter((event) => event.name === "generate_lead")).toHaveLength(0);
-    expect(await page.evaluate(() => (window as Window & { fbq?: { queue?: unknown[][] } }).fbq?.queue?.filter((args) => args[0] === "track" && args[1] === "Lead").length ?? 0)).toBe(0);
+    expect(await page.evaluate(() => {
+      const queue: unknown[] = (window as unknown as { fbq?: { queue?: unknown[] } }).fbq?.queue ?? [];
+      return queue.filter((entry): entry is unknown[] => Array.isArray(entry))
+        .filter((args) => args[0] === "track" && args[1] === "Lead").length;
+    })).toBe(0);
 
     await setConsent(page, true, true);
     await firePhoneTap();
     expect((await gaEvents(page)).filter((event) => event.name === "generate_lead")).toHaveLength(0);
-    expect(await page.evaluate(() => (window as Window & { fbq?: { queue?: unknown[][] } }).fbq?.queue?.filter((args) => args[0] === "track" && args[1] === "Lead").length ?? 0)).toBe(0);
+    expect(await page.evaluate(() => {
+      const queue: unknown[] = (window as unknown as { fbq?: { queue?: unknown[] } }).fbq?.queue ?? [];
+      return queue.filter((entry): entry is unknown[] => Array.isArray(entry))
+        .filter((args) => args[0] === "track" && args[1] === "Lead").length;
+    })).toBe(0);
     await page.evaluate(() => window.__KINEXIS_TRACK_META_LEAD__?.("home", "/", "consent-test-accepted"));
     await expect.poll(() => page.evaluate(() => Boolean((window as Window & { fbq?: { queue?: unknown[] } }).fbq?.queue?.length))).toBe(true);
 
