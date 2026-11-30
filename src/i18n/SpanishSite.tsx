@@ -268,6 +268,8 @@ async function Home({ locale, tx, href, lang }: { locale: Locale; tx: (s: string
       <PreviewBar locale={locale} />
       <ReviewsSection
         variant="home"
+        locale="es"
+        sourceLabels={{ site: "SITIO WEB" }}
         eyebrow={tx("Reseñas de clientes")}
         title={tx("Lo que dicen dueños de negocios locales")}
         mark={tx("dueños de negocios locales")}
@@ -874,7 +876,7 @@ function Audit({ locale, tx, href, lang }: { locale: Locale; tx: (s: string) => 
         <div className="form-shell">
           <h2 className="card-title">{tx("Pide tu auditoría gratis")}</h2>
           <p className="muted">{tx("Comparte la URL y te enviamos una lista clara de prioridades. Sin tarjeta.")}</p>
-          <Form locale="es" metaForm="audit" conversion="audit" hiddenFields={{ topic: "audit" }} button={tx("Pedir mi auditoría")} fields={[{ label: tx("Tu nombre"), name: "name", required: true }, { label: tx("Correo"), name: "email", kind: "email", required: true }, { label: tx("URL del sitio"), name: "url", kind: "url", required: true }, { label: tx("¿Qué debemos ver primero?"), name: "notes", kind: "textarea" }]} />
+          <Form locale="es" metaForm="audit" conversion="audit" hiddenFields={{ topic: "audit" }} button={tx("Pedir mi auditoría")} fields={[{ label: tx("Tu nombre"), name: "name", required: true, auto: "name" }, { label: tx("Correo"), name: "email", kind: "email", required: true, auto: "email" }, { label: tx("URL del sitio"), name: "url", kind: "url", required: true }, { label: tx("¿Qué debemos ver primero?"), name: "notes", kind: "textarea" }]} />
         </div>
         <aside className="contact-info">{aside.map(([h, t, icon]) => <div className="card" key={icon}><Icon name={icon} alt={h} size={64} /><h2 className="card-title">{h}</h2><p className="muted">{t}</p></div>)}</aside>
       </div></Section>

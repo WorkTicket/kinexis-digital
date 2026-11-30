@@ -22,7 +22,7 @@ export default function Page() {
             <h2 className="card-title">Request Your Free Audit</h2>
             <p className="muted">Share the URL and we’ll send a clear priority list — no card required.</p>
             <Form button="Request My Audit" conversion="audit" metaForm="audit" hiddenFields={{ topic: "audit" }} fields={[
-              { label: "Your Name", name: "name", required: true }, { label: "Email", name: "email", kind: "email", required: true },
+              { label: "Your Name", name: "name", required: true, auto: "name" }, { label: "Email", name: "email", kind: "email", required: true, auto: "email" },
               { label: "Website URL", name: "url", kind: "url", required: true }, { label: "Is there a problem you want us to check?", name: "notes", kind: "textarea" }]} />
           </div>
           <aside className="contact-info">

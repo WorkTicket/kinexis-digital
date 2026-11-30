@@ -4,9 +4,11 @@ import { chromeFor } from "@/i18n/chrome";
 import { localizeIndustry } from "@/i18n/industries-es";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
+import { MIRROR_PATHS } from "@/lib/locale-path";
 import { imageVariant } from "@/lib/image-sources";
 import { SITE, telHref } from "@/lib/site";
 import HeaderCta from "./HeaderCta";
+import LanguageSwitch from "./LanguageSwitch";
 import { MenuButton, NavLinks } from "./HeaderMenu";
 
 export default function Header({ locale }: { locale: Locale }) {
@@ -35,6 +37,7 @@ export default function Header({ locale }: { locale: Locale }) {
         <div className="header__end">
           <nav className="nav" id="nav" aria-label="Main">
             <NavLinks chrome={chrome} industries={industries} hrefFor={hrefFor} />
+            <LanguageSwitch variant="links" className="header-language-links--desktop" locale={locale} label={chrome.language} mirroredPaths={MIRROR_PATHS} />
             <div className="nav__extra">
               <a className="header__phone" href={telHref(SITE.phone)}>{SITE.phone}</a>
               <Link className="btn btn--primary nav__preview" href={hrefFor("/contact")} prefetch={false}>
@@ -42,11 +45,12 @@ export default function Header({ locale }: { locale: Locale }) {
                 <span className="nav__preview-hint">{chrome.previewBarHint}</span>
               </Link>
               <Link className="btn btn--ghost" href={hrefFor("/strategy-call")} prefetch={false}>{chrome.strategy}</Link>
+              <LanguageSwitch variant="links" className="header-language-links--mobile" locale={locale} label={chrome.language} mirroredPaths={MIRROR_PATHS} />
             </div>
           </nav>
           <div className="header__tools">
             <a className="header__phone header__phone--mobile" href={telHref(SITE.phone)} aria-label={SITE.phone}>{SITE.phone}</a>
-            <HeaderCta href={hrefFor("/contact")} label={chrome.chat} />
+            <HeaderCta href={hrefFor("/contact")} label={chrome.chat} lpLabel={locale === "en" ? "Free Preview" : "Vista previa gratis"} />
             <MenuButton menu={chrome.menu} close={chrome.close} />
           </div>
         </div>

@@ -371,8 +371,8 @@ export const INDUSTRIES: Industry[] = [
     },
     metaTitle: "Hire a Landscaping Website Designer | From $97/mo",
     metaDescription: "Hire a landscaping website designer for maintenance routes and project pages. Free homepage preview in 2 business days—from $97/mo.",
-    h1: "Hire a Landscaping Website Designer for Routes and Projects",
-    mark: "Routes and Projects",
+    h1: "Landscaping Website Design for Route-Based Crews",
+    mark: "Route-Based Crews",
     sub: "You are hiring a provider who will separate mowing-route leads from patio quotes—not ship a single “landscaping services” blob.",
     intro: [
       "Kinexis designs landscaping websites for crews across the United States that need a clear hire: maintenance-route signup and design-build quote paths on the same mobile site, with a free homepage preview before you pay. A weekly-cut shopper and a patio shopper are different buyers.",

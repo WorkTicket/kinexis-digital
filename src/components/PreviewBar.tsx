@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n";
 
 const SLIM_FIELDS_EN: Field[] = [
   { label: "First Name *", name: "name", required: true, auto: "given-name" },
-  { label: "Email (or phone)", name: "email", kind: "email", auto: "email" },
+  { label: "Email", name: "email", kind: "email", auto: "email" },
   { label: "Phone (e.g. 307-555-0142)", name: "phone", kind: "tel", auto: "tel" },
   { label: "Business Name *", name: "business", required: true, auto: "organization" },
   { label: "Trade & city * (e.g. Plumbing, Boise)", name: "trade", required: true },
@@ -19,7 +19,7 @@ const SLIM_FIELDS_EN: Field[] = [
 
 const SLIM_FIELDS_ES: Field[] = [
   { label: "Nombre *", name: "name", required: true, auto: "given-name" },
-  { label: "Correo (o teléfono)", name: "email", kind: "email", auto: "email" },
+  { label: "Correo", name: "email", kind: "email", auto: "email" },
   { label: "Teléfono (ej. 307-555-0142)", name: "phone", kind: "tel", auto: "tel" },
   { label: "Nombre del negocio *", name: "business", required: true, auto: "organization" },
   { label: "Oficio y ciudad * (ej. Plomería, Boise)", name: "trade", required: true },

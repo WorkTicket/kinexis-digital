@@ -817,6 +817,11 @@ html.lp-route body{--announce-h:0px}
 .logo__img--stacked{width:186px;height:auto;transform:none}
 @media (max-width:680px){:root{--header-h:76px}.logo__img{height:46px;max-width:230px;transform:translateY(-5px)}.logo__img--stacked{width:160px;max-width:none;transform:none}}
 .nav{display:flex;flex:1 1 auto;flex-wrap:nowrap;justify-content:space-evenly;align-items:center;gap:clamp(10px,1.25vw,20px);min-width:0;margin-left:0;white-space:nowrap}
+.header-language-links{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-head);font-size:.8rem;font-weight:800;white-space:nowrap}
+.header-language-links__item{display:inline-flex;align-items:center;gap:4px}
+.header-language-links a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:4px;color:var(--brand-navy);text-decoration:none;border-radius:8px}
+.header-language-links a[aria-current="page"]{color:var(--muted)}
+.header-language-links--mobile{display:none}
 /* Desktop inline nav needs ~1320px once Spanish labels + the preview CTA are counted.
    Below that, collapse to the hamburger before links collide with the logo/CTA. */
 @media (min-width:1321px){
@@ -2675,6 +2680,9 @@ code{background:var(--bg-tint);padding:.1em .4em;border-radius:6px;font-size:.9e
   .two-col,.two-col--book{grid-template-columns:1fr}
 }
 @media (max-width:1320px){
+  .header-language-links--desktop{display:none}
+  .nav .header-language-links--mobile{display:flex;justify-content:center;width:100%;min-height:44px}
+  .nav .header-language-links--mobile a{min-width:44px;min-height:44px}
   .nav__extra{
     display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;
     padding-top:14px;margin-top:0;border-top:0;
@@ -2718,6 +2726,9 @@ code{background:var(--bg-tint);padding:.1em .4em;border-radius:6px;font-size:.9e
       color:color-mix(in srgb,var(--brand-navy) 78%,transparent);
     }
   }
+}
+@media (pointer:coarse){
+  .header-language-links a{min-width:44px;min-height:44px}
 }
 
 /* =====================================================================

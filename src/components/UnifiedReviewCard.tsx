@@ -69,6 +69,7 @@ export function UnifiedReviewCard({
           <b>{review.name}</b>
           {detail ? <span className="review-card__detail">{detail}</span> : null}
           {review.date ? <time dateTime={review.sortKey || undefined}>{review.date}</time> : null}
+          {locale === "es" ? <span className="review-card__detail">Reseña original en inglés</span> : null}
         </span>
       </figcaption>
     </figure>

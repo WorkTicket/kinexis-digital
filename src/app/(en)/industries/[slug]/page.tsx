@@ -19,6 +19,7 @@ import TrustStrip from "@/components/TrustStrip";
 import { CtaBand, Faq, HL, Icon, PageHero, Section } from "@/components/ui";
 import { INDUSTRY_SEO_DEPTH } from "@/data/industry-seo-depth";
 import { IMAGE_SIZES, imageSrcSet, imageVariant } from "@/lib/image-sources";
+import { articleForIndustry } from "@/lib/industry-grammar";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,10 +45,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function featureText(industry: Industry, key: FeatureKey) {
   return industryFeatureBody(industry, key, INDUSTRY_FEATURES_EN[key].text);
-}
-
-function articleFor(slug: string) {
-  return /^(hvac|electrical)$/i.test(slug) ? "an" : "a";
 }
 
 function industryNoun(industry: Industry) {
@@ -100,6 +97,11 @@ export default async function IndustryPage({ params }: Props) {
   const faqTitle = `FAQs for ${industry.name} Owners`;
   const tradeName = industryNoun(industry);
   const tradeOwners = industryOwners(industry);
+  const serviceTrade = industry.primaryKeyword.replace(/ website design$/i, "") || tradeName;
+  const serviceName = `${serviceTrade
+    .split(" ")
+    .map((word) => (word.toLowerCase() === "hvac" ? "HVAC" : `${word[0]?.toUpperCase() ?? ""}${word.slice(1)}`))
+    .join(" ")} website design`;
 
   return (
     <div className={`industry-page industry-page--${industry.slug}`}>
@@ -113,7 +115,7 @@ export default async function IndustryPage({ params }: Props) {
           { name: industry.name, path },
         ]}
         faqs={industry.faqs}
-        serviceType={`${industry.name} website design`}
+        serviceType={serviceName}
         audienceType={`${industry.name} companies`}
         exampleItems={depth?.examples
           .filter((example) => !example.demo)
@@ -239,7 +241,7 @@ export default async function IndustryPage({ params }: Props) {
             <p className="eyebrow">Available on Lead System and Plus</p>
             <h2><HL text={textBackTitle} mark="Text-Back" /></h2>
             <p>
-              When {articleFor(industry.slug)} {tradeName} crew is on a job and misses a call, optional missed-call text-back on Lead System and Plus can reply on your tracking number. After the work is done, a Google review request goes out with a direct link to your profile.
+              When {articleForIndustry(industry.slug)} {tradeName} crew is on a job and misses a call, optional missed-call text-back on Lead System and Plus can reply on your tracking number. After the work is done, a Google review request goes out with a direct link to your profile.
             </p>
             <p className="btn-row">
               <Link className="btn btn--primary" href="/contact" prefetch={false}>Get My Free Preview</Link>
@@ -260,7 +262,7 @@ export default async function IndustryPage({ params }: Props) {
         <Section>
           <div className="media-split">
             <div className="media-split__copy">
-              <h2><HL text={`See ${articleFor(industry.slug)} ${industry.name} Website Template`} mark="Website Template" /></h2>
+              <h2><HL text={`See ${articleForIndustry(industry.slug)} ${industry.name} Website Template`} mark="Website Template" /></h2>
               <p>
                 Like the <Link href={`/portfolio/${project.slug}`} prefetch={false}>{project.name}</Link> design? Use it as the starting point for your website, and we’ll customize it around your services, brand, and customers.
               </p>
@@ -306,7 +308,7 @@ export default async function IndustryPage({ params }: Props) {
       <CtaBand
         h="Get Your Free Preview"
         mark="Free Preview"
-        sub={`See ${articleFor(industry.slug)} ${tradeName} homepage before you pay. Free preview, no card, and no obligation.`}
+        sub={`See ${articleForIndustry(industry.slug)} ${tradeName} homepage before you pay. Free preview, no card, and no obligation.`}
         btn="Get My Free Preview"
         href="/contact"
         secondary="See Plans & Pricing"

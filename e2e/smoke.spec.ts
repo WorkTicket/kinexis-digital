@@ -619,7 +619,16 @@ test.describe("marketing journeys", () => {
       await page.goto(item.path);
       await waitForBoot(page);
       if (item.kind === "booking") {
-        await page.locator(".booking-cal__day:not([disabled])").first().click();
+        const enabledDays = page.locator(".booking-cal__day:not([disabled])");
+        await page.locator(".booking-cal__days").waitFor({ state: "visible" });
+        await page.waitForFunction(() => document.querySelectorAll(".booking-cal__day").length > 0);
+        if (await enabledDays.count() === 0) {
+          const nextMonth = page.getByRole("button", { name: "Next month" });
+          await expect(nextMonth).toBeEnabled();
+          await nextMonth.click();
+        }
+        await expect(enabledDays.first()).toBeVisible();
+        await enabledDays.first().click();
         await page.locator(".booking-cal__slots button").first().click();
       }
       const form = page.locator(item.selector);
