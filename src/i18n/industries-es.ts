@@ -258,8 +258,8 @@ const ES: Record<string, Copy> = {
     card: "Rutas de mantenimiento y obra",
     metaTitle: "Página web de paisajismo desde $97/mes",
     metaDescription: "Página web para paisajismo y jardinería (landscaping) desde $97/mes, $0 de entrada. Mantenimiento y proyectos por separado. Vista previa gratis.",
-    h1: "Página web para paisajismo: rutas y proyectos",
-    mark: "rutas y proyectos",
+    h1: "Diseño web de paisajismo para cuadrillas de rutas",
+    mark: "cuadrillas de rutas",
     sub: "El mantenimiento regular del césped y un proyecto de diseño de jardín son servicios distintos. El sitio debe explicar cada uno con claridad.",
     intro: [
       "Quien busca mantenimiento semanal compara precios, frecuencia y zona de servicio. Quien planea un jardín quiere ver proyectos y saber si ofreces diseño, instalación o ambos. Una página genérica no responde bien a ninguna de estas consultas.",
