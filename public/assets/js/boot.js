@@ -1875,17 +1875,7 @@ document.addEventListener("click", (event) => {
   if (!(link instanceof HTMLAnchorElement)) return;
   const href = link.getAttribute("href") || "";
   if (href.startsWith("tel:")) {
-    // GA4: diagnostic phone_tap only — never generate_lead (KX-AUD-02).
-    // Meta: keep existing Lead + content_name phone_tap semantics.
-    track("phone_tap", { page_path: location.pathname, event_role: "diagnostic" });
-    let phoneEventId = "";
-    try { phoneEventId = crypto.randomUUID(); } catch { /* unavailable */ }
-    trackMeta("Lead", {
-      content_name: "phone_tap",
-      form_path: location.pathname,
-      content_category: location.pathname,
-      lang: document.documentElement.lang.toLowerCase().startsWith("es") ? "es" : "en",
-    }, phoneEventId ? { eventID: phoneEventId } : undefined);
+    track("phone_tap", { link_url: "tel", page_path: location.pathname, event_role: "diagnostic", method: "tel" });
     return;
   }
   if (!cfg.ga || !/^G-[A-Z0-9]+$/.test(cfg.ga)) return;
