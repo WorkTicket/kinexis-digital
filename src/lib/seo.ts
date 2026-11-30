@@ -86,7 +86,7 @@ function ogAlternateLocales(languages: Record<string, string> | undefined, curre
 }
 
 export function absoluteUrl(path: string) {
-  return path === "/" ? SITE.url : `${SITE.url}${path}`;
+  return path === "/" ? `${SITE.url}/` : `${SITE.url}${path}`;
 }
 
 function absoluteLanguages(languages?: Record<string, string>) {
