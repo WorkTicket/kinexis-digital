@@ -246,21 +246,24 @@ function productEntity(url: string, plan: { slug: string; name: string; tagline:
   const price = plan.price.replace(/[^0-9.]/g, "");
   const monthly = plan.suffix.startsWith("/") || plan.suffix.startsWith("mes");
   return {
-    "@type": "Product",
+    "@type": "Service",
     "@id": `${url}#plan-${plan.slug}`,
     name: locale === "en" ? `${plan.name} plan` : `Plan ${plan.name}`,
     description: plan.tagline,
-    image: `${SITE.url}${SITE.ogImage}`,
-    category: "Website design plan",
-    brand: { "@id": orgId() },
+    serviceType: "Website design plan",
+    provider: { "@id": orgId() },
     offers: {
       "@type": "Offer",
       price,
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
       url,
-      ...(monthly ? { priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", unitCode: "MON" } } : {}),
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "USD",
+        ...(monthly ? { unitCode: "MON" } : { unitText: "one-time" }),
+      },
     },
   };
 }

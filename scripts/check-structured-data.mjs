@@ -31,6 +31,19 @@ function collectTypes(node, out = new Set()) {
   return out;
 }
 
+function collectPlanEntities(node, out = []) {
+  if (!node || typeof node !== "object") return out;
+  if (Array.isArray(node)) {
+    for (const item of node) collectPlanEntities(item, out);
+    return out;
+  }
+  if (typeof node["@id"] === "string" && node["@id"].includes("#plan-")) out.push(node);
+  for (const value of Object.values(node)) {
+    if (value && typeof value === "object") collectPlanEntities(value, out);
+  }
+  return out;
+}
+
 function extractJsonLd(html) {
   const blocks = [];
   for (const match of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -89,6 +102,20 @@ for (const page of PAGES) {
       failed += 1;
       console.log(`FAIL ${page.path} — missing ${missing.join(", ")} (found: ${[...types].join(", ") || "none"})`);
       continue;
+    }
+    if (page.path === "/pricing") {
+      const plans = blocks.flatMap((block) => collectPlanEntities(block));
+      const invalidPlan = plans.find((plan) => {
+        const offer = plan.offers;
+        return plan["@type"] !== "Service" ||
+          offer?.["@type"] !== "Offer" ||
+          offer.priceSpecification?.["@type"] !== "UnitPriceSpecification";
+      });
+      if (plans.length !== 4 || invalidPlan) {
+        failed += 1;
+        console.log(`FAIL ${page.path} — expected 4 Service plans with Offer + UnitPriceSpecification`);
+        continue;
+      }
     }
     const orgIds = collectOrgIds(blocks);
     const badOrg = orgIds.find((id) => id.includes("://kinexisdigital.com/") || (id.includes("kinexisdigital.com") && !id.includes("://www.")));
