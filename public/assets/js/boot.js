@@ -758,6 +758,7 @@ function resetFloat() {
   bar?.classList.remove("is-in");
   bar?.setAttribute("inert", "");
   root.classList.remove("sticky-chrome-in");
+  document.body?.classList.remove("has-float");
 }
 function onNavigate() {
   heroStop();
@@ -794,6 +795,7 @@ if (bar) {
       bar.classList.remove("is-in");
       bar.setAttribute("inert", "");
       root.classList.remove("sticky-chrome-in");
+      document.body?.classList.remove("has-float");
       return;
     }
     const sentinel = document.querySelector(".hero__btns, .page-hero");
@@ -813,6 +815,7 @@ if (bar) {
     const shown = past && roomy && !covered;
     bar.classList.toggle("is-in", shown);
     root.classList.toggle("sticky-chrome-in", shown);
+    document.body?.classList.toggle("has-float", shown);
     if (shown) bar.removeAttribute("inert");
     else bar.setAttribute("inert", "");
   };
@@ -842,8 +845,8 @@ document.addEventListener("click", (event) => {
   if (megaBtn) {
     const mega = megaBtn.closest("[data-mega]");
     if (mega) {
-      // Mobile/tablet: tap toggles. Desktop uses hover/focus (below).
-      if (!desktopMega()) setMega(!mega.classList.contains("is-open"), mega);
+      // Native button activation handles pointer, Enter, and Space deliberately.
+      setMega(!mega.classList.contains("is-open"), mega);
     }
     return;
   }
@@ -939,12 +942,6 @@ document.addEventListener("pointerout", (event) => {
   if (to instanceof Node && mega.contains(to)) return;
   clearTimeout(megaTimer);
   megaTimer = setTimeout(() => setMega(false), 200);
-});
-document.addEventListener("focusin", (event) => {
-  const mega = event.target instanceof Element ? event.target.closest("[data-mega]") : null;
-  if (!mega || !desktopMega()) return;
-  clearTimeout(megaTimer);
-  setMega(true, mega);
 });
 document.addEventListener("focusout", (event) => {
   const mega = event.target instanceof Element ? event.target.closest("[data-mega]") : null;

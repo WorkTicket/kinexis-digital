@@ -128,7 +128,7 @@
   /* Extra lift so the chat launcher clears the centered float bar on phones.
      Value = approximate float-cta height + 12px gap (safe-area is in --sticky-stack). */
   --chat-lift:0px;
-  --float-bar-h:0px;
+  --float-bar-h:96px;
   --chrome-top:var(--sat);
 }
 html:not(.no-float){--consent-fab-slot:52px}
@@ -5579,6 +5579,14 @@ p,li,blockquote{ text-wrap:pretty }
   .industry-lead__promise{width:100%;max-width:none}
 }
 .container--narrow>p{max-width:68ch}
+body.has-float main{padding-bottom:calc(var(--float-bar-h,96px) + 16px)}
+body.has-float .consent-fab{display:none!important}
+@media (max-width:860px){
+  body.has-float .float-cta{
+    width:min(420px,calc(100% - 28px - var(--sal) - var(--sar)));
+  }
+  body.has-float .float-cta__label{width:auto;flex:1 1 100px}
+}
 
 /* Contact page: compact two-column form with a clear direct-contact rail. */
 .contact-grid--split{
