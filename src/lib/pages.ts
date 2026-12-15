@@ -209,6 +209,18 @@ export const PAGES = {
     description: "Get clear answers about pricing, billing, site ownership, launch timing, SEO, photos, writing, and the 60-day lead guarantee.",
     ogImage: "/og/faqs.webp",
   },
+  press: {
+    path: "/press",
+    title: "Press & Media Features",
+    crumb: "Press",
+    pageType: "CollectionPage",
+    indexable: true,
+    priority: 0.5,
+    changeFrequency: "monthly",
+    updatedAt: "2026-12-15",
+    description: "Media coverage and expert Q&As featuring Kinexis Digital, including how marketing teams improve lead quality without shrinking demand.",
+  },
+
   update: {
     path: "/update",
     title: "Request a Website Update",

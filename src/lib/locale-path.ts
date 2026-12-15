@@ -25,7 +25,8 @@ export {
   withLocale,
 };
 
-const UNMIRRORED = new Set(["/pay", "/tools/missed-call-calculator", "/tools/google-review-link-qr"]);
+const UNMIRRORED = new Set(["/pay", "/press", "/tools/missed-call-calculator", "/tools/google-review-link-qr"]);
+
 
 /**
  * English URLs that 301 away (Spanish-slug duplicates). Keep Spanish copies
