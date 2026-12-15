@@ -16,6 +16,7 @@ export default function Page() {
         h1="Press & Media"
         mark="Press"
         sub="Coverage and expert Q&As featuring the Kinexis Digital team."
+        previewBar={false}
       />
       <Section tint narrow>
         <div className="section-head">
