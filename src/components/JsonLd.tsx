@@ -340,7 +340,7 @@ export function PageSchema({ page, faqs, items }: {
         "@type": "ListItem",
         position: index + 1,
         name: item.name,
-        url: absolute(item.path),
+        url: item.path.startsWith("http") ? item.path : absolute(item.path),
       })),
     });
   }

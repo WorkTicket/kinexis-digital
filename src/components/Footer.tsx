@@ -8,7 +8,7 @@ import { HL } from "./mark";
 import { chromeFor } from "@/i18n/chrome";
 import type { Locale } from "@/lib/i18n";
 import { withLocale } from "@/lib/i18n";
-import { MIRROR_PATHS } from "@/lib/locale-path";
+import { localeHref, MIRROR_PATHS } from "@/lib/locale-path";
 import LanguageSwitch from "./LanguageSwitch";
 import { FOOTER_LOGO_WIDTHS, IMAGE_SIZES, footerLogoSrc, footerLogoSrcSet } from "@/lib/image-sources";
 import { SITE, telHref } from "@/lib/site";
@@ -59,7 +59,10 @@ function PhoneIcon() {
 
 export default function Footer({ locale }: { locale: Locale }) {
   const chrome = chromeFor(locale);
+  // withLocale for routes that have dedicated Spanish shells (e.g. /es/pay).
+  // localeHref for chrome links so unmirrored paths (e.g. /press) stay English.
   const hrefFor = (href: string) => (/^https?:\/\//.test(href) ? href : withLocale(locale, href));
+  const helpfulHref = (href: string) => (/^https?:\/\//.test(href) ? href : localeHref(locale, href));
   const fields = locale === "en" ? LEAD_FIELDS : LEAD_FIELDS_ES;
   const support = [
     ...chrome.supportLinks,
@@ -67,6 +70,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     [SITE.missedCallPortalUrl, locale === "en" ? "Missed-Call Text-Back" : "Texto para llamadas perdidas"],
     ["/pay", locale === "en" ? "Payments" : "Pagos"],
   ] as [string, string][];
+
 
   return (
     <div className="site-foot">
@@ -140,8 +144,8 @@ export default function Footer({ locale }: { locale: Locale }) {
             </div>
 
             <div className="footer-navigation">
-              <FooterLinkColumn title={chrome.helpful} links={chrome.helpfulLinks.map(([href, label]) => ({ href: hrefFor(href), label }))} />
-              <FooterLinkColumn title={chrome.services} links={chrome.serviceLinks.map(([href, label]) => ({ href: hrefFor(href), label }))} />
+              <FooterLinkColumn title={chrome.helpful} links={chrome.helpfulLinks.map(([href, label]) => ({ href: helpfulHref(href), label }))} />
+              <FooterLinkColumn title={chrome.services} links={chrome.serviceLinks.map(([href, label]) => ({ href: helpfulHref(href), label }))} />
               <FooterLinkColumn title={chrome.support} links={support.map(([href, label]) => ({ href: hrefFor(href), label }))} />
             </div>
           </div>

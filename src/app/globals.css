@@ -2572,6 +2572,28 @@ button.chatbot__icon__cta{
   .section-head p:last-child,.section-outro{font-size:1rem}
   .section-outro{margin-top:24px}
 }
+/* Press / media features list */
+.press-list{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.press-item{
+  margin:0;padding:22px 22px 20px;background:#fff;border:1px solid var(--border);
+  border-radius:18px;box-shadow:var(--shadow);
+}
+.press-item__meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin:0 0 10px;color:var(--muted);font-size:.9rem;line-height:1.4;
+}
+.press-item__pub{color:var(--accent-dark);font-weight:700}
+.press-item__dot{width:4px;height:4px;border-radius:50%;background:var(--border)}
+.press-item__title{margin:0 0 10px;font-size:clamp(1.15rem,2.2vw,1.35rem);font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.press-item__title a{color:inherit;text-decoration:none}
+.press-item__title a:hover{color:var(--accent)}
+.press-item__title a:focus-visible{outline:3px solid var(--brand-cobalt);outline-offset:3px}
+.press-item__blurb{margin:0 0 16px;color:var(--copy);font-size:1.02rem;line-height:1.65}
+.press-item .btn{width:fit-content}
+@media (max-width:560px){
+  .press-item{padding:18px 16px 16px}
+  .press-item__blurb{font-size:1rem}
+}
 .upgrades .card{display:flex;flex-direction:column;height:100%}
 .upgrade__heading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:112px;margin:0 0 18px;padding:8px 10px 16px;border-bottom:1px solid var(--border)}
 .upgrades .upgrade__heading .card-title{min-height:0;margin:0 0 .45rem;font-size:1.18rem;font-weight:700;line-height:1.25}

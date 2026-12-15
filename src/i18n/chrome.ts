@@ -71,7 +71,8 @@ const EN: Chrome = {
   helpful: "Helpful Links",
   services: "Services",
   support: "Support",
-  helpfulLinks: [["/about", "About Us"], ["/industries", "Industries"], ["/faqs", "FAQs"], ["/reviews", "Reviews"], ["/portfolio", "Portfolio"], ["/blog", "Blog"]],
+  helpfulLinks: [["/about", "About Us"], ["/industries", "Industries"], ["/faqs", "FAQs"], ["/reviews", "Reviews"], ["/portfolio", "Portfolio"], ["/blog", "Blog"], ["/press", "Press"]],
+
   serviceLinks: [["/services", "Services"], ["/web-design", "Web Design"], ["/seo-services", "SEO Services"], ["/website-management", "Website Care"], ["/audit", "Free Website Audit"], ["/pricing", "Pricing"]],
   supportLinks: [["/strategy-call", "Talk Through Your Options"], ["/intake", "Send Website Content"], ["/update", "Request a Website Update"]],
   legal: "Legal",
@@ -111,7 +112,8 @@ const ES: Chrome = {
   helpful: "Enlaces útiles",
   services: "Servicios",
   support: "Soporte",
-  helpfulLinks: [["/about", "Nosotros"], ["/industries", "Industrias"], ["/faqs", "Preguntas"], ["/reviews", "Reseñas"], ["/portfolio", "Portafolio"], ["/blog", "Blog"]],
+  helpfulLinks: [["/about", "Nosotros"], ["/industries", "Industrias"], ["/faqs", "Preguntas"], ["/reviews", "Reseñas"], ["/portfolio", "Portafolio"], ["/blog", "Blog"], ["/press", "Prensa"]],
+
   serviceLinks: [["/services", "Servicios"], ["/web-design", "Diseño web"], ["/seo-services", "SEO"], ["/website-management", "Mantenimiento del sitio"], ["/audit", "Auditoría del sitio"], ["/pricing", "Precios"]],
   supportLinks: [["/strategy-call", "Hablar de tus opciones"], ["/intake", "Enviar contenido del sitio"], ["/update", "Solicitar un cambio en el sitio"]],
   legal: "Legal",
