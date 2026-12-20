@@ -341,6 +341,14 @@ export const RETAINED_TRADE_POSTS: Record<string, EnglishPostBody> = {
         h2: "Publishing order for a plumbing site",
         html: "<p>A plumbing sitemap should open with leak, drain, and heater URLs before any specialty page. Add radiant or filtration only when those jobs are on the board. Keep one area page. Link cost questions to the plumber website cost article and hiring questions to the plumbing industry hub.</p>",
       },
+      {
+        h2: "Water-heater, drain, and sewer-line page depth",
+        html: "<p>Homeowners comparing tankless conversions against standard 40- or 50-gallon gas heaters are not in the same mindset as someone standing ankle-deep by a burst shutoff valve. Separate dedicated pages let each visitor see the exact symptoms, inspection steps, and permit notes that apply to their job. On a drain cleaning page, explain when a standard cable snake clears a kitchen grease clog versus when hydro-jetting or a fiber-optic sewer camera inspection is warranted for root intrusion in older clay laterals.</p><p>Show real field photos of manifold repipes, sump-pump battery backups, and clean copper solder joints rather than polished stock kitchens. Include your state plumbing license number, backflow testing credentials if you hold them, and clear boundaries on whether your shop works on residential cast-iron stacks, commercial grease traps, or well pressure tanks. For a broader look at site structure across trades, see our <a href=\"/blog/contractor-website-pages-guide\">contractor website pages checklist</a>.</p>",
+      },
+      {
+        h2: "After-hours triage and dispatch expectations",
+        html: "<p>Plumbing websites lose trust fast when a banner claims 24/7 emergency dispatch but sends midnight callers to a generic voicemail box. State your real dispatch hours beside the tap-to-call button, explain how after-hours emergency fees or next-morning priority slots work, and give callers a short checklist for locating the main water shutoff while they wait for your truck. Preferred Plumbing Solutions keeps its service navigation split by leak repair, drains, and water heaters so urgent callers reach the phone without scrolling past unrelated remodeling copy.</p>",
+      },
     ],
     faqs: [
       { q: "What pages does a plumbing website need first?", a: "Homepage, leak/no-water, drains, water heaters, service area, and a contact path with the phone visible." },
@@ -378,6 +386,14 @@ export const RETAINED_TRADE_POSTS: Record<string, EnglishPostBody> = {
       {
         h2: "Publishing order for an HVAC site",
         html: "<p>An HVAC sitemap should open with repair, replacement, and maintenance before indoor-air extras. Keep both emergency and replacement visible on the homepage. Link cost questions to the HVAC cost article and hiring questions to the HVAC industry hub.</p>",
+      },
+      {
+        h2: "Separating emergency no-cool calls from system replacements",
+        html: "<p>When an attic air handler stops blowing cold air during a 95-degree afternoon, the homeowner wants a technician window, diagnostic fee policy, and a direct phone button—not a three-page brochure about SEER2 efficiency rebates. Keep emergency AC repair and furnace no-heat troubleshooting on focused service pages that list common symptoms like frozen evaporator coils, short-cycling burners, tripped capacitor breakers, and thermostat communication faults.</p><p>Put full system replacements, heat-pump conversions, and ductless mini-split installations on their own planning pages. Those buyers take days to compare Manual J load calculations, two-stage versus variable-speed compressors, brand warranty registration, and financing availability. Separating urgent repair from planned replacement prevents both groups from bouncing off the wrong call to action.</p>",
+      },
+      {
+        h2: "Seasonal tune-up clubs and indoor air quality boundaries",
+        html: "<p>Spring cooling checkups and fall furnace safety inspections keep trucks busy during shoulder months, so give your maintenance agreement its own clear page listing exactly what a tech checks—refrigerant subcooling, static pressure, heat-exchanger integrity, condensate drain flush, and priority scheduling perks. Only build dedicated pages for ductwork sealing, ERV ventilators, or whole-home dehumidifiers if your crews actively sell and service them. You can compare this layout against other home-service blueprints in the <a href=\"/blog/contractor-website-pages-guide\">essential contractor pages guide</a>.</p>",
       },
     ],
     faqs: [
@@ -417,6 +433,14 @@ export const RETAINED_TRADE_POSTS: Record<string, EnglishPostBody> = {
         h2: "Publishing order for an electrical site",
         html: "<p>An electrical sitemap should open with troubleshooting and panels, then EV only if you install chargers. Add commercial only if you take that work. Keep license cues near the phone. Link cost questions to the electrician cost article.</p>",
       },
+      {
+        h2: "Panel upgrades, EV chargers, and code-compliance clarity",
+        html: "<p>Electrical visitors are usually weighing safety and permit compliance alongside price. Give 200-amp service panel upgrades, subpanel additions, and obsolete breaker-box replacements (such as Federal Pacific or Zinsco panels) dedicated pages that explain utility disconnect coordination, municipal inspection sign-off, and grounding updates. Level 2 EV charger installation deserves its own landing page covering load-calculation checks, NEMA 14-50 outlets versus hardwired wall connectors, and trenching notes for detached garages.</p><p>Keep small residential troubleshooting—tripping AFCI/GFCI breakers, flickering recessed LEDs, dead kitchen circuits, and aluminum-wiring pigtails—on a dedicated electrical repair page with a clear phone-first flow so callers with a burning-outlet smell know immediately whether you handle same-day safety calls.</p>",
+      },
+      {
+        h2: "Standby generators, commercial fit-outs, and licensing proof",
+        html: "<p>If your shop installs whole-home standby generators or manual transfer switches, document the fuel-coordination handoff, concrete pad prep, and load-shedding modules on a separate page so homeowners understand why it is a multi-step project rather than an afternoon service call. Display your master electrician license, bonding status, and commercial versus residential scope clearly on every service page. For cross-trade sitemap planning, review the <a href=\"/blog/contractor-website-pages-guide\">contractor website pages guide</a>.</p>",
+      },
     ],
     faqs: [
       { q: "Does an electrician website need an EV charger page?", a: "Yes if you install chargers. Those buyers ask different questions than a troubleshooting caller." },
@@ -455,6 +479,14 @@ export const RETAINED_TRADE_POSTS: Record<string, EnglishPostBody> = {
         h2: "Publishing order for a roofing site",
         html: "<p>A roofing sitemap should open with leak repair and replacement, then storm documentation if you work storms. Add storm documentation if you work storms. Keep insurance language honest. Link cost questions to the roofing cost article.</p>",
       },
+      {
+        h2: "Storm damage, leak diagnostics, and insurance documentation",
+        html: "<p>After a hailstorm or high-wind front moves through a county, homeowners search for two very different things: tarping an active ceiling drip tonight, or getting an honest inspection before calling their insurance carrier. Build a dedicated roof repair page covering missing ridge caps, deteriorated pipe boots, chimney step-flashing failures, and skylight curbs so minor repair callers do not assume you only pitch full tear-offs.</p><p>On your storm-damage and roof-replacement pages, walk through your inspection photo report, underlayment options (synthetic felt plus ice-and-water shield in valleys and eaves), ridge ventilation math, and magnet nail-sweep cleanup standards. Clear documentation builds far more credibility than generic claims about being the best roofer in town.</p>",
+      },
+      {
+        h2: "Material comparisons, gutters, and manufacturer credentials",
+        html: "<p>Architectural asphalt shingles, standing-seam metal roofs, and low-slope TPO or modified-bitumen flat roofs attract different budgets and property types. Give each material you genuinely install its own section or page with real crew photos, tear-off disposal notes, and realistic installation timelines. If you also install seamless gutters, soffit, and fascia, group exterior drainage on a companion page linked from roof replacement. See how roofing fits into a full trade sitemap on our <a href=\"/blog/contractor-website-pages-guide\">contractor website pages blueprint</a>.</p>",
+      },
     ],
     faqs: [
       { q: "Should a roofing site have a storm page?", a: "Yes if you work storms. Keep the language about inspection and documentation, not claim promises." },
@@ -492,6 +524,14 @@ export const RETAINED_TRADE_POSTS: Record<string, EnglishPostBody> = {
       {
         h2: "Publishing order for a landscaping site",
         html: "<p>A landscaping sitemap should open with maintenance and project pages before seasonal extras. Keep the gallery to real yards. Link cost questions to the landscaping cost article and the A1 case study for a live example of the split.</p>",
+      },
+      {
+        h2: "Separating design-build hardscapes from recurring lawn routes",
+        html: "<p>The biggest structural mistake on landscaping websites is lumping paver patios and segmental retaining walls onto the same generic page as weekly mowing or spring mulch installs. Hardscape and outdoor-living buyers want project galleries sorted by patio, walkway, fire-pit, and drainage grading work, along with a realistic look at site prep, compacted aggregate base depth, and seasonal scheduling lead times.</p><p>Recurring maintenance and seasonal cleanup visitors want route availability, service-area boundaries, and a quick way to confirm whether you take residential properties, HOA grounds, or commercial plazas. A1 Property Services separates its core exterior services cleanly so Cedar Falls and Waterloo homeowners immediately land on the exact crew capability they need.</p>",
+      },
+      {
+        h2: "Drainage, grading, irrigation, and snow-season transitions",
+        html: "<p>In four-season climates, water management and winter operations drive year-round revenue. Give French drains, downspout extensions, yard regrading, and retaining-wall weep drainage dedicated space with before-and-after site photos showing how standing water was routed away from foundations. If your crews shift to commercial snow plowing or ice management in winter, keep a clean seasonal page that stays indexed year-round without cluttering your spring hardscape hero. Compare this architecture with other trades in our <a href=\"/blog/contractor-website-pages-guide\">contractor pages architecture guide</a>.</p>",
       },
     ],
     faqs: [

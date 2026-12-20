@@ -13,7 +13,6 @@ import IndustrySeoDepth from "@/components/IndustrySeoDepth";
 import { ContentSchema } from "@/components/JsonLd";
 import CostGuides from "@/components/CostGuides";
 import IndustryGrid from "@/components/IndustryGrid";
-import PlanOffer from "@/components/PlanOffer";
 import { ShotFrame } from "@/components/ShotFrame";
 import TrustStrip from "@/components/TrustStrip";
 import { CtaBand, Faq, HL, Icon, PageHero, Section } from "@/components/ui";
@@ -276,7 +275,6 @@ export default async function IndustryPage({ params }: Props) {
           </div>
           <LeadArt />
         </div>
-        <ReviewRail />
         <nav className="industry-reads industry-reads--on-lead" aria-label="Text-back resources">
           <Link href="/blog/missed-call-text-back-templates" prefetch={false}><span className="industry-reads__title">Text-Back Templates</span></Link>
           <span className="industry-reads__sep" aria-hidden="true">·</span>
@@ -300,7 +298,10 @@ export default async function IndustryPage({ params }: Props) {
       )}
 
       <Section id="plans">
-        <PlanOffer />
+        <div className="section-head">
+          <p className="eyebrow">Transparent plans</p>
+          <p className="center btn-row"><Link className="btn btn--primary" href="/pricing" prefetch={false}>Compare All 4 Plans &amp; Pricing</Link></p>
+        </div>
         <CostGuides
           label={`Guides for ${tradeOwners}`}
           ariaLabel={`${industry.name} guides`}

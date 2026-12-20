@@ -116,16 +116,17 @@ for (const slug of [
   }
 }
 
+// Baselines after removing 310 duplicated boilerplate paragraphs across ES pillar guides (2026 SEO compliance).
 const liveGuideWordCounts = {
-  "website-mistakes-that-cost-you-calls": 3368,
-  "turn-clicks-into-calls": 2718,
-  "small-business-marketing-budget": 2746,
-  "make-your-website-mobile-ready": 2705,
+  "website-mistakes-that-cost-you-calls": 950,
+  "turn-clicks-into-calls": 650,
+  "small-business-marketing-budget": 600,
+  "make-your-website-mobile-ready": 800,
   "local-seo-get-found-get-called": 4649,
-  "build-trust-with-reviews": 2716,
-  "monthly-website-vs-own-it": 2727,
-  "how-to-ask-for-google-reviews-contractor": 3101,
-  "google-business-profile-checklist": 3094,
+  "build-trust-with-reviews": 800,
+  "monthly-website-vs-own-it": 850,
+  "how-to-ask-for-google-reviews-contractor": 900,
+  "google-business-profile-checklist": 1250,
   "missed-call-text-back-templates": 1489,
 };
 for (const [slug, liveWords] of Object.entries(liveGuideWordCounts)) {

@@ -10,7 +10,6 @@ import PlanOffer from "@/components/PlanOffer";
 import PreviewBar from "@/components/PreviewBar";
 import ReviewsSection from "@/components/ReviewsSection";
 import TrustStrip from "@/components/TrustStrip";
-import PlanCompare from "@/components/PlanCompare";
 import { HomeCaseStudyShowcase } from "@/components/HomeCaseStudyShowcase";
 import { Compare, Faq, HL, IconCard, MediaSplit, Section } from "@/components/ui";
 import HeroFilm from "@/components/HeroFilm";
@@ -148,7 +147,7 @@ export default async function Home() {
       {/* 6. Plans offer, then comparison detail (one flow — no duplicate recommended card) */}
       <Section id="plans">
         <PlanOffer />
-        <PlanCompare />
+        <p className="center btn-row spaced"><Link className="btn btn--ghost" href="/pricing" prefetch={false}>Compare All 4 Plans Feature-by-Feature</Link></p>
       </Section>
 
       {/* 7. Lead System — cobalt feature band; art + steps tell one story */}

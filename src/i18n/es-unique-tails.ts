@@ -8,7 +8,7 @@ export const ES_UNIQUE_TAILS: Record<string, { h2: string; html: string }> = {
   },
   "turn-clicks-into-calls": {
     h2: "Del clic a la llamada: una prueba con el pulgar",
-    html: "<p>Abre tu sitio en el celular y cronometra cuánto tardas en marcar. Si el número no es un toque, el anuncio ya pagó una visita que no se convierte. Esta guía se queda en ese tramo: llegada, claridad y llamada. No es una lista de errores generales ni un artículo de precios.</p><p>Prueba también el formulario. Si pide datos que el taller no usa, la gente abandona. Un nombre, un teléfono y el tipo de trabajo suelen bastar para devolver la llamada. El seguimiento de llamada perdida es opcional y espera al operador.</p>",
+    html: "<p>Abre tu sitio en el celular y cronometra cuánto tardas en marcar. Si el número no es un toque, el anuncio ya pagó una visita que no se convierte. Esta guía se queda en ese tramo: llegada, claridad y llamada. No es una lista de errores generales ni un artículo de precios.</p><p>Prueba también el formulario. Si pide datos que el taller no usa, la gente abandona. Un nombre, un teléfono y el tipo de trabajo suelen bastar para devolver la llamada. El seguimiento de llamada perdida es opcional y espera al operador. Si todavía pierdes llamadas antes de llegar al formulario, revisa los <a href=\"/es/blog/website-mistakes-that-cost-you-calls\">errores de sitio web que cuestan llamadas</a>.</p>",
   },
   "small-business-marketing-budget": {
     h2: "Dónde poner el primer dólar de marketing en un oficio",
@@ -16,7 +16,7 @@ export const ES_UNIQUE_TAILS: Record<string, { h2: string; html: string }> = {
   },
   "make-your-website-mobile-ready": {
     h2: "La prueba móvil que un dueño puede hacer en el camión",
-    html: "<p>Con una mano, abre el inicio, toca el teléfono, abre un servicio y envía el formulario. Si alguna de esas cuatro acciones falla, el sitio no está listo para el celular. Esta guía no habla de presupuestos ni de reseñas.</p><p>El texto debe leerse sin zoom. Los botones no deben quedar debajo de un banner de cookies eterno. Las fotos no deben empujar el número fuera de la primera pantalla. Esas son pruebas de uso, no de ranking.</p>",
+    html: "<p>Con una mano, abre el inicio, toca el teléfono, abre un servicio y envía el formulario. Si alguna de esas cuatro acciones falla, el sitio no está listo para el celular. Esta guía no habla de presupuestos ni de reseñas.</p><p>El texto debe leerse sin zoom. Los botones no deben quedar debajo de un banner de cookies eterno. Las fotos no deben empujar el número fuera de la primera pantalla. Esas son pruebas de uso, no de ranking. Combinar esta revisión móvil con nuestra lista de <a href=\"/es/blog/website-mistakes-that-cost-you-calls\">errores comunes en sitios de contratistas</a> suele destapar las fugas más caras.</p>",
   },
   "local-seo-get-found-get-called": {
     h2: "SEO local sin granjas de ciudades",
@@ -24,11 +24,11 @@ export const ES_UNIQUE_TAILS: Record<string, { h2: string; html: string }> = {
   },
   "build-trust-with-reviews": {
     h2: "Confianza con reseñas reales, no con un widget inventado",
-    html: "<p>Una reseña sirve cuando es reciente, específica y está cerca del teléfono. Esta página habla de mostrar prueba, no de cómo pedirla. El pedido tiene su propia guía. No copies reseñas ni las reescribas para que suenen mejor.</p><p>Lead System y Plus pueden enviar la solicitud después del trabajo. Website y Own It dejan ese hábito en tus manos. En ambos casos, la reseña tiene que ser verdadera.</p>",
+    html: "<p>Una reseña sirve cuando es reciente, específica y está cerca del teléfono. Esta página habla de mostrar prueba, no de cómo pedirla. El pedido tiene su propia guía. No copies reseñas ni las reescribas para que suenen mejor.</p><p>Lead System y Plus pueden enviar la solicitud después del trabajo. Website y Own It dejan ese hábito en tus manos. En ambos casos, la reseña tiene que ser verdadera. Cuando necesites el guion práctico para solicitarlas, consulta <a href=\"/es/blog/como-pedir-resenas-en-google\">cómo pedir reseñas en Google</a>.</p>",
   },
   "monthly-website-vs-own-it": {
     h2: "Mensual u Own It: la pregunta de los archivos",
-    html: "<p>La diferencia útil no es el color del botón. Es quién tiene los archivos y qué pasa si cancelas. Los planes mensuales son $0 de entrada y mes a mes. Own It es $1,497 una vez y los archivos son tuyos desde el lanzamiento. Esta comparación no es una guía de costo por oficio.</p><p>Si cancelas un plan mensual, el sitio sigue el periodo pagado. Después hay que pactar la compra de archivos o pasar a Own It si quieres conservarlo. Pide esos términos por escrito.</p>",
+    html: "<p>La diferencia útil no es el color del botón. Es quién tiene los archivos y qué pasa si cancelas. Los planes mensuales son $0 de entrada y mes a mes. Own It es $1,497 una vez y los archivos son tuyos desde el lanzamiento. Esta comparación no es una guía de costo por oficio.</p><p>Si cancelas un plan mensual, el sitio sigue el periodo pagado. Después hay que pactar la compra de archivos o pasar a Own It si quieres conservarlo. Pide esos términos por escrito. Para ver cómo se compara esto con contratar por fuera, lee <a href=\"/es/blog/freelancer-vs-agency-vs-subscription-website\">freelancer, agencia o plan de sitio web</a>.</p>",
   },
   "missed-call-text-back-templates": {
     h2: "Plantillas por oficio, no un software comparado",
@@ -36,7 +36,7 @@ export const ES_UNIQUE_TAILS: Record<string, { h2: string; html: string }> = {
   },
   "how-to-ask-for-google-reviews-contractor": {
     h2: "Pedir la reseña cuando el trabajo ya se ve",
-    html: "<p>Pide la reseña el mismo día si el resultado ya está a la vista. Manda el enlace directo. No persigas a quien todavía espera una pieza. Esta guía es el pedido, no la exhibición de reseñas en el sitio.</p><p>Un mensaje corto con el nombre del negocio funciona mejor que un párrafo de marketing. Si usas Lead System o Plus, el texto puede salir después del trabajo. Tú sigues respondiendo la reseña.</p>",
+    html: "<p>Pide la reseña el mismo día si el resultado ya está a la vista. Manda el enlace directo. No persigas a quien todavía espera una pieza. Esta guía es el pedido, no la exhibición de reseñas en el sitio.</p><p>Un mensaje corto con el nombre del negocio funciona mejor que un párrafo de marketing. Si usas Lead System o Plus, el texto puede salir después del trabajo. Tú sigues respondiendo la reseña. Para una guía directa paso a paso en español, abre <a href=\"/es/blog/como-pedir-resenas-en-google\">cómo pedir reseñas en Google sin sonar forzado</a>.</p>",
   },
   "missed-call-text-delayed-10dlc": {
     h2: "Por qué el primer texto no sale el día uno",
@@ -76,7 +76,7 @@ export const ES_UNIQUE_TAILS: Record<string, { h2: string; html: string }> = {
   },
   "how-to-choose-contractor-web-designer": {
     h2: "Preguntas antes de pagar un anticipo al diseñador",
-    html: "<p>Pregunta de quién es el dominio, quién tiene los archivos, qué incluye el mes, cómo se cancela y si verás el inicio antes de pagar. Esta lista no es una comparativa de planes. Es un filtro para no comprar a ciegas.</p><p>Pide ejemplos móviles reales, no solo capturas de escritorio. Si no pueden mostrar un teléfono usable, el sitio no está pensado para tu cliente.</p>",
+    html: "<p>Pregunta de quién es el dominio, quién tiene los archivos, qué incluye el mes, cómo se cancela y si verás el inicio antes de pagar. Esta lista no es una comparativa de planes. Es un filtro para no comprar a ciegas.</p><p>Pide ejemplos móviles reales, no solo capturas de escritorio. Si no pueden mostrar un teléfono usable, el sitio no está pensado para tu cliente. También conviene comparar modelos en <a href=\"/es/blog/freelancer-vs-agency-vs-subscription-website\">freelancer, agencia o suscripción</a> antes de firmar.</p>",
   },
   "contractor-website-quote-form": {
     h2: "El formulario de cotización no es una novela",
