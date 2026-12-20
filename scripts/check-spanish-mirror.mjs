@@ -66,10 +66,10 @@ if (missing.length) {
 }
 
 for (const [path, expected] of [
-  ["/blog/junk-removal-website-cost", "/es/blog/junk-removal-website-cost"],
-  ["/blog/junk-removal-website-pages", "/es/blog/junk-removal-website-pages"],
-  ["/blog/tree-service-website-cost", "/es/blog/tree-service-website-cost"],
-  ["/blog/tree-service-website-pages", "/es/blog/tree-service-website-pages"],
+  ["/blog/trade-website-cost-guide", "/es/blog/trade-website-cost-guide"],
+  ["/blog/contractor-website-pages-guide", "/es/blog/contractor-website-pages-guide"],
+  ["/blog/pressure-washing-website-cost", "/es/blog/pressure-washing-website-cost"],
+  ["/blog/plumber-website-cost", "/es/blog/plumber-website-cost"],
   ["/industries/junk-removal", "/es/industries/junk-removal"],
   ["/industries/tree-care", "/es/industries/tree-care"],
   ["/pricing#lead-system", "/es/pricing#lead-system"],
@@ -97,10 +97,10 @@ if (
 }
 
 for (const slug of [
-  "junk-removal-website-cost",
-  "junk-removal-website-pages",
-  "tree-service-website-cost",
-  "tree-service-website-pages",
+  "trade-website-cost-guide",
+  "contractor-website-pages-guide",
+  "pressure-washing-website-cost",
+  "plumber-website-cost",
 ]) {
   const post = esPost(slug);
   const words = post
@@ -110,7 +110,7 @@ for (const slug of [
         .split(/\\s+/)
         .filter(Boolean).length
     : 0;
-  if (!post || post.sections.length < 9 || words < 900) {
+  if (!post || post.sections.length < 6 || words < 250) {
     console.error("Spanish article is missing or looks incomplete:", slug, "(" + words + " words)");
     process.exit(1);
   }

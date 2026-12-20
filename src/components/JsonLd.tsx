@@ -37,13 +37,14 @@ function schemaLanguage(locale: Locale) {
   return locale === "en" ? "en-US" : locale === "es-ES" ? "es-ES" : "es";
 }
 
-function faqEntities(faqs: QA[]) {
-  return faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: { "@type": "Answer", text: faq.a },
-  }));
-}
+const ARTICLE_AUTHOR = {
+  "@type": "Person",
+  "@id": `${SITE.url}/about#colton-wehr`,
+  name: "Colton Wehr",
+  jobTitle: "Lead Web Designer & Developer",
+  url: `${SITE.url}/about#colton-wehr`,
+  worksFor: { "@id": `${SITE.url}/#org` },
+} as const;
 
 function crumbs(items: { name: string; path: string }[]) {
   return {
@@ -64,7 +65,7 @@ function absolute(path: string) {
 /** Sitewide entities (rendered once in the root layout). */
 export function SiteSchema({ locale = "en" }: { locale?: Locale }) {
   const u = SITE.url;
-  const sameAs = Object.values(SITE.social).filter(Boolean);
+  const sameAs = [...SITE.schemaSameAs];
   const siteUrl = localeUrl(locale);
   const language = schemaLanguage(locale);
   const description = localeDescription(locale);
@@ -82,7 +83,6 @@ export function SiteSchema({ locale = "en" }: { locale?: Locale }) {
         email: SITE.email,
         telephone: SITE.phoneE164,
         areaServed: country,
-        address: { "@type": "PostalAddress", addressCountry: "US" },
         contactPoint: [{
           "@type": "ContactPoint",
           telephone: SITE.phoneE164,
@@ -95,19 +95,15 @@ export function SiteSchema({ locale = "en" }: { locale?: Locale }) {
         ...(sameAs.length ? { sameAs } : {}),
       },
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
         "@id": `${u}/#service`,
-        name: SITE.name,
+        name: "Contractor website design, local SEO, and website care",
+        serviceType: "Website design",
         url: `${u}/`,
         image: `${u}${SITE.ogImage}`,
         description,
-        telephone: SITE.phoneE164,
-        email: SITE.email,
-        priceRange: "$97-$1497",
+        provider: { "@id": orgId() },
         areaServed: country,
-        address: { "@type": "PostalAddress", addressCountry: "US" },
-        parentOrganization: { "@id": orgId() },
-        ...(sameAs.length ? { sameAs } : {}),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Website plans and services",
@@ -116,7 +112,7 @@ export function SiteSchema({ locale = "en" }: { locale?: Locale }) {
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Design", url: `${u}/web-design` } },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO Services", url: `${u}/seo-services` } },
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Management", url: `${u}/website-management` } },
-            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Free SEO Audit", url: `${u}/audit` } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Audit", url: `${u}/audit` } },
           ],
         },
       },
@@ -150,8 +146,7 @@ export function ContentSchema({ path, title, description, crumbs: trail, faqs, s
 }) {
   const locale = localeForPath(path, inLanguage);
   const url = absolute(path);
-  const isFaqPage = /\/faqs\/?$/.test(path);
-  const pageType = isFaqPage && faqs?.length ? "FAQPage" : "WebPage";
+  const pageType = "WebPage";
   const pageNode: Record<string, unknown> = {
     "@type": pageType,
     "@id": `${url}#page`,
@@ -162,7 +157,6 @@ export function ContentSchema({ path, title, description, crumbs: trail, faqs, s
     about: { "@id": `${SITE.url}/#service` },
     inLanguage: schemaLanguage(locale),
   };
-  if (pageType === "FAQPage" && faqs?.length) pageNode.mainEntity = faqEntities(faqs);
   const graph: unknown[] = [pageNode, crumbs(trail)];
   if (serviceType) {
     const monthlyOffer = {
@@ -206,10 +200,7 @@ export function ContentSchema({ path, title, description, crumbs: trail, faqs, s
     });
   }
   if (products?.length) graph.push(...products.map((plan) => productEntity(url, plan, locale)));
-  // Extra FAQPage node only when FAQs appear on a non-FAQ URL (service pages, etc.).
-  if (faqs?.length && pageType !== "FAQPage") {
-    graph.push({ "@type": "FAQPage", "@id": `${url}#faq`, url, mainEntity: faqEntities(faqs) });
-  }
+  void faqs;
   return <Script data={{ "@context": "https://schema.org", "@graph": graph }} />;
 }
 
@@ -289,7 +280,6 @@ export function PageSchema({ page, faqs, items }: {
     inLanguage: "en-US",
     primaryImageOfPage: { "@type": "ImageObject", url: pageImage },
   };
-  if (p.pageType === "FAQPage" && faqs?.length) pageNode.mainEntity = faqEntities(faqs);
   const graph: unknown[] = [pageNode];
   if (p.path !== "/") {
     graph.push(crumbs([
@@ -344,9 +334,7 @@ export function PageSchema({ page, faqs, items }: {
       })),
     });
   }
-  if (faqs?.length && p.pageType !== "FAQPage") {
-    graph.push({ "@type": "FAQPage", "@id": `${url}#faq`, url, mainEntity: faqEntities(faqs) });
-  }
+  void faqs;
   return <Script data={{ "@context": "https://schema.org", "@graph": graph }} />;
 }
 
@@ -399,7 +387,7 @@ export function ArticleSchema({ title, description, path, image, date, modified,
         dateModified: modifiedTime ?? published,
         inLanguage: schemaLanguage(locale),
         articleSection: section,
-        author: { "@type": "Organization", "@id": orgId(), name: SITE.name, url: `${SITE.url}/` },
+        author: ARTICLE_AUTHOR,
         // Publisher must be self-contained (name + logo) for Article rich results.
         publisher,
         mainEntityOfPage: { "@type": "WebPage", "@id": `${url}#page` },
@@ -416,9 +404,7 @@ export function ArticleSchema({ title, description, path, image, date, modified,
       },
       crumbs(crumbTrail),
   ];
-  if (faqs?.length) {
-    graph.push({ "@type": "FAQPage", "@id": `${url}#faq`, url, mainEntity: faqEntities(faqs) });
-  }
+  void faqs;
   return <Script data={{
     "@context": "https://schema.org",
     "@graph": graph,
@@ -475,9 +461,7 @@ export function WebApplicationSchema({
     },
     crumbs(breadcrumb),
   ];
-  if (faqs?.length) {
-    graph.push({ "@type": "FAQPage", "@id": `${url}#faq`, url, mainEntity: faqEntities(faqs) });
-  }
+  void faqs;
   return <Script data={{
     "@context": "https://schema.org",
     "@graph": graph,

@@ -1,6 +1,5 @@
 import type { QA } from "@/lib/content";
-import { GENERATED_COST_POSTS } from "@/data/cost-post-bodies";
-import { GENERATED_PAGES_POSTS } from "@/data/pages-post-bodies";
+import { RETAINED_TRADE_POSTS } from "@/data/retained-trade-posts";
 import { LEGACY_SLUG_POST_BODIES } from "@/data/legacy-slug-post-bodies-en";
 import { PILLAR_POSTS } from "@/data/pillar-posts";
 import { PILLAR_POSTS_MORE } from "@/data/pillar-posts-more";
@@ -12,8 +11,7 @@ export type EnglishPostBody = {
 };
 
 export const EN_POST_CONTENT: Record<string, EnglishPostBody> = {
-  ...GENERATED_COST_POSTS,
-  ...GENERATED_PAGES_POSTS,
+  ...RETAINED_TRADE_POSTS,
 
   "missed-call-text-back-templates": {
     lead: "Missed-call text-back is optional and needs a dedicated business phone line. On Lead System or Plus, a second tracking number is $1/mo if you use one, plus carrier text rates. Carrier approval usually takes 10–15 days and is not guaranteed.",

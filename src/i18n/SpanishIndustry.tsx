@@ -12,6 +12,7 @@ import IndustryProof from "@/components/IndustryProof";
 import IndustrySeoDepth from "@/components/IndustrySeoDepth";
 import { ContentSchema } from "@/components/JsonLd";
 import { INDUSTRY_SEO_DEPTH } from "@/data/industry-seo-depth";
+import { INDUSTRY_UNIQUE_ES } from "@/data/industry-unique";
 import { ReviewRail } from "@/components/HomeBands";
 import PlanOffer from "@/components/PlanOffer";
 import IndustryHeroArt from "@/components/IndustryHeroArt";
@@ -67,6 +68,7 @@ export default function SpanishIndustry({
   const related = relatedIndustries(base).map((item) => localizeIndustry(item, locale));
   const features = localizedIndustryFeatures(tx);
   const depth = INDUSTRY_SEO_DEPTH[industry.slug];
+  const unique = INDUSTRY_UNIQUE_ES[industry.slug];
   const spainChrome = locale === "es-ES";
   const industryName = industry.slug === "hvac" ? "HVAC" : industry.name.toLocaleLowerCase();
   const trust = {
@@ -111,6 +113,30 @@ export default function SpanishIndustry({
             {tx("? Empieza por ahí y vuelve a esta página para ver los detalles de este tipo de negocio.")}
           </p>
         </aside>
+        {unique ? (
+          <div className="section-head">
+            <p className="eyebrow">{tx("Flujo de leads de este oficio")}</p>
+            <h2 className="center">{unique.leadFlowTitle}</h2>
+            <p>{unique.leadFlow}</p>
+            <h3>{unique.objectionsTitle}</h3>
+            <ul className="ticks">
+              {unique.objections.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <h3>{unique.pagesTitle}</h3>
+            <ul className="ticks ticks--orange">
+              {unique.pages.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <p>
+              <Link href={href(industryCostPostPath(base.slug))} prefetch={false}>{tx("Costo del sitio")}</Link>
+              {" · "}
+              <Link href={href(industryPagesPostPath(base.slug))} prefetch={false}>{tx("Lista de páginas")}</Link>
+              {" · "}
+              <Link href={href("/blog/trade-website-cost-guide")} prefetch={false}>{tx("Guía de costo por oficio")}</Link>
+              {" · "}
+              <Link href={href("/blog/contractor-website-pages-guide")} prefetch={false}>{tx("Guía de páginas")}</Link>
+            </p>
+          </div>
+        ) : null}
         <div className="section-head">
           <p className="eyebrow">{tx("Trabajos que el sitio debe cubrir")}</p>
           <h2 className="center"><HL text={tx(`Las llamadas que reciben negocios de ${industryName}`)} mark={industry.name} /></h2>

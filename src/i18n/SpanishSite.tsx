@@ -74,12 +74,12 @@ const PAGE_META: Record<SpanishStaticPath, Meta> = {
   "/audit": { title: "Auditoría web gratis de SEO y UX", description: "Recibe una auditoría web gratuita de SEO, velocidad, uso en celular, indexación y conversión, con una lista clara de mejoras recomendadas." },
   "/contact": { title: "Hablemos de tu proyecto web", description: "Contacta a Kinexis Digital para hablar de un sitio nuevo, rediseño, SEO o mantenimiento web para tu negocio y recibe una orientación clara." },
   "/website-management": { title: "Administración y mantenimiento web", description: "Mantén tu sitio seguro, actualizado y respaldado con hosting administrado, copias de seguridad, cambios pequeños y soporte directo del equipo." },
-  "/about": { title: "Cómo trabaja Kinexis Digital", description: "Conoce cómo Kinexis Digital planifica, diseña, lanza y mantiene sitios web profesionales para negocios de servicios en Estados Unidos." },
+  "/about": { title: "Cómo Kinexis construye sitios web", description: "Conoce cómo Kinexis Digital planifica, diseña, lanza y mantiene sitios web profesionales para negocios de servicios en Estados Unidos." },
   "/portfolio": { title: "Portafolio y sitios de clientes", description: "Explora sitios de clientes publicados y diseños conceptuales por oficio para elegir la dirección visual adecuada para tu sitio web." },
   "/industries": { title: "Sitios web para contratistas, por oficio", description: "Diseño web para plomeros, HVAC, electricistas, techos, puertas de garaje, paisajismo y lavado a presión en todo EE. UU. Planes desde $97/mes." },
   "/reviews": { title: "Lo que cuentan los clientes de Kinexis", description: "Lee reseñas de clientes de Kinexis Digital en este sitio, Trustpilot y Facebook, y deja la tuya en unos clics cuando quieras." },
   "/upgrades": { title: "Extras y mejoras para sitios web", description: "Agrega páginas, mantenimiento continuo u otras mejoras cuando tu sitio web y tu negocio las necesiten, sin complicar tu operación diaria." },
-  "/pricing": { title: "Costo de un sitio web para contratistas | Desde $97/mes", description: "Costo de sitio web para contratistas: $97, $197 o $297/mes, u Own It $1,497. Vista previa gratis del inicio en 2 días hábiles—sin tarjeta." },
+  "/pricing": { title: "Costo de sitio web desde $97/mes", description: "Costo de sitio web para contratistas: $97, $197 o $297/mes, u Own It $1,497. Vista previa gratis del inicio en 2 días hábiles—sin tarjeta." },
   "/pay": { title: "Paga tu plan de sitio web | Kinexis Digital", absolute: true, description: "Elige Website, Lead System, Plus u Own It y paga de forma segura con PayPal. Precios en USD sin cambios: $97, $197, $297 o $1,497." },
   "/blog": { title: "Recursos de diseño web y SEO", description: "Guías prácticas para contratistas sobre diseño web, SEO local, reseñas, seguimiento de llamadas perdidas y planes que ayudan a conseguir más llamadas." },
   "/faqs": { title: "Preguntas frecuentes de diseño web", description: "Respuestas claras sobre precios, cobro, propiedad del sitio, lanzamiento, SEO, fotos, redacción y mantenimiento web antes de empezar." },
@@ -446,6 +446,14 @@ function Services({ locale, tx, href, lang, band }: PageBits) {
       <ContentSchema path={href("/services")} title={tx(PAGE_META["/services"].title)} description={tx(PAGE_META["/services"].description)} crumbs={[{ name: tx("Inicio"), path: href("/") }, { name: tx("Servicios"), path: href("/services") }]} inLanguage={lang} />
       <PageHero locale={locale} h1={tx("Ayuda web para negocios de servicios")} mark={tx("negocios de servicios")} sub={tx("Elige diseño web, SEO, cuidado continuo o una revisión gratis del sitio que ya tienes.")} image="all-services" imageAlt={tx("Servicios de sitio web, SEO y mantenimiento para negocios locales")} />
       <Section><div className="grid grid--2">{items.map(([title, text, path, cta, icon]) => <ServiceCard key={path} title={title} text={text} href={href(path)} cta={cta} icon={icon} />)}</div></Section>
+      <Section tint>
+        <div className="prose">
+          <h2>{tx("Cómo se combinan diseño, SEO y cuidado")}</h2>
+          <p>{tx("El diseño web arma el inicio, las páginas de servicio y un camino claro para llamar o pedir cotización. El SEO local ordena títulos, zona y estructura para que Google pueda leer el sitio. El mantenimiento cubre hosting, SSL y cambios chicos mientras el plan está activo. Ninguno de los cuatro planes incluye SEO continuo; eso se cotiza aparte.")}</p>
+          <p>{tx("El punto de partida sigue siendo la vista previa gratis del inicio en 2 días hábiles, sin tarjeta. Los planes mensuales son $0 de entrada. Si ya tienes un sitio, la auditoría es un camino secundario para ver qué conviene arreglar primero.")}</p>
+          <p>{tx("Kinexis Digital trabaja con negocios de servicios en Estados Unidos. No publicamos una calle en este sitio. Teléfono (307) 500-3371 y correo hello@kinexisdigital.com.")}</p>
+        </div>
+      </Section>
       <CtaBand h={tx("¿No sabes por dónde empezar?")} mark={tx("por dónde empezar")} sub={tx("Podemos revisar tu sitio actual o hablar del que quieres construir.")} btn={tx("Escríbenos")} href={href("/contact")} {...band} />
     </>
   );
@@ -778,10 +786,10 @@ function Pricing({ locale, tx, href, lang }: { locale: Locale; tx: (s: string) =
             { href: href("/blog/electrician-website-cost"), name: tx("Electricistas"), title: tx("costo de página web para electricistas"), iconSlug: "electrical" },
             { href: href("/blog/roofing-website-cost"), name: tx("Techos"), title: tx("costo de página web de techos"), iconSlug: "roofing" },
             { href: href("/blog/landscaping-website-cost"), name: tx("Paisajismo"), title: tx("costo de página web de paisajismo"), iconSlug: "landscaping" },
-            { href: href("/blog/garage-door-website-cost"), name: tx("Puertas de garaje"), title: tx("costo de página web de puertas de garaje"), iconSlug: "garage-doors" },
+            { href: href("/blog/trade-website-cost-guide"), name: tx("Guía de costo"), title: tx("costo de sitios web por oficio"), iconSlug: "garage-doors" },
             { href: href("/blog/pressure-washing-website-cost"), name: tx("Lavado a presión"), title: tx("costo de página web de lavado a presión"), iconSlug: "pressure-washing" },
-            { href: href("/blog/junk-removal-website-cost"), name: tx("Retiro de chatarra"), title: tx("costo de página web de retiro de chatarra"), iconSlug: "junk-removal" },
-            { href: href("/blog/tree-service-website-cost"), name: tx("Cuidado de árboles"), title: tx("costo de página web de servicio de árboles"), iconSlug: "tree-care" },
+            { href: href("/blog/contractor-website-pages-guide"), name: tx("Guía de páginas"), title: tx("páginas esenciales para contratistas"), iconSlug: "junk-removal" },
+            { href: href("/industries/tree-care"), name: tx("Cuidado de árboles"), title: tx("diseño web de servicio de árboles"), iconSlug: "tree-care" },
           ]}
         />
       </Section>
@@ -823,6 +831,16 @@ function About({ locale, tx, href, lang }: { locale: Locale; tx: (s: string) => 
             </ul>
           </div>
         </div>
+      </Section>
+      <Section>
+        <article id="colton-wehr" className="prose">
+          <p className="eyebrow">{tx("Quién construye los sitios")}</p>
+          <h2><HL text={tx("Colton Wehr, Lead Web Designer & Developer")} mark="Colton Wehr" /></h2>
+          <p>{tx("Colton Wehr es Lead Web Designer & Developer en Kinexis Digital. Diseña y desarrolla los sitios para contratistas, la estructura de SEO local y los caminos de conversión de este sitio y de los proyectos publicados. El trabajo es directo: vistas previas del inicio, arquitectura de páginas de servicio, llamadas desde el celular y la base técnica que Google necesita para leer un sitio de oficio.")}</p>
+          <p>{tx("Kinexis Digital trabaja con negocios de servicios en todo Estados Unidos. Este sitio no publica una calle porque la empresa atiende clientes a nivel nacional, no desde un local. El teléfono y el correo son (307) 500-3371 y hello@kinexisdigital.com.")}</p>
+          <p>{tx("Los trabajos publicados incluyen Preferred Plumbing Solutions en Spirit Lake, Idaho, y A1 Property Services en Cedar Falls, Iowa. Esos casos están en inglés en el portafolio. Esta página no inventa credenciales, premios ni conteos de leads.")}</p>
+          <p>{tx("Cada proyecto nuevo empieza con una vista previa gratis del inicio en 2 días hábiles, con $0 de entrada en los planes mensuales.")}</p>
+        </article>
       </Section>
       <Section tint><h2 className="center"><HL text={tx("Una forma práctica de empezar")} mark={tx("de empezar")} /></h2><Stepper steps={steps} /></Section>
       <Section narrow><Faq items={faqs} /></Section>
@@ -880,6 +898,13 @@ function Audit({ locale, tx, href, lang }: { locale: Locale; tx: (s: string) => 
         </div>
         <aside className="contact-info">{aside.map(([h, t, icon]) => <div className="card" key={icon}><Icon name={icon} alt={h} size={64} /><h2 className="card-title">{h}</h2><p className="muted">{t}</p></div>)}</aside>
       </div></Section>
+      <Section tint>
+        <div className="prose">
+          <h2>{tx("Qué revisa la auditoría")}</h2>
+          <p>{tx("Revisamos velocidad, indexación, títulos, uso en celular y si se puede llamar o pedir cotización sin buscar. Recibes una lista de prioridades, no un informe genérico.")}</p>
+          <p>{tx("La auditoría es un camino secundario para quien ya tiene sitio. La oferta principal sigue siendo la vista previa gratis del inicio en 2 días hábiles, sin tarjeta.")}</p>
+        </div>
+      </Section>
     </>
   );
 }
@@ -1040,7 +1065,7 @@ function PostView({ locale, slug, lang }: { locale: Locale; slug: string; lang: 
         h1={post.title}
         sub={
           <span className="blog-post__byline">
-            <span className="blog-post__author">{SITE.name}</span>
+            <Link className="blog-post__author" href={href("/about") + "#colton-wehr"} prefetch={false}>Colton Wehr</Link>
             <span aria-hidden="true">·</span>
             <time dateTime={source.date}>{formattedDate}</time>
             <span aria-hidden="true">·</span>
@@ -1124,7 +1149,15 @@ function Care({ locale, tx, href, lang, band }: PageBits) {
         <IconCard level={2} title={tx("Respaldos y seguridad")} text={tx("Vigilamos el sitio y guardamos respaldos por si algo sale mal.")} icon="security" />
         <IconCard level={2} title={tx("Una persona que responde")} text={tx("Cuando necesitas un cambio, contactas a alguien que ya conoce el sitio.")} icon="support" />
       </div></Section>
-      <Section tint><div className="center"><Link className="btn btn--primary" href={href("/update")} prefetch={false}>{tx("Pedir un cambio")}</Link></div></Section>
+      <Section tint>
+        <div className="prose">
+          <h2>{tx("Qué incluye el cuidado del sitio")}</h2>
+          <p>{tx("Los planes mensuales incluyen hosting, SSL y cambios chicos mientras el plan está activo. Un cambio chico toma 30 minutos o menos. Own It incluye 12 meses de hosting y cambios; después, Site Care opcional es $39/mes.")}</p>
+          <p>{tx("El cuidado no es un rediseño ni SEO continuo. Una página extra en Website cuesta $99. El objetivo es que el sitio siga seguro, actualizado y fácil de contactar.")}</p>
+          <p>{tx("Los clientes usan el formulario de actualización para nombrar la página y el cambio. El trabajo más grande se cotiza por escrito antes de empezar.")}</p>
+        </div>
+        <div className="center"><Link className="btn btn--primary" href={href("/update")} prefetch={false}>{tx("Pedir un cambio")}</Link></div>
+      </Section>
       <CtaBand h={tx("¿Quieres sacar el cuidado de tu lista?")} mark={tx("de tu lista")} sub={tx("Dinos qué necesita el sitio y te explicamos cómo podemos encargarnos.")} btn={tx("Empezar")} href={href("/contact")} {...band} />
     </>
   );
@@ -1248,6 +1281,7 @@ function Strategy({ locale, tx, href, lang }: { locale: Locale; tx: (s: string) 
               <li>{tx("Qué servicios quieres apoyar con el sitio")}</li>
               <li>{tx("Qué plan tiene sentido, incluso si ninguno te conviene")}</li>
             </ul>
+            <p>{tx("La llamada es una conversación corta de alcance. Trae la URL actual si la tienes, las ciudades que sí cubres y los trabajos que quieres. No incluye garantía de ranking ni conteos inventados de leads. Los precios siguen en la página de precios.")}</p>
             <p>{tx("Elige un horario. Lo confirmamos por correo. También puedes llamar")} <a href={telHref(SITE.phone)}>{SITE.phone}</a>.</p>
             <div className="inline-action inline-action--left">
               <p>{tx("¿Prefieres escribirlo primero?")}</p>

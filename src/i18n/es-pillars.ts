@@ -6,7 +6,7 @@ export const ES_PILLAR_POSTS: Record<string, EsPost> = {
     "slug": "local-seo-get-found-get-called",
     "category": "SEO",
     "title": "SEO local para que te encuentren y te llamen",
-    "seoTitle": "SEO local para negocios de servicios en EE. UU.",
+    "seoTitle": "SEO local para negocios de servicios",
     "excerpt": "El SEO local no es repetir el nombre de la ciudad en cincuenta páginas. Es una zona real, páginas de servicio y un perfil de Google que coincide.",
     "lead": "Son las 7:40 de un martes. Un dueño de casa está en la entrada con el celular en una mano y una llave de paso que no cierra en la otra. Busca «plomero cerca de mí», toca el primer nombre que parece activo y llama. Si tu número en ese listado es el del taller viejo, o si el sitio dice que no llegas a ese lado de la ciudad, el trabajo se fue antes de que colgaras la llamada que ya tenías en curso. El SEO local es el trabajo poco glamoroso de hacer que ese momento aterrice en ti: la categoría correcta, una zona honesta, una página que coincide con el trabajo que buscaron y un teléfono que de verdad suena. No es una pila de páginas de pueblo con el nombre cambiado, y no es una promesa de que vas a quedar en el primer lugar.",
     "sections": [
@@ -254,7 +254,7 @@ export const ES_PILLAR_POSTS: Record<string, EsPost> = {
     "slug": "turn-clicks-into-calls",
     "category": "Consejos",
     "title": "Convierte las visitas en llamadas",
-    "seoTitle": "Cómo convertir visitas del sitio en llamadas",
+    "seoTitle": "Convertir visitas en llamadas",
     "excerpt": "El tráfico no reserva el trabajo. La página tiene que darle a la persona una forma obvia de llamarte o pedir una cotización.",
     "lead": "El anuncio funcionó, o el mapa, o un vecino mandó tu enlace. Ya están en la página. Eso todavía no es un trabajo. Un trabajo empieza cuando alguien toca el número o manda un formulario que tú sí contestas. Entre la llegada y ese toque es donde los sitios de servicios se ponen elegantes y quedan en silencio: tres botones, un chat, un PDF, una historia. La persona con el horno muerto no necesita un menú de formas de interactuar con tu marca. Necesita que el siguiente paso sea obvio y que la respuesta sea pronto.",
     "sections": [
@@ -420,7 +420,7 @@ export const ES_PILLAR_POSTS: Record<string, EsPost> = {
     "slug": "small-business-marketing-budget",
     "category": "Consejos",
     "title": "Presupuesto de marketing para un negocio de servicios",
-    "seoTitle": "Presupuesto de marketing para negocios de servicios",
+    "seoTitle": "Presupuesto de marketing de servicios",
     "excerpt": "Antes de anuncios, el sitio tiene que contestar el teléfono. Así se reparte un presupuesto chico sin comprar herramientas que nadie usa.",
     "lead": "La conversación de presupuesto suele empezar en el lugar equivocado: qué anuncios, qué software, qué «paquete» suena a empresa más grande que la tuya. Un negocio de una camioneta no necesita una pila de herramientas. Necesita una página que un desconocido pueda usar, un perfil que diga la verdad y una forma de contestar o devolver la llamada. El dinero gastado antes de eso es una donación a quien conteste después. Gasta en ese orden. Agrega lo demás cuando los primeros dólares produzcan conversaciones que puedas contar.",
     "sections": [

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import Form from "@/components/Form";
 import { Icon, PageHero, Section } from "@/components/ui";
@@ -34,6 +35,16 @@ export default function Page() {
               </div>
             ))}
           </aside>
+        </div>
+      </Section>
+      <Section tint>
+        <div className="prose">
+          <h2>What the free website audit covers</h2>
+          <p>The audit is a practical review of a site you already have. We look at speed on phones and computers, indexing and titles, mobile layout, and whether a visitor can call or request a quote without hunting. You get a priority list, not a 40-page PDF of generic advice.</p>
+          <p>This is a secondary path for people who already have a website. The primary offer on this site is still the free homepage preview for a new or rebuilt site, delivered in 2 business days with no card. The audit does not replace that preview, and it is not a paid SEO retainer.</p>
+          <h2>How to request the review</h2>
+          <p>Send the URL and, if you want, the problem you already notice: slow pages, missing calls, or a form nobody finishes. We reply with the issues that deserve attention first. We do not invent traffic numbers or ranking promises in the write-up.</p>
+          <p>If the current platform is getting in the way, we will say so and point you to a rebuild conversation. If the site only needs clearer service pages and a reachable phone number, the list will say that too. Start from this form, or read <Link href="/seo-services" prefetch={false}>contractor SEO</Link> if you already know you want ongoing search work.</p>
         </div>
       </Section>
     </>

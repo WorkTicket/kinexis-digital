@@ -7,10 +7,8 @@ const COST_GUIDES = [
   { slug: "electrical", name: "Electrical", title: "electrician website cost" },
   { slug: "roofing", name: "Roofing", title: "roofing website cost" },
   { slug: "landscaping", name: "Landscaping", title: "landscaping website cost" },
-  { slug: "garage-doors", name: "Garage Doors", title: "garage door website cost" },
   { slug: "pressure-washing", name: "Pressure Washing", title: "pressure washing website cost" },
-  { slug: "junk-removal", name: "Junk Removal", title: "junk removal website cost" },
-  { slug: "tree-care", name: "Tree Care", title: "tree service website cost" },
+  { slug: "garage-doors", name: "More trades", title: "trade website cost guide" },
 ] as const;
 
 const DESIGN_GUIDES = [

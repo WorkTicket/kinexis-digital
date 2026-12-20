@@ -34,13 +34,24 @@ function deferChunkScripts(html) {
   return html;
 }
 
+function restoreHomeTrailingSlash(html) {
+  // Next metadata drops the trailing slash on the origin URL. Sitemap and
+  // reciprocal hreflang require https://www.kinexisdigital.com/ for home.
+  return html.replace(
+    /(<(?:link)[^>]+href=")https:\/\/www\.kinexisdigital\.com(")/g,
+    "$1https://www.kinexisdigital.com/$2",
+  );
+}
+
 function transformHtml(html) {
   // Strip any previously injected defer loader / critical CSS from cached HTML.
-  return deferLargeCss(
-    deferChunkScripts(
-      html
-        .replace(loaderRe, "")
-        .replace(criticalRe, ""),
+  return restoreHomeTrailingSlash(
+    deferLargeCss(
+      deferChunkScripts(
+        html
+          .replace(loaderRe, "")
+          .replace(criticalRe, ""),
+      ),
     ),
   );
 }
