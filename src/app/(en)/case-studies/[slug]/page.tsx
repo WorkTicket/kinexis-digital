@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CASE_STUDIES, caseStudyBySlug } from "@/data/caseStudies";
+import { CASE_STUDY_NARRATIVES } from "@/data/case-study-narratives";
 import { contentMetadata } from "@/lib/seo";
 import { SITE_CONTENT_UPDATED } from "@/lib/pages";
 import { Section, HL } from "@/components/ui";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   );
   return contentMetadata({
     path: `/case-studies/${study.slug}`,
-    title: `${study.title} Case Study`,
+    title: `${study.slug === "preferred-plumbing" ? "Preferred Plumbing" : study.slug === "a1-property-services" ? "A1 Property Services" : "Manos Creativas"} Case Study`,
     description: description.length > 155 ? `${description.slice(0, 152).trimEnd()}…` : description,
     image: study.overviewImage,
     imageAlt: `${study.title} website screenshot`,
@@ -33,6 +34,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const study = caseStudyBySlug(slug);
   if (!study) notFound();
+  const narrative = CASE_STUDY_NARRATIVES[study.slug];
   const industryPage =
     study.slug === "preferred-plumbing"
       ? { href: "/industries/plumbing", label: "Website design for plumbers" }
@@ -99,8 +101,42 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <p className="eyebrow">The brief</p>
               <h2 id="case-study-challenge"><HL text="The challenge" mark="challenge" /></h2>
             </div>
-            <div className="case-study__section-copy"><p>{study.problem}</p></div>
+            <div className="case-study__section-copy">
+              <p>{study.problem}</p>
+              {narrative?.challenge.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
           </section>
+          {narrative ? (
+            <>
+              <section className="case-study__section" aria-labelledby="case-study-architecture">
+                <div className="case-study__section-heading">
+                  <p className="eyebrow">Architecture</p>
+                  <h2 id="case-study-architecture"><HL text="Site architecture decisions" mark="architecture" /></h2>
+                </div>
+                <div className="case-study__section-copy">
+                  {narrative.architecture.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </section>
+              <section className="case-study__section" aria-labelledby="case-study-conversion">
+                <div className="case-study__section-heading">
+                  <p className="eyebrow">Conversion and local SEO</p>
+                  <h2 id="case-study-conversion"><HL text="Conversion and local SEO" mark="local SEO" /></h2>
+                </div>
+                <div className="case-study__section-copy">
+                  {narrative.conversion.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </section>
+              <section className="case-study__section" aria-labelledby="case-study-mobile">
+                <div className="case-study__section-heading">
+                  <p className="eyebrow">Mobile and performance</p>
+                  <h2 id="case-study-mobile"><HL text="Mobile UX and performance" mark="performance" /></h2>
+                </div>
+                <div className="case-study__section-copy">
+                  {narrative.mobile.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </section>
+            </>
+          ) : null}
 
           <section className="case-study__section" aria-labelledby="case-study-approach">
             <div className="case-study__section-heading">
@@ -126,6 +162,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </ul>
               <h3>Project outcome</h3>
               <p>{study.outcome}</p>
+              {narrative?.outcomes.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </section>
 

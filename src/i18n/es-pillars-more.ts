@@ -142,7 +142,7 @@ export const ES_PILLAR_POSTS_MORE: Record<string, EsPost> = {
     "slug": "web-design-for-contractors",
     "category": "Diseño",
     "title": "Diseño web para contratistas: lista para la entrada de la casa",
-    "seoTitle": "Diseño web para contratistas | Lista práctica",
+    "seoTitle": "Diseño web para contratistas",
     "excerpt": "Un pulgar se detiene en la entrada. La página tiene segundos para decir qué haces, dónde vas y cómo llamar. Si falta eso, el diseño es póster.",
     "lead": "Un pulgar se detiene en la entrada de una casa. La búsqueda fue corta, el problema no, y la página tiene unos cinco segundos para contestar tres cosas: qué haces, dónde vas y cómo hablar con una persona. Si faltan, el resto del diseño es cartel. Esta es la lista para ese momento. La página de servicio de diseño web vive en <a href=\"/web-design\">diseño web</a>. Este artículo la apoya, no la duplica.",
     "sections": [
@@ -394,7 +394,7 @@ export const ES_PILLAR_POSTS_MORE: Record<string, EsPost> = {
     "slug": "missed-call-text-delayed-10dlc",
     "category": "Consejos",
     "title": "Por qué se retrasan los textos de llamada perdida",
-    "seoTitle": "Retraso en textos por llamada perdida (10DLC)",
+    "seoTitle": "Retraso en textos de llamada perdida",
     "excerpt": "El sitio prometió texto por llamada perdida el lunes; el jueves, bajo el fregadero, no llegó nada: el operador de SMS aún no aprobó el envío.",
     "lead": "El sitio salió el lunes. La portada dice que mandas texto si pierdes una llamada. El jueves estás bajo un fregadero, suena el teléfono, no puedes agarrarlo, y no sale nada. La persona marca al siguiente negocio. No se te olvidó activar algo. El texto espera a un operador, y el operador no ha dicho que sí. El texto por llamada perdida es un parche útil en oficios. Lo que subestiman es la espera antes del primer mensaje automático permitido.",
     "sections": [
@@ -716,7 +716,7 @@ export const ES_PILLAR_POSTS_MORE: Record<string, EsPost> = {
     "slug": "como-pedir-resenas-en-google",
     "category": "Consejos",
     "title": "Cómo pedir reseñas en Google sin sonar forzado",
-    "seoTitle": "Cómo pedir reseñas en Google | Enlace directo",
+    "seoTitle": "Cómo pedir reseñas en Google",
     "excerpt": "El momento, un enlace directo y un mensaje corto. Pide reseña en Google después de un trabajo real, sin comprar ni inventar estrellas.",
     "lead": "La siguiente llamada casi siempre abre tus reseñas de Google antes de marcar. Pedir en la puerta a veces funciona. Mandar enlace directo cuando el trabajo ya se ve funciona más — sin discurso que avergüence al técnico.",
     "sections": [

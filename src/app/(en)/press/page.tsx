@@ -44,6 +44,13 @@ export default function Page() {
             </li>
           ))}
         </ul>
+        <div className="prose" style={{ marginTop: "2rem" }}>
+          <h2>Q&A takeaways from the CMO Times feature</h2>
+          <p>The December 2026 CMO Times Q&A features Colton Wehr, Lead Web Designer &amp; Developer at Kinexis Digital, on lead quality. The useful point for a contractor site is simple: say who you do not work with, next to who you do. A page that tries to attract every searcher creates junk calls. A page that names the jobs, the area, and the next step helps the right buyer raise a hand.</p>
+          <p>That advice matches how these sites are built. Service pages exist because the jobs are different, not because a keyword list needed more URLs. City doorway pages are refused. Review proof is used only when the review is real. Lead counts and revenue figures are not invented for press or for case studies.</p>
+          <h2>How to use this press page</h2>
+          <p>Journalists and partners can use the linked article as the source. For a new website conversation, the public offer is a free homepage preview in 2 business days, with $0 down on monthly plans. Contact paths are hello@kinexisdigital.com and (307) 500-3371. Kinexis Digital serves businesses across the United States and does not publish a street address on this site.</p>
+        </div>
       </Section>
       <CtaBand
         h="Want To See Your Own Homepage?"

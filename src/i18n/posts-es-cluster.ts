@@ -40,7 +40,7 @@ export const ES_CLUSTER_POSTS: EsPost[] = [
     slug: "pagina-web-para-plomeros",
     category: "Diseño",
     title: "Qué debe tener una página web para plomeros",
-    seoTitle: "Qué debe tener una página web para plomeros",
+    seoTitle: "Página web para plomeros",
     excerpt: "Quien tiene una fuga no lee párrafos. Necesita tu número, tu zona y si puedes ir hoy. Así se arma una página web para plomeros que sí convierte.",
     lead: "La mitad de quien entra a una página de plomería tiene agua donde no debería. La otra mitad planea un calentador o un destape y sí lee. Una buena página web para plomeros atiende a los dos sin hacer esperar a ninguno.",
     sections: [
@@ -134,7 +134,7 @@ export const ES_CLUSTER_POSTS: EsPost[] = [
     slug: "missed-call-text-delayed-10dlc",
     category: "Consejos",
     title: "Por qué se retrasan los textos de llamada perdida",
-    seoTitle: "Por qué se retrasan los textos de llamada perdida",
+    seoTitle: "Retraso en textos de llamada perdida",
     excerpt: "Por qué el texto de llamada perdida suele esperar la aprobación del operador — normalmente 10 a 15 días — y qué significa eso antes de activarlo.",
     lead: "El texto de llamada perdida suena simple: alguien llama mientras estás bajo el lavabo, sale un texto, responden y agendan. Lo que la gente subestima es la espera antes de que el primer mensaje automatizado pueda salir de forma fiable por la red del operador.",
     sections: [
@@ -298,7 +298,7 @@ export const ES_CLUSTER_ES_ES_OVERRIDES: Partial<Record<string, Partial<EsPost>>
     ],
   },
   "pagina-web-para-plomeros": {
-    seoTitle: "Qué debe tener una página web para plomeros",
+    seoTitle: "Página web para plomeros",
     sections: [
       {
         h2: "Primera pantalla: trabajo, zona, teléfono",
@@ -376,7 +376,7 @@ export const ES_CLUSTER_ES_ES_OVERRIDES: Partial<Record<string, Partial<EsPost>>
     ],
   },
   "missed-call-text-delayed-10dlc": {
-    seoTitle: "Por qué se retrasan los textos de llamada perdida",
+    seoTitle: "Retraso en textos de llamada perdida",
     sections: [
       {
         h2: "Lo que dice el sitio hoy",

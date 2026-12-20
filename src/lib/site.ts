@@ -26,6 +26,11 @@ export const SITE = {
     YouTube: "https://www.youtube.com/@KinexisDigital",
     Trustpilot: "https://www.trustpilot.com/review/kinexisdigital.com",
   } as Record<string, string>,
+  /** sameAs must stay clean brand URLs — skip raw numeric Facebook profile.php IDs. */
+  schemaSameAs: [
+    "https://www.youtube.com/@KinexisDigital",
+    "https://www.trustpilot.com/review/kinexisdigital.com",
+  ] as const,
   announce: { text: "Free homepage preview in 2 business days — no card, no obligation. Get yours →", href: "/contact" } as null | { text: string; href: string }, // set to null to hide
   areaServed: "United States",
   languages: ["English", "Spanish"] as const,

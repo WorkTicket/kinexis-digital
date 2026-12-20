@@ -229,17 +229,13 @@ test("NEW-1/NEW-2/NEW-3/NEW-5: Spanish pricing labels, localized payment, and cu
   await expect(page.getByText(/no crea ni lee cookies[\s\S]*limitar el abuso de este endpoint/)).toBeVisible();
 });
 
-test("S15: hidden trade links do not return in their Spanish and English article bodies", async ({ page }) => {
+test("S15: pruned trade clones 301 to the pillar guides", async ({ page }) => {
   for (const path of [
-    "/blog/pool-service-website-cost", "/blog/pool-service-website-pages",
-    "/blog/window-cleaning-website-cost", "/blog/window-cleaning-website-pages",
-    "/blog/lawn-care-website-cost", "/blog/lawn-care-website-pages",
-    "/es/blog/pool-service-website-cost", "/es/blog/pool-service-website-pages",
-    "/es/blog/window-cleaning-website-cost", "/es/blog/window-cleaning-website-pages",
-    "/es/blog/lawn-care-website-cost", "/es/blog/lawn-care-website-pages",
+    "/blog/pool-service-website-cost", "/blog/window-cleaning-website-cost", "/blog/lawn-care-website-cost",
+    "/blog/pool-service-website-pages", "/blog/window-cleaning-website-pages", "/blog/lawn-care-website-pages",
   ]) {
-    await page.goto(path);
-    await expect(page.locator('a[href*="/industries/pool-care"],a[href*="/industries/window-cleaning"],a[href*="/industries/yard-care"]'), path).toHaveCount(0);
+    const response = await page.request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(301);
   }
 });
 

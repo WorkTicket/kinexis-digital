@@ -1,7 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { INDUSTRIES } from "@/data/industries";
+const TRADE_OPTIONS = [
+  { slug: "plumbing", name: "Plumbing" },
+  { slug: "hvac", name: "HVAC" },
+  { slug: "electrical", name: "Electrical" },
+  { slug: "roofing", name: "Roofing" },
+  { slug: "landscaping", name: "Landscaping" },
+  { slug: "pressure-washing", name: "Pressure washing" },
+  { slug: "other", name: "Other service business" },
+] as const;
 
 declare global {
   interface Window {
@@ -40,7 +48,7 @@ export default function MissedCallCalculator({ initialTrade = "plumbing" }: { in
         <label>
           Business type
           <select value={trade} onChange={(e) => setTrade(e.target.value)}>
-            {INDUSTRIES.map((industry) => (
+            {TRADE_OPTIONS.map((industry) => (
               <option key={industry.slug} value={industry.slug}>
                 {industry.name}
               </option>

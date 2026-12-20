@@ -9,7 +9,7 @@ export type PageMeta = {
   /** Short breadcrumb label. Falls back to the title before any brand suffix. */
   crumb?: string;
   /** schema.org page type. Defaults to WebPage. */
-  pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "FAQPage";
+  pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
   /** When set, the page also emits a Service node for this offering. */
   service?: string;
   priority?: number;
@@ -40,7 +40,7 @@ export const PAGES = {
   },
   services: {
     path: "/services",
-    title: "Home Service Website Design, SEO & Website Care",
+    title: "Home Service Website Design and SEO",
     crumb: "Services",
     pageType: "CollectionPage",
     indexable: true,
@@ -61,7 +61,7 @@ export const PAGES = {
   },
   "seo-services": {
     path: "/seo-services",
-    title: "Contractor SEO & Local SEO for Home Services",
+    title: "Contractor SEO and Local SEO",
     crumb: "SEO Services",
     service: "Search engine optimization",
     indexable: true,
@@ -132,7 +132,7 @@ export const PAGES = {
   },
   reviews: {
     path: "/reviews",
-    title: "Client Reviews for Kinexis Digital",
+    title: "Client Reviews for Kinexis Digital Sites",
     crumb: "Reviews",
     indexable: true,
     priority: 0.6,
@@ -150,7 +150,7 @@ export const PAGES = {
   },
   pricing: {
     path: "/pricing",
-    title: "Contractor Website Cost & Plans | From $97/mo",
+    title: "Contractor Website Cost From $97/mo",
     crumb: "Pricing",
     service: "Web design",
     indexable: true,
@@ -203,7 +203,7 @@ export const PAGES = {
     path: "/faqs",
     title: "Website Design FAQs",
     crumb: "FAQs",
-    pageType: "FAQPage",
+    pageType: "WebPage",
     indexable: true,
     priority: 0.6,
     description: "Get clear answers about pricing, billing, site ownership, launch timing, SEO, photos, writing, and the 60-day lead guarantee.",

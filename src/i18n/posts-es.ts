@@ -1,5 +1,5 @@
-import { GENERATED_ES_COST_POSTS } from "@/i18n/es-cost-bodies";
-import { GENERATED_ES_PAGES_POSTS } from "@/i18n/es-pages-bodies";
+import { RETAINED_ES_TRADE_POSTS } from "@/i18n/retained-es-trade-posts";
+import { withEsUniqueTail } from "@/i18n/es-unique-tails";
 import type { EsPost } from "@/i18n/es-post-type";
 import { ES_PILLAR_POSTS } from "@/i18n/es-pillars";
 import { ES_PILLAR_POSTS_MORE } from "@/i18n/es-pillars-more";
@@ -24,8 +24,7 @@ export const ES_POSTS: EsPost[] = mergeBySlug(
   ES_GUIDE_STUBS,
   ES_CLUSTER_POSTS,
   ES_ARTWORK_POSTS,
-  Object.values(GENERATED_ES_COST_POSTS),
-  Object.values(GENERATED_ES_PAGES_POSTS),
+  Object.values(RETAINED_ES_TRADE_POSTS),
   Object.values(ES_PILLAR_POSTS),
   Object.values(ES_PILLAR_POSTS_MORE),
   // The contractor checklist is the only concise guide that intentionally
@@ -39,7 +38,8 @@ const ES_ES_POST_OVERRIDES: Partial<Record<string, Partial<EsPost>>> = {
 };
 
 export function esPost(slug: string) {
-  return ES_POSTS.find((post) => post.slug === slug);
+  const post = ES_POSTS.find((item) => item.slug === slug);
+  return post ? withEsUniqueTail(post) : undefined;
 }
 
 /** LatAm keeps USD. Spain: spainize vocabulary + same numerals in euros. */

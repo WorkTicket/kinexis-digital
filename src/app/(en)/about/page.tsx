@@ -44,6 +44,16 @@ export default function Page() {
           <IconCard title="Know The Terms Up Front" text="Price, cancel terms, and what’s included for Website, Lead System, Plus, and Own It are listed up front." icon="better-pricing" />
         </div>
       </Section>
+      <Section>
+        <article id="colton-wehr" className="prose">
+          <p className="eyebrow">Who builds the sites</p>
+          <h2><HL text="Colton Wehr, Lead Web Designer & Developer" mark="Colton Wehr" /></h2>
+          <p>Colton Wehr is Lead Web Designer &amp; Developer at Kinexis Digital. He designs and engineers the contractor websites, local SEO structure, and conversion paths on this site and on live client builds. The work is hands-on: homepage previews, service-page architecture, mobile call paths, and the technical setup Google needs to read a small trade site.</p>
+          <p>Kinexis Digital works with home-service businesses across the United States. There is no public street address on this site because the company serves clients nationwide rather than from a storefront. Phone and email are the contact paths: (307) 500-3371 and hello@kinexisdigital.com.</p>
+          <p>Live client work includes Preferred Plumbing Solutions in Spirit Lake, Idaho, and A1 Property Services in Cedar Falls, Iowa. Those builds are documented on the <Link href="/case-studies/preferred-plumbing" prefetch={false}>Preferred Plumbing case study</Link> and the <Link href="/case-studies/a1-property-services" prefetch={false}>A1 Property Services case study</Link>. A third live build, Manos Creativas Bynmw, is documented separately. This page does not invent credentials, awards, or lead counts.</p>
+          <p>Every new project still starts with a free homepage preview delivered in 2 business days, with $0 down on monthly plans. If you want that preview, use <Link href="/contact" prefetch={false}>contact</Link>. If you want to talk scope first, book a <Link href="/strategy-call" prefetch={false}>strategy call</Link>.</p>
+        </article>
+      </Section>
       <Section tint>
         <h2 className="center"><HL text="How Your Site Gets Launched" mark="Gets Launched" /></h2>
         <p className="center muted">Lead System and Plus include Google review requests after completed jobs. Review requests and optional missed-call text-back are sent by text and start after carrier approval, which usually takes 10–15 days and is not guaranteed.</p>

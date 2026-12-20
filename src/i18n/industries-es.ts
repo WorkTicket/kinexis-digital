@@ -11,7 +11,7 @@ const ES: Record<string, Copy> = {
   plumbing: {
     name: "Plomería",
     card: "Fugas, drenajes y calentadores",
-    metaTitle: "Contratar diseño web para plomeros | desde $97/mes",
+    metaTitle: "Diseño web para plomeros en EE. UU.",
     metaDescription: "Contrata diseño web para plomeros en EE. UU. Vista previa gratis en 2 días hábiles. Guía: /es/blog/pagina-web-para-plomeros.",
     h1: "Contrata diseño web para plomeros que responde a la llamada",
     mark: "la llamada",
@@ -113,7 +113,7 @@ const ES: Record<string, Copy> = {
   roofing: {
     name: "Techos",
     card: "Reparaciones, cambios y tormentas",
-    metaTitle: "Página web para techos sin depósito | $97/mes",
+    metaTitle: "Diseño web para techos en EE. UU.",
     metaDescription: "Página web para techos sin depósito: desde $97/mes, $0 de entrada. Reparación, reemplazo e inspecciones. Vista previa gratis del inicio en 2 días.",
     h1: "Página web para empresas de techado que genera solicitudes de inspección",
     mark: "solicitudes de inspección",
@@ -435,7 +435,7 @@ const ES: Record<string, Copy> = {
   "junk-removal": {
     name: "Retiro de chatarra",
     card: "Acarreo, limpiezas y cargas esta semana",
-    metaTitle: "Página web de retiro de chatarra desde $97/mes",
+    metaTitle: "Web de retiro de chatarra en EE. UU.",
     metaDescription: "Diseño de página web para retiro de chatarra en EE. UU. desde $97/mes. Acarreo y limpiezas en caminos separados. Vista previa gratis.",
     h1: "Diseño de página web para retiro de chatarra que consigue la llamada",
     mark: "la llamada",
@@ -472,7 +472,7 @@ const ES: Record<string, Copy> = {
   "tree-care": {
     name: "Cuidado de árboles",
     card: "Poda, tala y trabajo de tormenta",
-    metaTitle: "Página web de servicio de árboles desde $97/mes",
+    metaTitle: "Web de servicio de árboles en EE. UU.",
     metaDescription: "Diseño de página web para servicio de árboles en EE. UU. desde $97/mes. Poda, tala y tormentas en caminos separados. Vista previa gratis.",
     h1: "Diseño de página web para árboles que consigue la llamada",
     mark: "la llamada",

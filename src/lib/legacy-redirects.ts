@@ -1,3 +1,5 @@
+import { PRUNED_BLOG_REDIRECTS } from "./blog-consolidation";
+
 /** Live URLs that this site no longer serves. Permanent redirects keep one English URL. */
 
 function go(source: string, destination: string) {
@@ -154,6 +156,8 @@ export const LEGACY_REDIRECTS = [
   { source: "/es-es/resources/:path*", destination: "/es/blog", statusCode: 301 as const },
   ...localizedWildcard("/blog/category/:slug", "/blog"),
   ...Object.entries(BLOG).flatMap(([slug, destination]) => localized(`/blog/${slug}`, destination)),
+  // Scaled trade clones consolidate onto the two pillar guides in one hop.
+  ...Object.entries(PRUNED_BLOG_REDIRECTS).flatMap(([slug, destination]) => localized(`/blog/${slug}`, destination)),
   // Preserve this Spanish checklist article's language and content intent.
   ...go("/blog/pagina-web-para-plomeros", "/es/blog/pagina-web-para-plomeros"),
   ...go("/en/blog/pagina-web-para-plomeros", "/es/blog/pagina-web-para-plomeros"),

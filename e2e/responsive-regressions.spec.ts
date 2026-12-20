@@ -169,7 +169,7 @@ test.describe("narrow viewport regressions", () => {
 
     const services = page.locator(".industry-page .review-rail__icon");
     const problems = page.locator(".industry-problems__icon");
-    await expect(services).toHaveCount(6);
+    await expect(services).toHaveCount(3);
     await expect(problems).toHaveCount(3);
     await expect(page.locator(".industry-problems__index")).toHaveCount(0);
     for (const icons of [services, problems]) {

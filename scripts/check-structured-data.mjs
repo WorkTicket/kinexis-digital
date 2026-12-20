@@ -7,7 +7,7 @@ const base = (process.argv[2] || "http://127.0.0.1:3000").replace(/\/$/, "");
 const PAGES = [
   { path: "/", requireTypes: ["Organization", "WebSite"] },
   { path: "/pricing", requireTypes: ["Organization", "WebSite"] },
-  { path: "/faqs", requireTypes: ["FAQPage", "Organization"] },
+  { path: "/faqs", requireTypes: ["Organization"] },
   { path: "/blog", requireTypes: ["Organization", "WebSite"] },
   { path: "/case-studies/preferred-plumbing", requireTypes: ["Organization"] },
   { path: "/industries/plumbing", requireTypes: ["Organization"] },

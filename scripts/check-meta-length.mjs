@@ -7,7 +7,8 @@ import fs from "node:fs";
 
 const MIN = 120;
 const MAX = 155;
-const MAX_TITLE = 70;
+const MAX_TITLE = 60;
+const MIN_TITLE = 35;
 
 const files = [
   "src/lib/pages.ts",
@@ -58,8 +59,8 @@ for (const file of files) {
     for (const match of text.matchAll(/seoTitle["']?\s*:\s*"((?:\\.|[^"\\])*)"/g)) {
       const value = match[1];
       const fullTitle = /Kinexis/i.test(value) ? value : `${value} | Kinexis Digital`;
-      if (fullTitle.length > MAX_TITLE) {
-        failures.push(`${file}: SEO title length ${fullTitle.length} (max ${MAX_TITLE}) → ${fullTitle}`);
+      if (fullTitle.length > MAX_TITLE || fullTitle.length < MIN_TITLE) {
+        failures.push(`${file}: SEO title length ${fullTitle.length} (need ${MIN_TITLE}–${MAX_TITLE}) → ${fullTitle}`);
       }
     }
   }

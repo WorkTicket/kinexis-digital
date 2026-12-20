@@ -33,8 +33,8 @@ export const KEYWORD_OWNERSHIP: KeywordOwnership[] = [
   },
   {
     intent: "lawn care website design",
-    owns: "/blog/lawn-care-website-pages",
-    notes: "Temporary until /industries/lawn-care is live; move then",
+    owns: "/industries/yard-care",
+    notes: "Lawn-care pages clone consolidated; yard-care hub owns design intent",
   },
   { intent: "plumber website design", owns: "/industries/plumbing", notes: "Hub" },
   { intent: "website design for plumbers", owns: "/industries/plumbing", notes: "Hub synonym" },
@@ -70,16 +70,16 @@ export const KEYWORD_OWNERSHIP: KeywordOwnership[] = [
   { intent: "hvac website cost", owns: "/blog/hvac-website-cost" },
   { intent: "electrician website cost", owns: "/blog/electrician-website-cost" },
   { intent: "roofing website cost", owns: "/blog/roofing-website-cost" },
-  { intent: "garage door website cost", owns: "/blog/garage-door-website-cost" },
+  { intent: "garage door website cost", owns: "/blog/trade-website-cost-guide" },
   { intent: "landscaping website cost", owns: "/blog/landscaping-website-cost" },
   { intent: "pressure washing website cost", owns: "/blog/pressure-washing-website-cost" },
-  { intent: "painting website cost", owns: "/blog/painting-website-cost" },
-  { intent: "remodeling website cost", owns: "/blog/remodeling-website-cost" },
-  { intent: "pool service website cost", owns: "/blog/pool-service-website-cost" },
-  { intent: "window cleaning website cost", owns: "/blog/window-cleaning-website-cost" },
-  { intent: "lawn care website cost", owns: "/blog/lawn-care-website-cost" },
-  { intent: "junk removal website cost", owns: "/blog/junk-removal-website-cost" },
-  { intent: "tree service website cost", owns: "/blog/tree-service-website-cost" },
+  { intent: "painting website cost", owns: "/blog/trade-website-cost-guide" },
+  { intent: "remodeling website cost", owns: "/blog/trade-website-cost-guide" },
+  { intent: "pool service website cost", owns: "/blog/trade-website-cost-guide" },
+  { intent: "window cleaning website cost", owns: "/blog/trade-website-cost-guide" },
+  { intent: "lawn care website cost", owns: "/blog/trade-website-cost-guide" },
+  { intent: "junk removal website cost", owns: "/blog/trade-website-cost-guide" },
+  { intent: "tree service website cost", owns: "/blog/trade-website-cost-guide" },
   {
     intent: "plumbing website design pricing",
     owns: "/blog/plumber-website-cost",
@@ -107,7 +107,7 @@ export const KEYWORD_OWNERSHIP: KeywordOwnership[] = [
   },
   {
     intent: "garage door website design pricing",
-    owns: "/blog/garage-door-website-cost",
+    owns: "/blog/trade-website-cost-guide",
     notes: "Pricing intent; hub must not use Pricing in title",
   },
   {
@@ -117,7 +117,7 @@ export const KEYWORD_OWNERSHIP: KeywordOwnership[] = [
   },
   {
     intent: "tree service website design pricing",
-    owns: "/blog/tree-service-website-cost",
+    owns: "/blog/trade-website-cost-guide",
     notes: "Pricing intent; hub must not use Pricing in title",
   },
   {

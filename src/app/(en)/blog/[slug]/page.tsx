@@ -8,6 +8,7 @@ import { PageHero, Section, CtaBand, Faq } from "@/components/ui";
 import PreviewBar from "@/components/PreviewBar";
 import { BlogFigureList } from "@/components/BlogFigures";
 import { EN_POST_CONTENT } from "@/data/posts-en";
+import { EN_REDIRECTED_BLOG_SLUGS } from "@/lib/locale-path";
 import { BLOG_IMAGE_WIDTHS, IMAGE_SIZES, imageSrcSet, imageVariant, still } from "@/lib/image-sources";
 
 interface Props {
@@ -56,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
   });
 
   const related = POSTS
-    .filter((p) => p.slug !== post.slug && p.category === post.category)
+    .filter((p) => p.slug !== post.slug && p.category === post.category && !EN_REDIRECTED_BLOG_SLUGS.has(p.slug))
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 3);
 
@@ -79,7 +80,7 @@ export default async function BlogPostPage({ params }: Props) {
         previewBar={false}
         sub={
           <span className="blog-post__byline">
-            <span className="blog-post__author">Kinexis Digital</span>
+            <Link className="blog-post__author" href="/about#colton-wehr" prefetch={false}>Colton Wehr</Link>
             <span aria-hidden="true">·</span>
             <time dateTime={post.date}>{formattedDate}</time>
             <span aria-hidden="true">·</span>

@@ -13,11 +13,11 @@ import IndustrySeoDepth from "@/components/IndustrySeoDepth";
 import { ContentSchema } from "@/components/JsonLd";
 import CostGuides from "@/components/CostGuides";
 import IndustryGrid from "@/components/IndustryGrid";
-import PlanOffer from "@/components/PlanOffer";
 import { ShotFrame } from "@/components/ShotFrame";
 import TrustStrip from "@/components/TrustStrip";
 import { CtaBand, Faq, HL, Icon, PageHero, Section } from "@/components/ui";
 import { INDUSTRY_SEO_DEPTH } from "@/data/industry-seo-depth";
+import { INDUSTRY_UNIQUE_EN } from "@/data/industry-unique";
 import { IMAGE_SIZES, imageSrcSet, imageVariant } from "@/lib/image-sources";
 import { articleForIndustry } from "@/lib/industry-grammar";
 
@@ -91,6 +91,7 @@ export default async function IndustryPage({ params }: Props) {
   const path = `/industries/${industry.slug}`;
   const related = relatedIndustries(industry);
   const depth = INDUSTRY_SEO_DEPTH[industry.slug];
+  const unique = INDUSTRY_UNIQUE_EN[industry.slug];
   const callsTitle = `The Calls ${industry.name} Businesses Get`;
   const includesTitle = `What Your ${industry.name} Website Includes`;
   const textBackTitle = `Missed-Call Text-Back for ${industry.name}`;
@@ -152,6 +153,30 @@ export default async function IndustryPage({ params }: Props) {
             ? Start there, then come back to this trade page.
           </p>
         </aside>
+        {unique ? (
+          <div className="section-head">
+            <p className="eyebrow">Lead flow for this trade</p>
+            <h2 className="center">{unique.leadFlowTitle}</h2>
+            <p>{unique.leadFlow}</p>
+            <h3>{unique.objectionsTitle}</h3>
+            <ul className="ticks">
+              {unique.objections.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <h3>{unique.pagesTitle}</h3>
+            <ul className="ticks ticks--orange">
+              {unique.pages.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <p>
+              Cost notes: <Link href={industryCostPostPath(industry.slug)} prefetch={false}>{industry.name} website cost</Link>
+              {" · "}
+              Page list: <Link href={industryPagesPostPath(industry.slug)} prefetch={false}>{industry.name} website pages</Link>
+              {" · "}
+              Pillars: <Link href="/blog/trade-website-cost-guide" prefetch={false}>trade cost guide</Link>
+              {" and "}
+              <Link href="/blog/contractor-website-pages-guide" prefetch={false}>contractor pages guide</Link>
+            </p>
+          </div>
+        ) : null}
         <div className="section-head">
           <p className="eyebrow">Jobs this site must handle</p>
           <h2 className="center"><HL text={callsTitle} mark={industry.name} /></h2>
@@ -250,7 +275,6 @@ export default async function IndustryPage({ params }: Props) {
           </div>
           <LeadArt />
         </div>
-        <ReviewRail />
         <nav className="industry-reads industry-reads--on-lead" aria-label="Text-back resources">
           <Link href="/blog/missed-call-text-back-templates" prefetch={false}><span className="industry-reads__title">Text-Back Templates</span></Link>
           <span className="industry-reads__sep" aria-hidden="true">·</span>
@@ -274,7 +298,10 @@ export default async function IndustryPage({ params }: Props) {
       )}
 
       <Section id="plans">
-        <PlanOffer />
+        <div className="section-head">
+          <p className="eyebrow">Transparent plans</p>
+          <p className="center btn-row"><Link className="btn btn--primary" href="/pricing" prefetch={false}>Compare All 4 Plans &amp; Pricing</Link></p>
+        </div>
         <CostGuides
           label={`Guides for ${tradeOwners}`}
           ariaLabel={`${industry.name} guides`}
@@ -286,8 +313,8 @@ export default async function IndustryPage({ params }: Props) {
             { href: "/blog/wix-vs-squarespace-vs-managed-website-contractors", name: "DIY vs Managed", title: "Wix vs Squarespace vs a managed website", icon: "desktop" },
             ...(industry.slug === "landscaping"
               ? [
-                  { href: "/blog/lawn-care-website-pages", name: "lawn care website pages", title: "" },
-                  { href: "/blog/lawn-care-website-cost", name: "lawn care website cost", title: "" },
+                  { href: "/industries/yard-care", name: "Lawn care websites", title: "Route signup and seasonal cleanup pages" },
+                  { href: "/blog/contractor-website-pages-guide", name: "Contractor pages guide", title: "Which URLs a trade site needs" },
                 ]
               : []),
           ]}

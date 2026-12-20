@@ -4,24 +4,11 @@ import {
   INDUSTRY_SEO_DEPTH,
   industryCostRows,
   industryDepthLinks,
-  industryProcessStepsEn,
 } from "@/data/industry-seo-depth";
 import { DeferredImg } from "./DeferredImg";
 import { HL } from "./ui";
 import { articleForIndustry } from "@/lib/industry-grammar";
-
-function tradeNoun(industry: Industry) {
-  if (industry.slug === "hvac") return "HVAC";
-  if (industry.slug === "electrical") return "electrician";
-  if (industry.slug === "garage-doors") return "garage door";
-  if (industry.slug === "pool-care") return "pool service";
-  if (industry.slug === "window-cleaning") return "window cleaning";
-  if (industry.slug === "yard-care") return "lawn care";
-  if (industry.slug === "pressure-washing") return "pressure washing";
-  if (industry.slug === "painting") return "painting";
-  if (industry.slug === "remodeling") return "remodeling";
-  return industry.name.toLowerCase();
-}
+import { INDUSTRY_UNIQUE_ES } from "@/i18n/industry-unique-es";
 
 export default function IndustrySeoDepth({
   industry,
@@ -33,7 +20,6 @@ export default function IndustrySeoDepth({
   const depth = INDUSTRY_SEO_DEPTH[industry.slug];
   if (!depth) return null;
 
-  const noun = tradeNoun(industry);
   const article = articleForIndustry(industry.slug);
   const es = locale === "es";
   const displayName = es
@@ -65,14 +51,6 @@ export default function IndustrySeoDepth({
         examplesEyebrow: "Real example",
       };
 
-  const process = es
-    ? [
-        { title: "Comparte tu logo y fotos", text: "Envía lo que tengas: logo, fotos de la camioneta y de tus trabajos. Podemos empezar la vista previa aunque te falten materiales." },
-        { title: "Vista previa gratis de inicio", text: "En 2 días hábiles verás un concepto de página de inicio para tu oficio. Sin tarjeta y sin obligación." },
-        { title: "Elige un plan", text: "Website $97/mes, Lead System $197/mes, Plus $297/mes u Own It por $1,497 una sola vez. Los planes mensuales son $0 de entrada." },
-        { title: "Lanzamiento", text: "Terminamos las páginas de servicios y publicamos el sitio. El lanzamiento suele ser unos 5 días hábiles después de la aprobación y de recibir el contenido." },
-      ]
-    : industryProcessStepsEn(noun);
 
   return (
     <>
@@ -120,7 +98,7 @@ export default function IndustrySeoDepth({
         </div>
         <ul className="industry-seo-depth__list">
           {(es
-            ? ["Inicio", `Servicios de ${displayName}`, "Zona de servicio", "Acerca del negocio", "Reseñas", "Contacto"]
+            ? (INDUSTRY_UNIQUE_ES[industry.slug]?.esPagesList ?? depth.pagesList)
             : depth.pagesList
           ).map((page) => (
             <li key={page}>{page}</li>
@@ -162,23 +140,6 @@ export default function IndustrySeoDepth({
         </p>
       </section>
 
-      <section className="industry-seo-depth industry-seo-depth--process">
-        <div className="section-head">
-          <p className="eyebrow">{es ? "Cómo trabajamos" : "How it works"}</p>
-          <h2 className="center"><HL text={titles.process} mark={es ? "lanzamiento" : "Launch"} /></h2>
-        </div>
-        <ol className="industry-seo-depth__steps">
-          {process.map((step, index) => (
-            <li key={step.title}>
-              <span className="industry-seo-depth__n">{index + 1}</span>
-              <div>
-                <strong>{step.title}</strong>
-                <p>{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
     </>
   );
 }
