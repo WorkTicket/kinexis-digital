@@ -142,7 +142,9 @@ for (const path of sitemapPaths) {
   if (canonical !== expected) fail(`canonical ${canonical} != ${expected} on ${localPath}`);
 
   if (html.includes("ProfessionalService")) fail(`ProfessionalService on ${localPath}`);
-  if (html.includes("FAQPage")) fail(`FAQPage on ${localPath}`);
+  const faqPath = localPath === "/faqs" || localPath === "/es/faqs";
+  if (faqPath && !html.includes("FAQPage")) fail(`missing FAQPage on ${localPath}`);
+  if (!faqPath && html.includes("FAQPage")) fail(`FAQPage on ${localPath}`);
   const jsonLd = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join("\n");
   if (jsonLd.includes("profile.php?id=")) fail(`numeric Facebook sameAs on ${localPath}`);
 

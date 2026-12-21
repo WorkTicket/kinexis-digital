@@ -90,7 +90,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               </p>
             </div>
             <div className="cta-form">
-              <Form fields={fields} button={chrome.footerButton} fast fastText={chrome.footerFast} metaForm="footer" />
+              <Form fields={fields} button={chrome.footerButton} fast fastText={chrome.footerFast} metaForm="footer" locale={locale === "en" ? "en" : "es"} />
             </div>
           </section>
         </div>

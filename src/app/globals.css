@@ -562,7 +562,7 @@ p{margin:0 0 1em}
   width:34px;height:34px;min-width:34px;padding:0;border-radius:9px;
   border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;
   transition:background .15s ease,color .15s ease,border-color .15s ease;
-  text-decoration:none;line-height:1;
+  text-decoration:none;line-height:1;cursor:pointer;
 }
 .footer-social__btn:hover,.footer-social .fb-chooser>button:hover{
   background:#fff;color:var(--brand-navy);border-color:#fff;
@@ -578,7 +578,7 @@ p{margin:0 0 1em}
 .footer-column{min-width:0}
 .footer-column__title{
   position:relative;display:inline-flex;align-items:center;gap:8px;width:fit-content;
-  margin:0 0 6px;padding:0 0 2px;cursor:default;list-style:none;
+  margin:0 0 6px;padding:0 0 2px;cursor:pointer;list-style:none;
   font-family:var(--font-poppins-display),var(--font-head);font-size:.66rem;font-weight:800;
   letter-spacing:.11em;text-transform:uppercase;color:#9ec8ff;
 }
@@ -600,6 +600,7 @@ p{margin:0 0 1em}
   border-top:1px solid rgba(255,255,255,.12);
   font-size:.76rem;color:#a8bae0;
 }
+.footer-legal button{cursor:pointer}
 .footer-copyright{grid-column:1;grid-row:1;margin:0;line-height:1.45;color:#8fa4d4}
 .footer-language{grid-column:3;grid-row:1;justify-self:end;max-width:100%}
 .footer-language summary{font-size:.76rem;font-weight:600}
@@ -1705,8 +1706,9 @@ html.lp-route body{--announce-h:0px}
   color:var(--brand-navy);
   --mark-color:var(--brand-navy);
 }
-.consent-banner__prefs{display:grid;gap:8px;margin-top:10px}
+.consent-banner__prefs{display:grid;gap:8px;margin-top:10px;border:0;padding:0;min-inline-size:0}
 .consent-pref{
+  position:relative;
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
   margin:0;padding:10px 11px;border:2px solid var(--brand-navy);border-radius:12px;
   background:#fff;box-shadow:2px 2px 0 rgba(3,27,78,.12);cursor:pointer;
@@ -1721,7 +1723,7 @@ html.lp-route body{--announce-h:0px}
   background:rgba(15,138,77,.1);border:1.5px solid rgba(15,138,77,.35);
 }
 .consent-pref__input{
-  position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+  position:absolute;opacity:0;width:24px;height:24px;margin:0;inset:auto 11px auto auto;
 }
 .consent-pref__switch{
   position:relative;width:44px;height:26px;border-radius:999px;flex-shrink:0;
@@ -3010,7 +3012,7 @@ html.no-audit [data-site-audit]{display:none!important}
 .sticker-check:has(input:checked){border-color:var(--accent);background:#f7f9ff}
 .sticker-check:active{transform:scale(.99);box-shadow:0 1px 4px rgba(3,27,78,.08)}
 .sticker-check input{
-  position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none;
+  position:absolute;opacity:0;width:24px;height:24px;margin:0;pointer-events:auto;
 }
 .sticker-check__box{
   position:relative;display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;

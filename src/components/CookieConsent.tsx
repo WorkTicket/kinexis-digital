@@ -92,7 +92,7 @@ export default function CookieConsent({
                 {t.body}{" "}
                 <a href={privacyHref}>{t.privacy}</a>
               </p>
-              <div className="consent-banner__prefs" role="group" aria-label={t.manage} data-consent-prefs="" hidden>
+              <form className="consent-banner__prefs" role="group" aria-label={t.manage} data-consent-prefs="" hidden>
                 <div className="consent-pref consent-pref--locked">
                   <div className="consent-pref__text">
                     <span className="consent-pref__name">{t.necessary}</span>
@@ -116,7 +116,7 @@ export default function CookieConsent({
                   <input type="checkbox" className="consent-pref__input" data-consent-ads="" />
                   <span className="consent-pref__switch" aria-hidden="true" />
                 </label>
-              </div>
+              </form>
             </div>
             <div className="consent-banner__actions" data-consent-actions-main="">
               <div className="consent-banner__choice">

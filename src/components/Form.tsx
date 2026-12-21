@@ -67,6 +67,22 @@ export default function Form({
 }) {
   const submitClass = buttonClass
     ?? (slim ? "btn btn--ghost" : "btn btn--primary btn--lg");
+  const isSpanish = locale === "es" || contactInquiry?.locale === "es";
+  const webmcp = contactInquiry
+    ? {
+        name: "contact_kinexis_digital",
+        description: isSpanish
+          ? "Envía una consulta a Kinexis Digital o pide una vista previa gratis de la página de inicio."
+          : "Send a contact inquiry to Kinexis Digital or request a free homepage preview.",
+      }
+    : conversion === "preview" || metaForm === "footer" || metaForm === "home" || Boolean(metaForm?.startsWith("lp-"))
+      ? {
+          name: "request_free_homepage_preview",
+          description: isSpanish
+            ? "Solicita una vista previa gratis de la página de inicio para un negocio de servicios."
+            : "Request a free homepage preview for a service business.",
+        }
+      : null;
   const inquiryCopy = contactInquiry?.locale === "es" ? {
     prompt: "¿En qué podemos ayudarte? Elige todas las opciones que correspondan.",
     options: [
@@ -142,6 +158,7 @@ export default function Form({
       action="/api/contact"
       method="post"
       encType="multipart/form-data"
+      {...(webmcp ? { toolname: webmcp.name, tooldescription: webmcp.description } : {})}
     >
       {contactInquiry ? (
         <>
@@ -150,7 +167,7 @@ export default function Form({
             <div className="sticker-check-grid">
               {inquiryCopy.options.map(([value, label]) => (
                 <label className="sticker-check" key={value}>
-                  <input type="checkbox" name="inquiry" value={value} />
+                  <input type="checkbox" name="inquiry" value={value} toolparamdescription={label} />
                   <span className="sticker-check__box" aria-hidden="true">
                     <svg viewBox="0 0 20 20" focusable="false">
                       <path d="m4 10 4 4 8-9" />
@@ -167,16 +184,16 @@ export default function Form({
             <h3 className="contact-preview-details__title">{inquiryCopy.previewTitle}</h3>
             <p className="muted small contact-preview-details__lead" id="contact-preview-help">{inquiryCopy.previewLead}</p>
             <label className="field field--wide">
-              <input type="text" name="service_area" placeholder=" " data-preview-required="" />
+              <input type="text" name="service_area" placeholder=" " data-preview-required="" toolparamdescription={inquiryCopy.serviceArea} />
               <span>{inquiryCopy.serviceArea}</span>
             </label>
             <label className="field field--wide">
-              <textarea name="services" rows={3} placeholder=" " data-preview-required="" />
+              <textarea name="services" rows={3} placeholder=" " data-preview-required="" toolparamdescription={inquiryCopy.services} />
               <span>{inquiryCopy.services}</span>
               <em className="intake-hint">{inquiryCopy.servicesHint}</em>
             </label>
             <label className="field field--wide">
-              <textarea name="preview_notes" rows={3} placeholder=" " />
+              <textarea name="preview_notes" rows={3} placeholder=" " toolparamdescription={inquiryCopy.notes} />
               <span>{inquiryCopy.notes}</span>
             </label>
             <div className="contact-preview-uploads">
@@ -193,6 +210,7 @@ export default function Form({
                     accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif"
                     data-preview-upload=""
                     aria-describedby="contact-preview-upload-help"
+                    toolparamdescription={inquiryCopy.logo}
                   />
                 </label>
                 <label className="field field--file">
@@ -204,13 +222,14 @@ export default function Form({
                     multiple
                     data-preview-upload=""
                     aria-describedby="contact-preview-upload-help"
+                    toolparamdescription={inquiryCopy.photos}
                   />
                 </label>
               </div>
               <span id="contact-preview-upload-help" className="sr-only">{inquiryCopy.uploadsLead}</span>
             </div>
             <label className="sticker-check contact-preview-asset-consent">
-              <input type="checkbox" name="preview_asset_fallback" value={inquiryCopy.assetFallback} data-preview-asset-consent="" aria-describedby="contact-preview-upload-help contact-preview-asset-error" />
+              <input type="checkbox" name="preview_asset_fallback" value={inquiryCopy.assetFallback} data-preview-asset-consent="" aria-describedby="contact-preview-upload-help contact-preview-asset-error" toolparamdescription={inquiryCopy.assetFallback} />
               <span className="sticker-check__box" aria-hidden="true">
                 <svg viewBox="0 0 20 20" focusable="false">
                   <path d="m4 10 4 4 8-9" />
@@ -230,13 +249,14 @@ export default function Form({
             name={f.name}
             accept={f.accept}
             multiple={f.multiple}
+            toolparamdescription={f.label}
           />
         </label>
       ) : (
         <label className="field" key={f.name}>
           {f.kind === "textarea"
-            ? <textarea name={f.name} rows={4} placeholder=" " required={f.required} />
-            : <input type={f.kind ?? "text"} name={f.name} placeholder=" " autoComplete={f.auto} required={f.required} />}
+            ? <textarea name={f.name} rows={4} placeholder=" " required={f.required} toolparamdescription={f.label} />
+            : <input type={f.kind ?? "text"} name={f.name} placeholder=" " autoComplete={f.auto} required={f.required} toolparamdescription={f.label} />}
           <span>{contactInquiry && f.name === "trade"
             ? (contactInquiry.locale === "es" ? "Oficio y ciudad" : "Trade & city")
             : contactInquiry?.locale === "es" && f.name === "website"
@@ -246,7 +266,7 @@ export default function Form({
       ))}
       {contactInquiry ? (
         <label className="field field--wide">
-          <textarea name="message" rows={3} placeholder=" " />
+          <textarea name="message" rows={3} placeholder=" " toolparamdescription={inquiryCopy.message} />
           <span>{inquiryCopy.message}</span>
         </label>
       ) : null}

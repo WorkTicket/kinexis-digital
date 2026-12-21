@@ -3,10 +3,14 @@ import { notFound } from "next/navigation";
 import { CASE_STUDIES, caseStudyBySlug } from "@/data/caseStudies";
 import { CASE_STUDY_NARRATIVES } from "@/data/case-study-narratives";
 import { contentMetadata } from "@/lib/seo";
-import { SITE_CONTENT_UPDATED } from "@/lib/pages";
+import { CONTENT_MODIFIED_DATE, CONTENT_MODIFIED_TIME, SITE_CONTENT_UPDATED } from "@/lib/pages";
 import { Section, HL } from "@/components/ui";
 import { DeferredImg } from "@/components/DeferredImg";
 import { ArticleSchema } from "@/components/JsonLd";
+
+export const dynamic = "force-static";
+export const dynamicParams = false;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((study) => ({ slug: study.slug }));
@@ -27,6 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     image: study.overviewImage,
     imageAlt: `${study.title} website screenshot`,
     ogType: "article",
+    publishedTime: SITE_CONTENT_UPDATED,
+    modifiedTime: CONTENT_MODIFIED_TIME,
   });
 }
 
@@ -50,6 +56,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         path={`/case-studies/${study.slug}`}
         image={study.overviewImage}
         date={SITE_CONTENT_UPDATED}
+        modified={CONTENT_MODIFIED_DATE}
         section={study.trade}
         articleType="Article"
         trail={[

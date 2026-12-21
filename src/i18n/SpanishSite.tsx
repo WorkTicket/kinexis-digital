@@ -7,7 +7,7 @@ import { getIndustry } from "@/data/industries";
 import { portfolioCardFile, portfolioCardSrcSet, PROJECTS } from "@/data/portfolio";
 import { LIVE_SITES } from "@/data/liveSites";
 import { POSTS } from "@/lib/content";
-import { PAGES } from "@/lib/pages";
+import { CONTENT_MODIFIED_TIME, PAGES } from "@/lib/pages";
 import { esPost, esPostForLocale } from "@/i18n/posts-es";
 import { localizedIndustries, localizeIndustry } from "@/i18n/industries-es";
 import SpanishIndustry from "@/i18n/SpanishIndustry";
@@ -35,7 +35,7 @@ import DesignProcess from "@/components/DesignProcess";
 import { ReasonBoard, ReviewRail } from "@/components/HomeBands";
 import CostGuides from "@/components/CostGuides";
 import IndustryGrid from "@/components/IndustryGrid";
-import { ArticleSchema, ContentSchema } from "@/components/JsonLd";
+import { ArticleSchema, ContentSchema, FaqPageSchema } from "@/components/JsonLd";
 import PlanOffer from "@/components/PlanOffer";
 import PreviewBar from "@/components/PreviewBar";
 import ReviewsSection from "@/components/ReviewsSection";
@@ -152,6 +152,7 @@ export function spanishMetadata(locale: Locale, slug?: string[]) {
       : (page && "ogImage" in page ? page.ogImage : undefined)),
     ogType: localized.article ? "article" : "website",
     publishedTime: localized.date,
+    modifiedTime: localized.article ? CONTENT_MODIFIED_TIME : undefined,
     section: localized.section,
     index: indexable,
   });
@@ -445,7 +446,10 @@ function Services({ locale, tx, href, lang, band }: PageBits) {
     <>
       <ContentSchema path={href("/services")} title={tx(PAGE_META["/services"].title)} description={tx(PAGE_META["/services"].description)} crumbs={[{ name: tx("Inicio"), path: href("/") }, { name: tx("Servicios"), path: href("/services") }]} inLanguage={lang} />
       <PageHero locale={locale} h1={tx("Ayuda web para negocios de servicios")} mark={tx("negocios de servicios")} sub={tx("Elige diseño web, SEO, cuidado continuo o una revisión gratis del sitio que ya tienes.")} image="all-services" imageAlt={tx("Servicios de sitio web, SEO y mantenimiento para negocios locales")} />
-      <Section><div className="grid grid--2">{items.map(([title, text, path, cta, icon]) => <ServiceCard key={path} title={title} text={text} href={href(path)} cta={cta} icon={icon} />)}</div></Section>
+      <Section>
+        <h2 className="center">{tx("Formas en que podemos ayudar")}</h2>
+        <div className="grid grid--2">{items.map(([title, text, path, cta, icon]) => <ServiceCard key={path} title={title} text={text} href={href(path)} cta={cta} icon={icon} />)}</div>
+      </Section>
       <Section tint>
         <div className="prose">
           <h2>{tx("Cómo se combinan diseño, SEO y cuidado")}</h2>
@@ -602,6 +606,7 @@ function Seo({ locale, tx, href, lang, band }: PageBits) {
       <ContentSchema path={href("/seo-services")} title={tx(PAGE_META["/seo-services"].title)} description={tx(PAGE_META["/seo-services"].description)} crumbs={[{ name: tx("Inicio"), path: href("/") }, { name: "SEO", path: href("/seo-services") }]} faqs={faqs} serviceType="SEO" inLanguage={lang} />
       <PageHero locale={locale} h1={tx("SEO para que te encuentre la gente correcta")} mark={tx("gente correcta")} sub={tx("Mejoramos la parte técnica, las páginas y el contenido que ayudan a descubrir tu negocio en Google.")} image="local-seo" imageAlt={tx("Pines de mapa y un panel de búsqueda")} />
       <Section>
+        <h2 className="center">{tx("Qué cubre el SEO para contratistas")}</h2>
         <div className="grid grid--3">
           <IconCard title={tx("Base técnica")} text={tx("Revisamos rastreo, indexación, velocidad, celular, mapa del sitio y datos estructurados para Google.")} icon="technical-seo" />
           <IconCard title={tx("Mejoras en cada página")} text={tx("Ajustamos títulos, descripciones, encabezados y enlaces según cómo buscan de verdad tus clientes.")} icon="on-page-optimization" />
@@ -967,6 +972,7 @@ function Faqs({ locale, tx, href, lang, band }: PageBits) {
   return (
     <>
       <ContentSchema path={href("/faqs")} title={tx(PAGE_META["/faqs"].title)} description={tx(PAGE_META["/faqs"].description)} crumbs={[{ name: tx("Inicio"), path: href("/") }, { name: tx("Preguntas"), path: href("/faqs") }]} faqs={faqs} inLanguage={lang} />
+      <FaqPageSchema path={href("/faqs")} faqs={faqs} />
       <PageHero locale={locale} h1={tx("Preguntas que nos hacen los negocios")} mark={tx("nos hacen")} sub={tx("Consulta los detalles de planes, propiedad, garantía de 60 días y cancelación. Si falta tu duda, escríbenos.")} image="faqs" imageAlt={tx("Signos de interrogación")} />
       <Section tint narrow decor="light">
         <h2 className="center">{tx("Respuestas antes de comprometerte")}</h2>
