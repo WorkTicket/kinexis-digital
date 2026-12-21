@@ -129,7 +129,7 @@ export default function SiteReviewForm({ copy = EN }: { copy?: Partial<Copy> }) 
   }
 
   return (
-    <form className="form site-review-form" noValidate data-island="" onSubmit={submit}>
+    <form className="form site-review-form" noValidate data-island="" action="/api/reviews" method="post" onSubmit={submit}>
       <div className="site-review-form__intro">
         <h3>{text.title}</h3>
         <p className="muted">{text.sub}</p>
@@ -170,6 +170,7 @@ export default function SiteReviewForm({ copy = EN }: { copy?: Partial<Copy> }) 
           ))}
         </div>
       </fieldset>
+      <input type="hidden" name="stars" value={stars} />
 
       <label className="field">
         <input type="text" name="name" placeholder=" " autoComplete="name" required maxLength={80} />

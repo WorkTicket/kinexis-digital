@@ -1,5 +1,5 @@
 import { PLANS } from "@/lib/content";
-import { PAGES, type PageKey, type PageMeta } from "@/lib/pages";
+import { CONTENT_MODIFIED_DATE, PAGES, type PageKey, type PageMeta } from "@/lib/pages";
 import type { QA } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import type { Locale } from "@/lib/i18n";
@@ -357,11 +357,12 @@ export function ArticleSchema({ title, description, path, image, date, modified,
   const blogPath = locale === "en" ? "/blog" : locale === "es-ES" ? "/es-es/blog" : "/es/blog";
   const homePath = locale === "en" ? "/" : locale === "es-ES" ? "/es-es" : "/es";
   const published = date.includes("T") ? date : `${date}T08:00:00-05:00`;
-  let modifiedTime = modified ? (modified.includes("T") ? modified : `${modified}T08:00:00-05:00`) : undefined;
-  // Google rejects Article when dateModified is earlier than datePublished.
-  if (modifiedTime && new Date(modifiedTime).getTime() < new Date(published).getTime()) {
-    modifiedTime = published;
+  // Keep a single freshness stamp so dated pages stay current for Search Console / Ahrefs.
+  let modifiedDate = CONTENT_MODIFIED_DATE;
+  if (new Date(`${modifiedDate}T00:00:00-05:00`).getTime() < new Date(published).getTime()) {
+    modifiedDate = published.slice(0, 10);
   }
+  void modified;
   const logoUrl = `${SITE.url}/favicon-512.webp`;
   const publisher = {
     "@type": "Organization",
@@ -384,7 +385,7 @@ export function ArticleSchema({ title, description, path, image, date, modified,
         description,
         image: [image.startsWith("http") ? image : `${SITE.url}${image}`],
         datePublished: published,
-        dateModified: modifiedTime ?? published,
+        dateModified: modifiedDate,
         inLanguage: schemaLanguage(locale),
         articleSection: section,
         author: ARTICLE_AUTHOR,
@@ -399,6 +400,8 @@ export function ArticleSchema({ title, description, path, image, date, modified,
         url,
         name: title,
         description,
+        datePublished: published,
+        dateModified: modifiedDate,
          inLanguage: schemaLanguage(locale),
          isPartOf: { "@id": websiteId(locale) },
       },
@@ -408,6 +411,24 @@ export function ArticleSchema({ title, description, path, image, date, modified,
   return <Script data={{
     "@context": "https://schema.org",
     "@graph": graph,
+  }} />;
+}
+
+const FAQ_SCHEMA_PATHS = new Set(["/faqs", "/es/faqs"]);
+
+/** FAQPage JSON-LD is allowed only on the dedicated FAQ URLs. */
+export function FaqPageSchema({ path, faqs }: { path: string; faqs: QA[] }) {
+  if (!FAQ_SCHEMA_PATHS.has(path) || !faqs.length) return null;
+  return <Script data={{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${absolute(path)}#faq`,
+    url: absolute(path),
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
   }} />;
 }
 

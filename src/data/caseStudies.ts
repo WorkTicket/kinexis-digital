@@ -45,7 +45,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveSiteSlug: preferred.slug,
     title: preferred.name,
     trade: preferred.trade,
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-20",
     problem:
       "Preferred Plumbing needed a hire-ready plumber website: an emergency callback path for wet-floor callers in Spirit Lake, Idaho, plus specialty inquiry paths for radiant, tankless, and drain work—without burying the phone on mobile.",
     changes: [
@@ -75,7 +75,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveSiteSlug: a1.slug,
     title: a1.name,
     trade: a1.trade,
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-20",
     problem:
       "A1 Property Services needed a landscaping website that separates recurring maintenance signup from project quote paths for Cedar Falls, Iowa—without mixing mow leads into patio consults.",
     changes: [
@@ -105,6 +105,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveSiteSlug: manos.slug,
     title: manos.name,
     trade: manos.trade,
+    updatedAt: "2026-12-20",
     problem:
       "Manos Creativas needed a product-focused site to present crochet patterns clearly to customers online.",
     changes: [

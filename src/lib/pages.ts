@@ -26,6 +26,10 @@ export type PageMeta = {
 /** Default sitemap lastmod when a page has no more specific content date. */
 export const SITE_CONTENT_UPDATED = "2026-11-12";
 
+/** Shared freshness stamp for dated articles, case studies, and resource pages. */
+export const CONTENT_MODIFIED_DATE = "2026-12-20";
+export const CONTENT_MODIFIED_TIME = "2026-12-20T00:00:00-05:00";
+
 export const PAGES = {
   home: {
     path: "/",

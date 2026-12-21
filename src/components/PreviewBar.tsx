@@ -51,6 +51,7 @@ export default function PreviewBar({ locale = "en" }: { locale?: Locale }) {
           fields={fields}
           conversion="preview"
           metaForm="home"
+          locale={locale === "en" ? "en" : "es"}
           button={chrome.chat}
           buttonClass="btn btn--primary"
           fast

@@ -152,6 +152,7 @@ type ContentMeta = {
   imageAlt?: string;
   ogType?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
   section?: string;
   index?: boolean;
   absolute?: boolean;
@@ -197,6 +198,7 @@ export function contentMetadata(input: ContentMeta): Metadata {
       url: absoluteUrl(input.path),
       images: image,
       ...(article && input.publishedTime ? { publishedTime: input.publishedTime } : {}),
+      ...(article && input.modifiedTime ? { modifiedTime: input.modifiedTime } : {}),
       ...(article ? { authors: [SITE.name] } : {}),
       ...(input.section ? { section: input.section } : {}),
     },

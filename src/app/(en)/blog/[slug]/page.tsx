@@ -9,6 +9,7 @@ import PreviewBar from "@/components/PreviewBar";
 import { BlogFigureList } from "@/components/BlogFigures";
 import { EN_POST_CONTENT } from "@/data/posts-en";
 import { EN_REDIRECTED_BLOG_SLUGS } from "@/lib/locale-path";
+import { CONTENT_MODIFIED_TIME } from "@/lib/pages";
 import { BLOG_IMAGE_WIDTHS, IMAGE_SIZES, imageSrcSet, imageVariant, still } from "@/lib/image-sources";
 
 interface Props {
@@ -16,6 +17,8 @@ interface Props {
 }
 
 /** Match home ISR so OpenNext KV can keep article HTML warm (edge HIT / TTFB). */
+export const dynamic = "force-static";
+export const dynamicParams = false;
 export const revalidate = 86400;
 
 function getPost(slug: string) {
@@ -38,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     imageAlt: post.title,
     ogType: "article",
     publishedTime: post.date,
+    modifiedTime: CONTENT_MODIFIED_TIME,
     section: post.category,
   });
 }
