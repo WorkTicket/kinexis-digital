@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="104" y1="49" x2="446" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#2b4668"/><stop offset="1" stop-color="#0c192f"/></linearGradient>
+    <linearGradient id="flow" x1="310" y1="285" x2="593" y2="132" gradientUnits="userSpaceOnUse"><stop stop-color="#007dfd"/><stop offset=".6" stop-color="#9acfff"/><stop offset="1" stop-color="#ff8c42"/></linearGradient>
+    <linearGradient id="paper" x1="120" y1="100" x2="440" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9ebfa"/></linearGradient>
+    <linearGradient id="bubble" x1="468" y1="62" x2="609" y2="183" gradientUnits="userSpaceOnUse"><stop stop-color="#007dfd"/><stop offset="1" stop-color="#285cc8"/></linearGradient>
+    <linearGradient id="call" x1="467" y1="234" x2="600" y2="365" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd0a6"/><stop offset="1" stop-color="#ff8c42"/></linearGradient>
+  </defs>
+  <!-- Start: a deliberately uncluttered lead form. -->
+  <rect x="83" y="74" width="369" height="293" rx="22" fill="#061121" opacity=".7" transform="translate(7 9)"/>
+  <rect x="83" y="74" width="369" height="293" rx="22" fill="url(#panel)" stroke="#6e8fbb" stroke-width="1.6"/>
+  <path d="M83 120h369" stroke="#6d8bb2" stroke-opacity=".6"/>
+  <path d="M109 97h80m14 0h38" stroke="#9acfff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <rect x="101" y="138" width="333" height="211" rx="13" fill="url(#paper)"/>
+  <rect x="121" y="158" width="148" height="10" rx="5" fill="#0c192f"/>
+  <rect x="121" y="177" width="98" height="5" rx="2.5" fill="#8aa8c4"/>
+  <rect x="121" y="196" width="138" height="35" rx="7" fill="#fff" stroke="#b4c9df"/>
+  <rect x="276" y="196" width="138" height="35" rx="7" fill="#fff" stroke="#b4c9df"/>
+  <rect x="121" y="242" width="293" height="44" rx="8" fill="#fff" stroke="#b4c9df"/>
+  <path d="M135 214h74m81 0h75m-230 42h154m-154 14h93" stroke="#9ab4cb" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="121" y="298" width="160" height="34" rx="7" fill="#007dfd"/>
+  <path d="M247 309l8 6-8 6m-105-6h76" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- The path splits toward a conversation or direct call. -->
+  <path d="M282 314h80q16 0 16-16v-39q0-23 23-23h49q22 0 22-22v-63q0-19 19-19h21m-62 104q22 0 22 22v38q0 19 19 19h21" stroke="#061223" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+  <path d="M282 314h80q16 0 16-16v-39q0-23 23-23h49q22 0 22-22v-63q0-19 19-19h21m-62 104q22 0 22 22v38q0 19 19 19h21" stroke="url(#flow)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M495 121l11 11-11 11m0 161 11 11-11 11" stroke="#cce6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Deliberate, recognizable speech shape; no fake chat copy. -->
+  <path d="M520 62h86c19 0 34 15 34 34v60c0 19-15 34-34 34h-47l-28 23 3-23h-14c-19 0-34-15-34-34V96c0-19 15-34 34-34z" fill="#061121" opacity=".75" transform="translate(5 8)"/>
+  <path d="M520 62h86c19 0 34 15 34 34v60c0 19-15 34-34 34h-47l-28 23 3-23h-14c-19 0-34-15-34-34V96c0-19 15-34 34-34z" fill="url(#bubble)" stroke="#9acfff" stroke-width="1.6"/>
+  <path d="M516 99h79m-79 18h103m-103 18h58" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+  <path d="M599 151l8 8 17-17" stroke="#b9dcff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- A bold ownable call glyph, not a repetitive circular icon tile. -->
+  <rect x="505" y="261" width="127" height="127" rx="29" fill="#081526" opacity=".74" transform="translate(5 7)"/>
+  <rect x="505" y="261" width="127" height="127" rx="29" fill="url(#call)" stroke="#ffdfc5" stroke-width="1.8"/>
+  <path d="M543 290l16-9 13 28-14 9c6 12 16 22 28 28l10-14 27 14-9 16c-5 9-13 11-23 7-28-10-52-33-63-61-4-9 0-14 15-18z" fill="#0c192f" transform="translate(-3 -2) scale(.96)" transform-origin="568 324"/>
+  <path d="M587 285c12 4 21 13 25 25m-25-9c5 2 9 6 11 11" stroke="#0c192f" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

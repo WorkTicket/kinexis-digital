@@ -1,0 +1,1568 @@
+[
+  {
+    "page": "index",
+    "fragments": [
+      "../recovered/heads/home.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/home.html",
+      "../recovered/footers/fb5f3ccb467bc26e.html"
+    ]
+  },
+  {
+    "page": "es/index",
+    "fragments": [
+      "../recovered/heads/es.html",
+      "../recovered/shells/03bc25517a5298c7.html",
+      "../recovered/content/es.html",
+      "../recovered/footers/a77394310babeb24.html"
+    ]
+  },
+  {
+    "page": "services/index",
+    "fragments": [
+      "../recovered/heads/services.html",
+      "../recovered/shells/aa5ba94580ecb193.html",
+      "../recovered/content/services.html",
+      "../recovered/footers/baa057c39b8b3d99.html"
+    ]
+  },
+  {
+    "page": "es/services/index",
+    "fragments": [
+      "../recovered/heads/es--services.html",
+      "../recovered/shells/8a4e0511615c8481.html",
+      "../recovered/content/es--services.html",
+      "../recovered/footers/9336a6ada7d093bd.html"
+    ]
+  },
+  {
+    "page": "web-design/index",
+    "fragments": [
+      "../recovered/heads/web-design.html",
+      "../recovered/shells/fc2a2d0272631868.html",
+      "../recovered/content/web-design.html",
+      "../recovered/footers/688df4f5f431b610.html"
+    ]
+  },
+  {
+    "page": "es/web-design/index",
+    "fragments": [
+      "../recovered/heads/es--web-design.html",
+      "../recovered/shells/86a8a638f7b2d70f.html",
+      "../recovered/content/es--web-design.html",
+      "../recovered/footers/df87bbba4b3f3dda.html"
+    ]
+  },
+  {
+    "page": "seo-services/index",
+    "fragments": [
+      "../recovered/heads/seo-services.html",
+      "../recovered/shells/d769ce5800c95f3b.html",
+      "../recovered/content/seo-services.html",
+      "../recovered/footers/715797986877ff27.html"
+    ]
+  },
+  {
+    "page": "es/seo-services/index",
+    "fragments": [
+      "../recovered/heads/es--seo-services.html",
+      "../recovered/shells/4a8a98b8916bdccb.html",
+      "../recovered/content/es--seo-services.html",
+      "../recovered/footers/1f5465b39bcf0f88.html"
+    ]
+  },
+  {
+    "page": "audit/index",
+    "fragments": [
+      "../recovered/heads/audit.html",
+      "../recovered/shells/99747208b5329b59.html",
+      "../recovered/content/audit.html",
+      "../recovered/footers/6d2ff031c7d095df.html"
+    ]
+  },
+  {
+    "page": "es/audit/index",
+    "fragments": [
+      "../recovered/heads/es--audit.html",
+      "../recovered/shells/55b574a20227bb8b.html",
+      "../recovered/content/es--audit.html",
+      "../recovered/footers/2ce3f1523c444df4.html"
+    ]
+  },
+  {
+    "page": "contact/index",
+    "fragments": [
+      "../recovered/heads/contact.html",
+      "../recovered/shells/1f9c2b6f6e62d539.html",
+      "../recovered/content/contact.html",
+      "../recovered/footers/b557caee3046c3e4.html"
+    ]
+  },
+  {
+    "page": "es/contact/index",
+    "fragments": [
+      "../recovered/heads/es--contact.html",
+      "../recovered/shells/52374f79e4a8c180.html",
+      "../recovered/content/es--contact.html",
+      "../recovered/footers/7a1ee3fc8cd3be47.html"
+    ]
+  },
+  {
+    "page": "website-management/index",
+    "fragments": [
+      "../recovered/heads/website-management.html",
+      "../recovered/shells/13c4876afeab902d.html",
+      "../recovered/content/website-management.html",
+      "../recovered/footers/bc90f8a02d921311.html"
+    ]
+  },
+  {
+    "page": "es/website-management/index",
+    "fragments": [
+      "../recovered/heads/es--website-management.html",
+      "../recovered/shells/33e09432381df2b1.html",
+      "../recovered/content/es--website-management.html",
+      "../recovered/footers/cd1693c6d03b6b97.html"
+    ]
+  },
+  {
+    "page": "about/index",
+    "fragments": [
+      "../recovered/heads/about.html",
+      "../recovered/shells/4da94c86d301f40c.html",
+      "../recovered/content/about.html",
+      "../recovered/footers/747d7f55e64f4b00.html"
+    ]
+  },
+  {
+    "page": "es/about/index",
+    "fragments": [
+      "../recovered/heads/es--about.html",
+      "../recovered/shells/7559c363af413133.html",
+      "../recovered/content/es--about.html",
+      "../recovered/footers/8940b9d5938398ff.html"
+    ]
+  },
+  {
+    "page": "portfolio/index",
+    "fragments": [
+      "../recovered/heads/portfolio.html",
+      "../recovered/shells/6921e8de145b4ba9.html",
+      "../recovered/content/portfolio.html",
+      "../recovered/footers/4de969aaf282ce60.html"
+    ]
+  },
+  {
+    "page": "es/portfolio/index",
+    "fragments": [
+      "../recovered/heads/es--portfolio.html",
+      "../recovered/shells/673adbfbefb14f1f.html",
+      "../recovered/content/es--portfolio.html",
+      "../recovered/footers/a03495ee869ce1d8.html"
+    ]
+  },
+  {
+    "page": "industries/index",
+    "fragments": [
+      "../recovered/heads/industries.html",
+      "../recovered/shells/2b6c5e4f390c6649.html",
+      "../recovered/content/industries.html",
+      "../recovered/footers/3ba40adaf905b824.html"
+    ]
+  },
+  {
+    "page": "es/industries/index",
+    "fragments": [
+      "../recovered/heads/es--industries.html",
+      "../recovered/shells/851fc1a8c7e81a6f.html",
+      "../recovered/content/es--industries.html",
+      "../recovered/footers/da1c94d84c8067c1.html"
+    ]
+  },
+  {
+    "page": "reviews/index",
+    "fragments": [
+      "../recovered/heads/reviews.html",
+      "../recovered/shells/51eba222eb5e7669.html",
+      "../recovered/content/reviews.html",
+      "../recovered/footers/d286b00727406c3a.html"
+    ]
+  },
+  {
+    "page": "es/reviews/index",
+    "fragments": [
+      "../recovered/heads/es--reviews.html",
+      "../recovered/shells/83e88f90d36b3454.html",
+      "../recovered/content/es--reviews.html",
+      "../recovered/footers/2f9f409c4ab61e68.html"
+    ]
+  },
+  {
+    "page": "upgrades/index",
+    "fragments": [
+      "../recovered/heads/upgrades.html",
+      "../recovered/shells/3ea9385ab28a8bce.html",
+      "../recovered/content/upgrades.html",
+      "../recovered/footers/05adba6de3daa33a.html"
+    ]
+  },
+  {
+    "page": "es/upgrades/index",
+    "fragments": [
+      "../recovered/heads/es--upgrades.html",
+      "../recovered/shells/3048e523b07f95ba.html",
+      "../recovered/content/es--upgrades.html",
+      "../recovered/footers/1b2e4d8d587abdae.html"
+    ]
+  },
+  {
+    "page": "pricing/index",
+    "fragments": [
+      "../recovered/heads/pricing.html",
+      "../recovered/shells/e34bfa99c7cce35a.html",
+      "../recovered/content/pricing.html",
+      "../recovered/footers/7fc806e2fed54c3b.html"
+    ]
+  },
+  {
+    "page": "es/pricing/index",
+    "fragments": [
+      "../recovered/heads/es--pricing.html",
+      "../recovered/shells/f5a34bfd74ea426a.html",
+      "../recovered/content/es--pricing.html",
+      "../recovered/footers/d3fe7877d8657dff.html"
+    ]
+  },
+  {
+    "page": "blog/index",
+    "fragments": [
+      "../recovered/heads/blog.html",
+      "../recovered/shells/b4e8ec9a853473a6.html",
+      "../recovered/content/blog.html",
+      "../recovered/footers/1187fd26ca6e27b7.html"
+    ]
+  },
+  {
+    "page": "es/blog/index",
+    "fragments": [
+      "../recovered/heads/es--blog.html",
+      "../recovered/shells/e9663fe39902c356.html",
+      "../recovered/content/es--blog.html",
+      "../recovered/footers/d1ae9e44edc19781.html"
+    ]
+  },
+  {
+    "page": "tools/missed-call-calculator/index",
+    "fragments": [
+      "../recovered/heads/tools--missed-call-calculator.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/tools--missed-call-calculator.html",
+      "../recovered/footers/f1fb2f141270ce22.html"
+    ]
+  },
+  {
+    "page": "tools/google-review-link-qr/index",
+    "fragments": [
+      "../recovered/heads/tools--google-review-link-qr.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/tools--google-review-link-qr.html",
+      "../recovered/footers/7485dc5b056a74d8.html"
+    ]
+  },
+  {
+    "page": "faqs/index",
+    "fragments": [
+      "../recovered/heads/faqs.html",
+      "../recovered/shells/12caa0b04a4f5f3c.html",
+      "../recovered/content/faqs.html",
+      "../recovered/footers/97795205e083c7d5.html"
+    ]
+  },
+  {
+    "page": "es/faqs/index",
+    "fragments": [
+      "../recovered/heads/es--faqs.html",
+      "../recovered/shells/43f98ae15e1693d9.html",
+      "../recovered/content/es--faqs.html",
+      "../recovered/footers/385518fc17ae44cd.html"
+    ]
+  },
+  {
+    "page": "press/index",
+    "fragments": [
+      "../recovered/heads/press.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/press.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "strategy-call/index",
+    "fragments": [
+      "../recovered/heads/strategy-call.html",
+      "../recovered/shells/0694ed474fb877ac.html",
+      "../recovered/content/strategy-call.html",
+      "../recovered/footers/a00ff989f4854090.html"
+    ]
+  },
+  {
+    "page": "es/strategy-call/index",
+    "fragments": [
+      "../recovered/heads/es--strategy-call.html",
+      "../recovered/shells/722961a4fd28abd3.html",
+      "../recovered/content/es--strategy-call.html",
+      "../recovered/footers/77add2d69b39e9dc.html"
+    ]
+  },
+  {
+    "page": "industries/plumbing/index",
+    "fragments": [
+      "../recovered/heads/industries--plumbing.html",
+      "../recovered/shells/3e87527fbba6f07c.html",
+      "../recovered/content/industries--plumbing.html",
+      "../recovered/footers/f77e2d9726a86a77.html"
+    ]
+  },
+  {
+    "page": "es/industries/plumbing/index",
+    "fragments": [
+      "../recovered/heads/es--industries--plumbing.html",
+      "../recovered/shells/b3baadc84cb5af70.html",
+      "../recovered/content/es--industries--plumbing.html",
+      "../recovered/footers/4d112fafe539c4eb.html"
+    ]
+  },
+  {
+    "page": "industries/hvac/index",
+    "fragments": [
+      "../recovered/heads/industries--hvac.html",
+      "../recovered/shells/8807650ff821b4fe.html",
+      "../recovered/content/industries--hvac.html",
+      "../recovered/footers/82d3ccd7ed940d56.html"
+    ]
+  },
+  {
+    "page": "es/industries/hvac/index",
+    "fragments": [
+      "../recovered/heads/es--industries--hvac.html",
+      "../recovered/shells/dc470832e673440b.html",
+      "../recovered/content/es--industries--hvac.html",
+      "../recovered/footers/33d622627e8c4276.html"
+    ]
+  },
+  {
+    "page": "industries/electrical/index",
+    "fragments": [
+      "../recovered/heads/industries--electrical.html",
+      "../recovered/shells/ab329f4b7ed8e894.html",
+      "../recovered/content/industries--electrical.html",
+      "../recovered/footers/c64c8cd5167c6afd.html"
+    ]
+  },
+  {
+    "page": "es/industries/electrical/index",
+    "fragments": [
+      "../recovered/heads/es--industries--electrical.html",
+      "../recovered/shells/e37a2943ae6d1ef6.html",
+      "../recovered/content/es--industries--electrical.html",
+      "../recovered/footers/6152f1dd98ec05f1.html"
+    ]
+  },
+  {
+    "page": "industries/roofing/index",
+    "fragments": [
+      "../recovered/heads/industries--roofing.html",
+      "../recovered/shells/77e819ffbc8580ca.html",
+      "../recovered/content/industries--roofing.html",
+      "../recovered/footers/1c035bb2e33d926b.html"
+    ]
+  },
+  {
+    "page": "es/industries/roofing/index",
+    "fragments": [
+      "../recovered/heads/es--industries--roofing.html",
+      "../recovered/shells/bcf62d5084f2bd5d.html",
+      "../recovered/content/es--industries--roofing.html",
+      "../recovered/footers/d5cd8008375b3d56.html"
+    ]
+  },
+  {
+    "page": "industries/garage-doors/index",
+    "fragments": [
+      "../recovered/heads/industries--garage-doors.html",
+      "../recovered/shells/51e0d433ea519217.html",
+      "../recovered/content/industries--garage-doors.html",
+      "../recovered/footers/8b3c7fb36bac24b6.html"
+    ]
+  },
+  {
+    "page": "es/industries/garage-doors/index",
+    "fragments": [
+      "../recovered/heads/es--industries--garage-doors.html",
+      "../recovered/shells/f2b63bc336a8f1df.html",
+      "../recovered/content/es--industries--garage-doors.html",
+      "../recovered/footers/fe1e5e57eef695a5.html"
+    ]
+  },
+  {
+    "page": "industries/painting/index",
+    "fragments": [
+      "../recovered/heads/industries--painting.html",
+      "../recovered/shells/ebee4b9f3357b696.html",
+      "../recovered/content/industries--painting.html",
+      "../recovered/footers/5ff02ddd2e16ccd7.html"
+    ]
+  },
+  {
+    "page": "es/industries/painting/index",
+    "fragments": [
+      "../recovered/heads/es--industries--painting.html",
+      "../recovered/shells/7936ff32a5b31e8b.html",
+      "../recovered/content/es--industries--painting.html",
+      "../recovered/footers/5079f29379147a67.html"
+    ]
+  },
+  {
+    "page": "industries/remodeling/index",
+    "fragments": [
+      "../recovered/heads/industries--remodeling.html",
+      "../recovered/shells/c52362050025cb1f.html",
+      "../recovered/content/industries--remodeling.html",
+      "../recovered/footers/0e8337f45dd95e2d.html"
+    ]
+  },
+  {
+    "page": "es/industries/remodeling/index",
+    "fragments": [
+      "../recovered/heads/es--industries--remodeling.html",
+      "../recovered/shells/321292618dc8a881.html",
+      "../recovered/content/es--industries--remodeling.html",
+      "../recovered/footers/1ad517e907299315.html"
+    ]
+  },
+  {
+    "page": "industries/landscaping/index",
+    "fragments": [
+      "../recovered/heads/industries--landscaping.html",
+      "../recovered/shells/5373a9106963cf6f.html",
+      "../recovered/content/industries--landscaping.html",
+      "../recovered/footers/0f5a176805e57472.html"
+    ]
+  },
+  {
+    "page": "es/industries/landscaping/index",
+    "fragments": [
+      "../recovered/heads/es--industries--landscaping.html",
+      "../recovered/shells/6a2ef49fa63242ab.html",
+      "../recovered/content/es--industries--landscaping.html",
+      "../recovered/footers/613f16df44612d2d.html"
+    ]
+  },
+  {
+    "page": "industries/pressure-washing/index",
+    "fragments": [
+      "../recovered/heads/industries--pressure-washing.html",
+      "../recovered/shells/ab44af809a81215c.html",
+      "../recovered/content/industries--pressure-washing.html",
+      "../recovered/footers/2b893372ea369587.html"
+    ]
+  },
+  {
+    "page": "es/industries/pressure-washing/index",
+    "fragments": [
+      "../recovered/heads/es--industries--pressure-washing.html",
+      "../recovered/shells/864c611ffb947ddb.html",
+      "../recovered/content/es--industries--pressure-washing.html",
+      "../recovered/footers/fd48874a87bca13f.html"
+    ]
+  },
+  {
+    "page": "industries/junk-removal/index",
+    "fragments": [
+      "../recovered/heads/industries--junk-removal.html",
+      "../recovered/shells/7a7c7652b765fed9.html",
+      "../recovered/content/industries--junk-removal.html",
+      "../recovered/footers/9b0d577f93c668a9.html"
+    ]
+  },
+  {
+    "page": "es/industries/junk-removal/index",
+    "fragments": [
+      "../recovered/heads/es--industries--junk-removal.html",
+      "../recovered/shells/e98c7d578d30acb2.html",
+      "../recovered/content/es--industries--junk-removal.html",
+      "../recovered/footers/6006e9b0f9f3784d.html"
+    ]
+  },
+  {
+    "page": "industries/tree-care/index",
+    "fragments": [
+      "../recovered/heads/industries--tree-care.html",
+      "../recovered/shells/355e3a6a9d799951.html",
+      "../recovered/content/industries--tree-care.html",
+      "../recovered/footers/0c1c40c88faaabdd.html"
+    ]
+  },
+  {
+    "page": "es/industries/tree-care/index",
+    "fragments": [
+      "../recovered/heads/es--industries--tree-care.html",
+      "../recovered/shells/4b2ea5c4f3aa1d88.html",
+      "../recovered/content/es--industries--tree-care.html",
+      "../recovered/footers/4c46c1e9036d6ca1.html"
+    ]
+  },
+  {
+    "page": "blog/website-mistakes-that-cost-you-calls/index",
+    "fragments": [
+      "../recovered/heads/blog--website-mistakes-that-cost-you-calls.html",
+      "../recovered/shells/ac6e01c3c94d829d.html",
+      "../recovered/content/blog--website-mistakes-that-cost-you-calls.html",
+      "../recovered/footers/92fd37db346b87d8.html"
+    ]
+  },
+  {
+    "page": "es/blog/website-mistakes-that-cost-you-calls/index",
+    "fragments": [
+      "../recovered/heads/es--blog--website-mistakes-that-cost-you-calls.html",
+      "../recovered/shells/37fdfdb1d2a5c843.html",
+      "../recovered/content/es--blog--website-mistakes-that-cost-you-calls.html",
+      "../recovered/footers/72c2cac5254cedf6.html"
+    ]
+  },
+  {
+    "page": "blog/turn-clicks-into-calls/index",
+    "fragments": [
+      "../recovered/heads/blog--turn-clicks-into-calls.html",
+      "../recovered/shells/86f5c04d28be1099.html",
+      "../recovered/content/blog--turn-clicks-into-calls.html",
+      "../recovered/footers/17b5ffa4315f59e4.html"
+    ]
+  },
+  {
+    "page": "es/blog/turn-clicks-into-calls/index",
+    "fragments": [
+      "../recovered/heads/es--blog--turn-clicks-into-calls.html",
+      "../recovered/shells/3faf564dc38376e7.html",
+      "../recovered/content/es--blog--turn-clicks-into-calls.html",
+      "../recovered/footers/ca241997fd7a5437.html"
+    ]
+  },
+  {
+    "page": "blog/small-business-marketing-budget/index",
+    "fragments": [
+      "../recovered/heads/blog--small-business-marketing-budget.html",
+      "../recovered/shells/14353df8cc470737.html",
+      "../recovered/content/blog--small-business-marketing-budget.html",
+      "../recovered/footers/74fce55d935a21f5.html"
+    ]
+  },
+  {
+    "page": "es/blog/small-business-marketing-budget/index",
+    "fragments": [
+      "../recovered/heads/es--blog--small-business-marketing-budget.html",
+      "../recovered/shells/ab33eaa562b0041c.html",
+      "../recovered/content/es--blog--small-business-marketing-budget.html",
+      "../recovered/footers/b8f7d1ea4badcaa3.html"
+    ]
+  },
+  {
+    "page": "blog/make-your-website-mobile-ready/index",
+    "fragments": [
+      "../recovered/heads/blog--make-your-website-mobile-ready.html",
+      "../recovered/shells/3cba500ea039800b.html",
+      "../recovered/content/blog--make-your-website-mobile-ready.html",
+      "../recovered/footers/a315c164de6182fa.html"
+    ]
+  },
+  {
+    "page": "es/blog/make-your-website-mobile-ready/index",
+    "fragments": [
+      "../recovered/heads/es--blog--make-your-website-mobile-ready.html",
+      "../recovered/shells/2917a10875bc94da.html",
+      "../recovered/content/es--blog--make-your-website-mobile-ready.html",
+      "../recovered/footers/5d4bcfec093e53d7.html"
+    ]
+  },
+  {
+    "page": "blog/local-seo-get-found-get-called/index",
+    "fragments": [
+      "../recovered/heads/blog--local-seo-get-found-get-called.html",
+      "../recovered/shells/fe89d957d3f1a98d.html",
+      "../recovered/content/blog--local-seo-get-found-get-called.html",
+      "../recovered/footers/78645b50825a94cb.html"
+    ]
+  },
+  {
+    "page": "es/blog/local-seo-get-found-get-called/index",
+    "fragments": [
+      "../recovered/heads/es--blog--local-seo-get-found-get-called.html",
+      "../recovered/shells/3b2d59fe3569f1f2.html",
+      "../recovered/content/es--blog--local-seo-get-found-get-called.html",
+      "../recovered/footers/279c545e184a9fdd.html"
+    ]
+  },
+  {
+    "page": "blog/build-trust-with-reviews/index",
+    "fragments": [
+      "../recovered/heads/blog--build-trust-with-reviews.html",
+      "../recovered/shells/3a9f11101320a547.html",
+      "../recovered/content/blog--build-trust-with-reviews.html",
+      "../recovered/footers/8a30699d4edb8abc.html"
+    ]
+  },
+  {
+    "page": "es/blog/build-trust-with-reviews/index",
+    "fragments": [
+      "../recovered/heads/es--blog--build-trust-with-reviews.html",
+      "../recovered/shells/1b7b7f41b7be2448.html",
+      "../recovered/content/es--blog--build-trust-with-reviews.html",
+      "../recovered/footers/7a92269a753648cc.html"
+    ]
+  },
+  {
+    "page": "blog/monthly-website-vs-own-it/index",
+    "fragments": [
+      "../recovered/heads/blog--monthly-website-vs-own-it.html",
+      "../recovered/shells/2c44457919d386a4.html",
+      "../recovered/content/blog--monthly-website-vs-own-it.html",
+      "../recovered/footers/6db56c7dd1a2f32f.html"
+    ]
+  },
+  {
+    "page": "es/blog/monthly-website-vs-own-it/index",
+    "fragments": [
+      "../recovered/heads/es--blog--monthly-website-vs-own-it.html",
+      "../recovered/shells/5e0a9735b97147b4.html",
+      "../recovered/content/es--blog--monthly-website-vs-own-it.html",
+      "../recovered/footers/fcce403f724f4182.html"
+    ]
+  },
+  {
+    "page": "blog/missed-call-text-back-templates/index",
+    "fragments": [
+      "../recovered/heads/blog--missed-call-text-back-templates.html",
+      "../recovered/shells/bd0cb412616e93ac.html",
+      "../recovered/content/blog--missed-call-text-back-templates.html",
+      "../recovered/footers/ba0f39b2f641d3d4.html"
+    ]
+  },
+  {
+    "page": "es/blog/missed-call-text-back-templates/index",
+    "fragments": [
+      "../recovered/heads/es--blog--missed-call-text-back-templates.html",
+      "../recovered/shells/d140ab1fbf561106.html",
+      "../recovered/content/es--blog--missed-call-text-back-templates.html",
+      "../recovered/footers/819c66584c9f2caf.html"
+    ]
+  },
+  {
+    "page": "blog/plumber-website-cost/index",
+    "fragments": [
+      "../recovered/heads/blog--plumber-website-cost.html",
+      "../recovered/shells/7950936ecaec1688.html",
+      "../recovered/content/blog--plumber-website-cost.html",
+      "../recovered/footers/e3cfc5486dfc2486.html"
+    ]
+  },
+  {
+    "page": "es/blog/plumber-website-cost/index",
+    "fragments": [
+      "../recovered/heads/es--blog--plumber-website-cost.html",
+      "../recovered/shells/5e5528b0e4c3d039.html",
+      "../recovered/content/es--blog--plumber-website-cost.html",
+      "../recovered/footers/c5b19169671ca50a.html"
+    ]
+  },
+  {
+    "page": "blog/plumbing-website-pages/index",
+    "fragments": [
+      "../recovered/heads/blog--plumbing-website-pages.html",
+      "../recovered/shells/6a096d311ca5d4d8.html",
+      "../recovered/content/blog--plumbing-website-pages.html",
+      "../recovered/footers/7c96e9d2043f025d.html"
+    ]
+  },
+  {
+    "page": "es/blog/plumbing-website-pages/index",
+    "fragments": [
+      "../recovered/heads/es--blog--plumbing-website-pages.html",
+      "../recovered/shells/f88c6b2ebc867d41.html",
+      "../recovered/content/es--blog--plumbing-website-pages.html",
+      "../recovered/footers/b75aa26fbe94690e.html"
+    ]
+  },
+  {
+    "page": "blog/hvac-website-cost/index",
+    "fragments": [
+      "../recovered/heads/blog--hvac-website-cost.html",
+      "../recovered/shells/af464fa0b9836706.html",
+      "../recovered/content/blog--hvac-website-cost.html",
+      "../recovered/footers/64bfc7096a1490dd.html"
+    ]
+  },
+  {
+    "page": "es/blog/hvac-website-cost/index",
+    "fragments": [
+      "../recovered/heads/es--blog--hvac-website-cost.html",
+      "../recovered/shells/2d4f25fa02017539.html",
+      "../recovered/content/es--blog--hvac-website-cost.html",
+      "../recovered/footers/bff903cdf6d58ba7.html"
+    ]
+  },
+  {
+    "page": "blog/hvac-website-pages/index",
+    "fragments": [
+      "../recovered/heads/blog--hvac-website-pages.html",
+      "../recovered/shells/8cca10ad1bf04559.html",
+      "../recovered/content/blog--hvac-website-pages.html",
+      "../recovered/footers/3765bd798c904fe0.html"
+    ]
+  },
+  {
+    "page": "es/blog/hvac-website-pages/index",
+    "fragments": [
+      "../recovered/heads/es--blog--hvac-website-pages.html",
+      "../recovered/shells/ba446b886ff9d66c.html",
+      "../recovered/content/es--blog--hvac-website-pages.html",
+      "../recovered/footers/95f27125115c27da.html"
+    ]
+  },
+  {
+    "page": "blog/electrician-website-cost/index",
+    "fragments": [
+      "../recovered/heads/blog--electrician-website-cost.html",
+      "../recovered/shells/a69764d5230e4119.html",
+      "../recovered/content/blog--electrician-website-cost.html",
+      "../recovered/footers/bcb73d462d90a7a5.html"
+    ]
+  },
+  {
+    "page": "es/blog/electrician-website-cost/index",
+    "fragments": [
+      "../recovered/heads/es--blog--electrician-website-cost.html",
+      "../recovered/shells/750d909cbeffbc58.html",
+      "../recovered/content/es--blog--electrician-website-cost.html",
+      "../recovered/footers/addfc67f8bf8be83.html"
+    ]
+  },
+  {
+    "page": "blog/electrician-website-pages/index",
+    "fragments": [
+      "../recovered/heads/blog--electrician-website-pages.html",
+      "../recovered/shells/c1cba5bb402699b3.html",
+      "../recovered/content/blog--electrician-website-pages.html",
+      "../recovered/footers/8fc1b188e712ca9b.html"
+    ]
+  },
+  {
+    "page": "es/blog/electrician-website-pages/index",
+    "fragments": [
+      "../recovered/heads/es--blog--electrician-website-pages.html",
+      "../recovered/shells/4cc1e420277bf988.html",
+      "../recovered/content/es--blog--electrician-website-pages.html",
+      "../recovered/footers/c9bf7ba438393927.html"
+    ]
+  },
+  {
+    "page": "blog/roofing-website-cost/index",
+    "fragments": [
+      "../recovered/heads/blog--roofing-website-cost.html",
+      "../recovered/shells/19787563364f5328.html",
+      "../recovered/content/blog--roofing-website-cost.html",
+      "../recovered/footers/fe594735752ff647.html"
+    ]
+  },
+  {
+    "page": "es/blog/roofing-website-cost/index",
+    "fragments": [
+      "../recovered/heads/es--blog--roofing-website-cost.html",
+      "../recovered/shells/671a44bd6fba1545.html",
+      "../recovered/content/es--blog--roofing-website-cost.html",
+      "../recovered/footers/74013ba1693cbcc1.html"
+    ]
+  },
+  {
+    "page": "blog/roofing-website-pages/index",
+    "fragments": [
+      "../recovered/heads/blog--roofing-website-pages.html",
+      "../recovered/shells/16ae4562cf31c5b5.html",
+      "../recovered/content/blog--roofing-website-pages.html",
+      "../recovered/footers/4fa393241c28e49d.html"
+    ]
+  },
+  {
+    "page": "es/blog/roofing-website-pages/index",
+    "fragments": [
+      "../recovered/heads/es--blog--roofing-website-pages.html",
+      "../recovered/shells/8b12b0b41046785c.html",
+      "../recovered/content/es--blog--roofing-website-pages.html",
+      "../recovered/footers/2dc78fa451ff8b78.html"
+    ]
+  },
+  {
+    "page": "blog/landscaping-website-cost/index",
+    "fragments": [
+      "../recovered/heads/blog--landscaping-website-cost.html",
+      "../recovered/shells/9bf1136947649ee5.html",
+      "../recovered/content/blog--landscaping-website-cost.html",
+      "../recovered/footers/e9ec7dc42ada12ba.html"
+    ]
+  },
+  {
+    "page": "es/blog/landscaping-website-cost/index",
+    "fragments": [
+      "../recovered/heads/es--blog--landscaping-website-cost.html",
+      "../recovered/shells/7be2e50376fd4904.html",
+      "../recovered/content/es--blog--landscaping-website-cost.html",
+      "../recovered/footers/5991560a0fd927ba.html"
+    ]
+  },
+  {
+    "page": "blog/landscaping-website-pages/index",
+    "fragments": [
+      "../recovered/heads/blog--landscaping-website-pages.html",
+      "../recovered/shells/71e365b0c3a34af2.html",
+      "../recovered/content/blog--landscaping-website-pages.html",
+      "../recovered/footers/59ef8a59f7fdffe1.html"
+    ]
+  },
+  {
+    "page": "es/blog/landscaping-website-pages/index",
+    "fragments": [
+      "../recovered/heads/es--blog--landscaping-website-pages.html",
+      "../recovered/shells/c409511735808ee2.html",
+      "../recovered/content/es--blog--landscaping-website-pages.html",
+      "../recovered/footers/2ba201462da2bd46.html"
+    ]
+  },
+  {
+    "page": "blog/pressure-washing-website-cost/index",
+    "fragments": [
+      "../recovered/heads/blog--pressure-washing-website-cost.html",
+      "../recovered/shells/06f4fac84c9d9364.html",
+      "../recovered/content/blog--pressure-washing-website-cost.html",
+      "../recovered/footers/2063854ee83764f0.html"
+    ]
+  },
+  {
+    "page": "es/blog/pressure-washing-website-cost/index",
+    "fragments": [
+      "../recovered/heads/es--blog--pressure-washing-website-cost.html",
+      "../recovered/shells/d5bb70bb7a9df4a6.html",
+      "../recovered/content/es--blog--pressure-washing-website-cost.html",
+      "../recovered/footers/9399c0b2508b2ced.html"
+    ]
+  },
+  {
+    "page": "blog/how-to-ask-for-google-reviews-contractor/index",
+    "fragments": [
+      "../recovered/heads/blog--how-to-ask-for-google-reviews-contractor.html",
+      "../recovered/shells/a73aac83fc25b145.html",
+      "../recovered/content/blog--how-to-ask-for-google-reviews-contractor.html",
+      "../recovered/footers/1f5203449ab7455a.html"
+    ]
+  },
+  {
+    "page": "es/blog/how-to-ask-for-google-reviews-contractor/index",
+    "fragments": [
+      "../recovered/heads/es--blog--how-to-ask-for-google-reviews-contractor.html",
+      "../recovered/shells/1812b5032fc48ae4.html",
+      "../recovered/content/es--blog--how-to-ask-for-google-reviews-contractor.html",
+      "../recovered/footers/e73619cba7a06d2b.html"
+    ]
+  },
+  {
+    "page": "blog/missed-call-text-delayed-10dlc/index",
+    "fragments": [
+      "../recovered/heads/blog--missed-call-text-delayed-10dlc.html",
+      "../recovered/shells/8ba56aa6a5db40df.html",
+      "../recovered/content/blog--missed-call-text-delayed-10dlc.html",
+      "../recovered/footers/bae5b62751bc470c.html"
+    ]
+  },
+  {
+    "page": "es/blog/missed-call-text-delayed-10dlc/index",
+    "fragments": [
+      "../recovered/heads/es--blog--missed-call-text-delayed-10dlc.html",
+      "../recovered/shells/1592abf21041624f.html",
+      "../recovered/content/es--blog--missed-call-text-delayed-10dlc.html",
+      "../recovered/footers/37850d02c86b0862.html"
+    ]
+  },
+  {
+    "page": "blog/google-business-profile-vs-website/index",
+    "fragments": [
+      "../recovered/heads/blog--google-business-profile-vs-website.html",
+      "../recovered/shells/2751fda648d0838d.html",
+      "../recovered/content/blog--google-business-profile-vs-website.html",
+      "../recovered/footers/4657a3732fb63ecb.html"
+    ]
+  },
+  {
+    "page": "es/blog/google-business-profile-vs-website/index",
+    "fragments": [
+      "../recovered/heads/es--blog--google-business-profile-vs-website.html",
+      "../recovered/shells/af460ddbde5697ee.html",
+      "../recovered/content/es--blog--google-business-profile-vs-website.html",
+      "../recovered/footers/a44def19cae2c4d6.html"
+    ]
+  },
+  {
+    "page": "blog/freelancer-vs-agency-vs-subscription-website/index",
+    "fragments": [
+      "../recovered/heads/blog--freelancer-vs-agency-vs-subscription-website.html",
+      "../recovered/shells/bd423bffea85679b.html",
+      "../recovered/content/blog--freelancer-vs-agency-vs-subscription-website.html",
+      "../recovered/footers/4e069b245d7ad20e.html"
+    ]
+  },
+  {
+    "page": "es/blog/freelancer-vs-agency-vs-subscription-website/index",
+    "fragments": [
+      "../recovered/heads/es--blog--freelancer-vs-agency-vs-subscription-website.html",
+      "../recovered/shells/3dbfb1d80a6c3a6b.html",
+      "../recovered/content/es--blog--freelancer-vs-agency-vs-subscription-website.html",
+      "../recovered/footers/af1bea52e6743007.html"
+    ]
+  },
+  {
+    "page": "blog/wix-vs-squarespace-vs-managed-website-contractors/index",
+    "fragments": [
+      "../recovered/heads/blog--wix-vs-squarespace-vs-managed-website-contractors.html",
+      "../recovered/shells/96cc280ddd836097.html",
+      "../recovered/content/blog--wix-vs-squarespace-vs-managed-website-contractors.html",
+      "../recovered/footers/829b240567f54130.html"
+    ]
+  },
+  {
+    "page": "es/blog/wix-vs-squarespace-vs-managed-website-contractors/index",
+    "fragments": [
+      "../recovered/heads/es--blog--wix-vs-squarespace-vs-managed-website-contractors.html",
+      "../recovered/shells/7e7d799e8ad9b5ae.html",
+      "../recovered/content/es--blog--wix-vs-squarespace-vs-managed-website-contractors.html",
+      "../recovered/footers/3d4f19ec9da001d9.html"
+    ]
+  },
+  {
+    "page": "blog/web-design-for-contractors/index",
+    "fragments": [
+      "../recovered/heads/blog--web-design-for-contractors.html",
+      "../recovered/shells/09e592818102487e.html",
+      "../recovered/content/blog--web-design-for-contractors.html",
+      "../recovered/footers/d5fa4cefbce52fcb.html"
+    ]
+  },
+  {
+    "page": "es/blog/web-design-for-contractors/index",
+    "fragments": [
+      "../recovered/heads/es--blog--web-design-for-contractors.html",
+      "../recovered/shells/30dcdfaf5f51164c.html",
+      "../recovered/content/es--blog--web-design-for-contractors.html",
+      "../recovered/footers/e758236cc469b03b.html"
+    ]
+  },
+  {
+    "page": "es/blog/pagina-web-para-plomeros/index",
+    "fragments": [
+      "../recovered/heads/es--blog--pagina-web-para-plomeros.html",
+      "../recovered/shells/03bc25517a5298c7.html",
+      "../recovered/content/es--blog--pagina-web-para-plomeros.html",
+      "../recovered/footers/4cbf16ef09dd3cd0.html"
+    ]
+  },
+  {
+    "page": "es/blog/como-pedir-resenas-en-google/index",
+    "fragments": [
+      "../recovered/heads/es--blog--como-pedir-resenas-en-google.html",
+      "../recovered/shells/03bc25517a5298c7.html",
+      "../recovered/content/es--blog--como-pedir-resenas-en-google.html",
+      "../recovered/footers/4cbf16ef09dd3cd0.html"
+    ]
+  },
+  {
+    "page": "blog/google-business-profile-checklist/index",
+    "fragments": [
+      "../recovered/heads/blog--google-business-profile-checklist.html",
+      "../recovered/shells/5f03eac3b3a0181c.html",
+      "../recovered/content/blog--google-business-profile-checklist.html",
+      "../recovered/footers/808f7dc10f0dd4a7.html"
+    ]
+  },
+  {
+    "page": "es/blog/google-business-profile-checklist/index",
+    "fragments": [
+      "../recovered/heads/es--blog--google-business-profile-checklist.html",
+      "../recovered/shells/6255e5fcce1571b6.html",
+      "../recovered/content/es--blog--google-business-profile-checklist.html",
+      "../recovered/footers/0551f2683e5f1e31.html"
+    ]
+  },
+  {
+    "page": "blog/contractor-website-redesign-checklist/index",
+    "fragments": [
+      "../recovered/heads/blog--contractor-website-redesign-checklist.html",
+      "../recovered/shells/4b5352f11de7245a.html",
+      "../recovered/content/blog--contractor-website-redesign-checklist.html",
+      "../recovered/footers/16005ff573a4a1b7.html"
+    ]
+  },
+  {
+    "page": "es/blog/contractor-website-redesign-checklist/index",
+    "fragments": [
+      "../recovered/heads/es--blog--contractor-website-redesign-checklist.html",
+      "../recovered/shells/1c466c333773c265.html",
+      "../recovered/content/es--blog--contractor-website-redesign-checklist.html",
+      "../recovered/footers/ec8a5138ec9bb395.html"
+    ]
+  },
+  {
+    "page": "blog/how-to-choose-contractor-web-designer/index",
+    "fragments": [
+      "../recovered/heads/blog--how-to-choose-contractor-web-designer.html",
+      "../recovered/shells/20a038de72f17f97.html",
+      "../recovered/content/blog--how-to-choose-contractor-web-designer.html",
+      "../recovered/footers/d3d2fb0bad277ad2.html"
+    ]
+  },
+  {
+    "page": "es/blog/how-to-choose-contractor-web-designer/index",
+    "fragments": [
+      "../recovered/heads/es--blog--how-to-choose-contractor-web-designer.html",
+      "../recovered/shells/c7b7b89beda7eee3.html",
+      "../recovered/content/es--blog--how-to-choose-contractor-web-designer.html",
+      "../recovered/footers/40174109c0d2b0a2.html"
+    ]
+  },
+  {
+    "page": "blog/contractor-website-quote-form/index",
+    "fragments": [
+      "../recovered/heads/blog--contractor-website-quote-form.html",
+      "../recovered/shells/7e9d7e40a42ad9c4.html",
+      "../recovered/content/blog--contractor-website-quote-form.html",
+      "../recovered/footers/3cfdcab11bd4d657.html"
+    ]
+  },
+  {
+    "page": "es/blog/contractor-website-quote-form/index",
+    "fragments": [
+      "../recovered/heads/es--blog--contractor-website-quote-form.html",
+      "../recovered/shells/c6c9b4d692baf6af.html",
+      "../recovered/content/es--blog--contractor-website-quote-form.html",
+      "../recovered/footers/15ace8c040fa35fc.html"
+    ]
+  },
+  {
+    "page": "blog/trade-website-cost-guide/index",
+    "fragments": [
+      "../recovered/heads/blog--trade-website-cost-guide.html",
+      "../recovered/shells/d7a8403af6614999.html",
+      "../recovered/content/blog--trade-website-cost-guide.html",
+      "../recovered/footers/c6c0c3c33a98b5f8.html"
+    ]
+  },
+  {
+    "page": "es/blog/trade-website-cost-guide/index",
+    "fragments": [
+      "../recovered/heads/es--blog--trade-website-cost-guide.html",
+      "../recovered/shells/18ff0c065adf532f.html",
+      "../recovered/content/es--blog--trade-website-cost-guide.html",
+      "../recovered/footers/7a874ee3505abe51.html"
+    ]
+  },
+  {
+    "page": "blog/contractor-website-pages-guide/index",
+    "fragments": [
+      "../recovered/heads/blog--contractor-website-pages-guide.html",
+      "../recovered/shells/83b68fa848db3c06.html",
+      "../recovered/content/blog--contractor-website-pages-guide.html",
+      "../recovered/footers/34bd98ac963366c0.html"
+    ]
+  },
+  {
+    "page": "es/blog/contractor-website-pages-guide/index",
+    "fragments": [
+      "../recovered/heads/es--blog--contractor-website-pages-guide.html",
+      "../recovered/shells/186ac9c67432f554.html",
+      "../recovered/content/es--blog--contractor-website-pages-guide.html",
+      "../recovered/footers/2e98a9ef26f1e826.html"
+    ]
+  },
+  {
+    "page": "case-studies/preferred-plumbing/index",
+    "fragments": [
+      "../recovered/heads/case-studies--preferred-plumbing.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/case-studies--preferred-plumbing.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "case-studies/a1-property-services/index",
+    "fragments": [
+      "../recovered/heads/case-studies--a1-property-services.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/case-studies--a1-property-services.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "case-studies/manos-creativas/index",
+    "fragments": [
+      "../recovered/heads/case-studies--manos-creativas.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/case-studies--manos-creativas.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "es/intake/index",
+    "fragments": [
+      "../recovered/heads/es--intake.html",
+      "../recovered/shells/e29e25bfafda03c4.html",
+      "../recovered/content/es--intake.html",
+      "../recovered/footers/366705c679f7f068.html"
+    ]
+  },
+  {
+    "page": "es/pay/index",
+    "fragments": [
+      "../recovered/heads/es--pay.html",
+      "../recovered/shells/e29e25bfafda03c4.html",
+      "../recovered/content/es--pay.html",
+      "../recovered/footers/d29f8260cc505849.html"
+    ]
+  },
+  {
+    "page": "es/pay/thanks/index",
+    "fragments": [
+      "../recovered/heads/es--pay--thanks.html",
+      "../recovered/shells/e29e25bfafda03c4.html",
+      "../recovered/content/es--pay--thanks.html",
+      "../recovered/footers/8e17ebb96039524e.html"
+    ]
+  },
+  {
+    "page": "es/privacy/index",
+    "fragments": [
+      "../recovered/heads/es--privacy.html",
+      "../recovered/shells/03bc25517a5298c7.html",
+      "../recovered/content/es--privacy.html",
+      "../recovered/footers/4cbf16ef09dd3cd0.html"
+    ]
+  },
+  {
+    "page": "es/terms/index",
+    "fragments": [
+      "../recovered/heads/es--terms.html",
+      "../recovered/shells/03bc25517a5298c7.html",
+      "../recovered/content/es--terms.html",
+      "../recovered/footers/4cbf16ef09dd3cd0.html"
+    ]
+  },
+  {
+    "page": "es/update/index",
+    "fragments": [
+      "../recovered/heads/es--update.html",
+      "../recovered/shells/e29e25bfafda03c4.html",
+      "../recovered/content/es--update.html",
+      "../recovered/footers/5e4b45eee650f370.html"
+    ]
+  },
+  {
+    "page": "industries/pool-care/index",
+    "fragments": [
+      "../recovered/heads/industries--pool-care.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/industries--pool-care.html",
+      "../recovered/footers/d72f904e02d2c51b.html"
+    ]
+  },
+  {
+    "page": "industries/window-cleaning/index",
+    "fragments": [
+      "../recovered/heads/industries--window-cleaning.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/industries--window-cleaning.html",
+      "../recovered/footers/19456bbea3180d35.html"
+    ]
+  },
+  {
+    "page": "industries/yard-care/index",
+    "fragments": [
+      "../recovered/heads/industries--yard-care.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/industries--yard-care.html",
+      "../recovered/footers/8234866dcf435ef7.html"
+    ]
+  },
+  {
+    "page": "intake/index",
+    "fragments": [
+      "../recovered/heads/intake.html",
+      "../recovered/shells/05045cca24d778ee.html",
+      "../recovered/content/intake.html",
+      "../recovered/footers/4f5bb35c4ff072a3.html"
+    ]
+  },
+  {
+    "page": "lp/get-a-website/index",
+    "fragments": [
+      "../recovered/heads/lp--get-a-website.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/lp--get-a-website.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "lp/phoenix-preview/index",
+    "fragments": [
+      "../recovered/heads/lp--phoenix-preview.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/lp--phoenix-preview.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "pay/index",
+    "fragments": [
+      "../recovered/heads/pay.html",
+      "../recovered/shells/05045cca24d778ee.html",
+      "../recovered/content/pay.html",
+      "../recovered/footers/0759b48d8773e7fd.html"
+    ]
+  },
+  {
+    "page": "pay/thanks/index",
+    "fragments": [
+      "../recovered/heads/pay--thanks.html",
+      "../recovered/shells/05045cca24d778ee.html",
+      "../recovered/content/pay--thanks.html",
+      "../recovered/footers/2ccc2c00a50a4d6e.html"
+    ]
+  },
+  {
+    "page": "portfolio/afterglow-outdoor-lighting/index",
+    "fragments": [
+      "../recovered/heads/portfolio--afterglow-outdoor-lighting.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--afterglow-outdoor-lighting.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/basecoat-floors/index",
+    "fragments": [
+      "../recovered/heads/portfolio--basecoat-floors.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--basecoat-floors.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/brightburrow-wildlife/index",
+    "fragments": [
+      "../recovered/heads/portfolio--brightburrow-wildlife.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--brightburrow-wildlife.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/clearpeak/index",
+    "fragments": [
+      "../recovered/heads/portfolio--clearpeak.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--clearpeak.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/docklight-marine-detail/index",
+    "fragments": [
+      "../recovered/heads/portfolio--docklight-marine-detail.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--docklight-marine-detail.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/earthform-grading/index",
+    "fragments": [
+      "../recovered/heads/portfolio--earthform-grading.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--earthform-grading.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/fieldstone-masonry/index",
+    "fragments": [
+      "../recovered/heads/portfolio--fieldstone-masonry.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--fieldstone-masonry.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/fieldwork-coaching/index",
+    "fragments": [
+      "../recovered/heads/portfolio--fieldwork-coaching.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--fieldwork-coaching.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/good-riddance-junk/index",
+    "fragments": [
+      "../recovered/heads/portfolio--good-riddance-junk.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--good-riddance-junk.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/graft-tree-care/index",
+    "fragments": [
+      "../recovered/heads/portfolio--graft-tree-care.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--graft-tree-care.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/groundwork-coatings/index",
+    "fragments": [
+      "../recovered/heads/portfolio--groundwork-coatings.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--groundwork-coatings.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/happy-yard/index",
+    "fragments": [
+      "../recovered/heads/portfolio--happy-yard.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--happy-yard.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/haulgood/index",
+    "fragments": [
+      "../recovered/heads/portfolio--haulgood.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--haulgood.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/honeycomb-attic/index",
+    "fragments": [
+      "../recovered/heads/portfolio--honeycomb-attic.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--honeycomb-attic.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/jollyglow/index",
+    "fragments": [
+      "../recovered/heads/portfolio--jollyglow.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--jollyglow.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/kiln-hearth-chimney/index",
+    "fragments": [
+      "../recovered/heads/portfolio--kiln-hearth-chimney.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--kiln-hearth-chimney.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/liftline-garage-doors/index",
+    "fragments": [
+      "../recovered/heads/portfolio--liftline-garage-doors.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--liftline-garage-doors.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/lockwell-door-hardware/index",
+    "fragments": [
+      "../recovered/heads/portfolio--lockwell-door-hardware.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--lockwell-door-hardware.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/meridian-chauffeur/index",
+    "fragments": [
+      "../recovered/heads/portfolio--meridian-chauffeur.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--meridian-chauffeur.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/popwave-parties/index",
+    "fragments": [
+      "../recovered/heads/portfolio--popwave-parties.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--popwave-parties.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/red-oak-roofing/index",
+    "fragments": [
+      "../recovered/heads/portfolio--red-oak-roofing.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--red-oak-roofing.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/rinseworks/index",
+    "fragments": [
+      "../recovered/heads/portfolio--rinseworks.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--rinseworks.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/riverstone-basement/index",
+    "fragments": [
+      "../recovered/heads/portfolio--riverstone-basement.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--riverstone-basement.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/slatewash/index",
+    "fragments": [
+      "../recovered/heads/portfolio--slatewash.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--slatewash.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/spraycraft/index",
+    "fragments": [
+      "../recovered/heads/portfolio--spraycraft.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--spraycraft.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/sunday-house-cleaning/index",
+    "fragments": [
+      "../recovered/heads/portfolio--sunday-house-cleaning.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--sunday-house-cleaning.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/switchyard-heating-air/index",
+    "fragments": [
+      "../recovered/heads/portfolio--switchyard-heating-air.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--switchyard-heating-air.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/tileline-bath-tile/index",
+    "fragments": [
+      "../recovered/heads/portfolio--tileline-bath-tile.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--tileline-bath-tile.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/tradeport-supply/index",
+    "fragments": [
+      "../recovered/heads/portfolio--tradeport-supply.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--tradeport-supply.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/undertow-drainage/index",
+    "fragments": [
+      "../recovered/heads/portfolio--undertow-drainage.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--undertow-drainage.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/union-electric/index",
+    "fragments": [
+      "../recovered/heads/portfolio--union-electric.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--union-electric.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "portfolio/vantage-wraps/index",
+    "fragments": [
+      "../recovered/heads/portfolio--vantage-wraps.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/portfolio--vantage-wraps.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "privacy/index",
+    "fragments": [
+      "../recovered/heads/privacy.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/privacy.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "terms/index",
+    "fragments": [
+      "../recovered/heads/terms.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/terms.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  },
+  {
+    "page": "update/index",
+    "fragments": [
+      "../recovered/heads/update.html",
+      "../recovered/shells/05045cca24d778ee.html",
+      "../recovered/content/update.html",
+      "../recovered/footers/528c4ae0bd63339c.html"
+    ]
+  },
+  {
+    "page": "404",
+    "fragments": [
+      "../recovered/heads/404.html",
+      "../recovered/shells/0b8b4b281db0e907.html",
+      "../recovered/content/404.html",
+      "../recovered/footers/44361dd41214bfd8.html"
+    ]
+  }
+]

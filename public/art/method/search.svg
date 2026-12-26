@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none">
+  <defs>
+    <linearGradient id="map" x1="113" y1="52" x2="505" y2="362" gradientUnits="userSpaceOnUse"><stop stop-color="#253d5e"/><stop offset="1" stop-color="#0c192f"/></linearGradient>
+    <linearGradient id="card" x1="362" y1="88" x2="604" y2="334" gradientUnits="userSpaceOnUse"><stop stop-color="#eef7ff"/><stop offset="1" stop-color="#b9d9f8"/></linearGradient>
+    <linearGradient id="ring" x1="189" y1="97" x2="384" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#d5edff"/><stop offset=".45" stop-color="#82c5ff"/><stop offset="1" stop-color="#007dfd"/></linearGradient>
+    <linearGradient id="pin" x1="256" y1="138" x2="311" y2="215" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc28b"/><stop offset="1" stop-color="#ff8c42"/></linearGradient>
+    <clipPath id="mapclip"><rect x="91" y="49" width="419" height="323" rx="19"/></clipPath>
+  </defs>
+  <rect x="99" y="61" width="419" height="323" rx="19" fill="#071223" opacity=".75"/>
+  <rect x="91" y="49" width="419" height="323" rx="19" fill="url(#map)" stroke="#7799c6" stroke-width="1.7"/>
+  <g clip-path="url(#mapclip)">
+    <path d="M99 64l104 22 54-37 88 57 148-27v82l-59 88 26 108h-96l-62-50-94 65-87-32-30-87z" fill="#254669" opacity=".72"/>
+    <path d="M114 195l59-58 64 19 42-54 74 38 17 72-40 52-96 8-78 60-43-52z" fill="#194d7f" opacity=".72"/>
+    <path d="M68 113l157 23 111-13 179-74M70 282l91-82 44-91 32-70M149 400l36-91 103-53 58-85 98-51 85 9M91 339l99-12 124 23 201-61M350 34l-35 70 4 90 56 83 24 107M473 49l-23 101 13 106-8 121" stroke="#7297c2" stroke-width="8" stroke-linecap="round" opacity=".54"/>
+    <path d="M68 113l157 23 111-13 179-74M70 282l91-82 44-91 32-70M149 400l36-91 103-53 58-85 98-51 85 9M91 339l99-12 124 23 201-61M350 34l-35 70 4 90 56 83 24 107M473 49l-23 101 13 106-8 121" stroke="#0c192f" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    <path d="M60 220l105 36 81-26 80-52 89 38 109-22" stroke="#5badeb" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M121 58l48 42m47 182l-18 34m212-177 46 27m-28 137 57 15" stroke="#52749d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Abstract result stack: no ranking or traffic claim. -->
+  <rect x="395" y="104" width="230" height="233" rx="18" fill="#061121" opacity=".8" transform="translate(7 8)"/>
+  <rect x="395" y="104" width="230" height="233" rx="18" fill="url(#card)" stroke="#ecf7ff" stroke-width="1.5"/>
+  <rect x="412" y="123" width="196" height="40" rx="10" fill="#fff"/>
+  <circle cx="435" cy="143" r="8" stroke="#0c192f" stroke-width="2.7"/><path d="M441 149l6 6m12-12h126" stroke="#7994b1" stroke-width="4" stroke-linecap="round"/>
+  <rect x="412" y="178" width="196" height="61" rx="9" fill="#fff"/>
+  <rect x="424" y="189" width="41" height="39" rx="6" fill="#007dfd"/>
+  <path d="M436 207l8-8 8 8v9h-5v-6h-6v6h-5z" fill="#fff"/>
+  <path d="M477 197h112m-112 11h76m-76 12h93" stroke="#92abc7" stroke-width="5" stroke-linecap="round"/>
+  <rect x="412" y="251" width="196" height="61" rx="9" fill="#f8fcff"/>
+  <rect x="424" y="263" width="41" height="37" rx="6" fill="#c7daf0"/>
+  <path d="M477 269h106m-106 12h67m-67 11h98" stroke="#9bb2cb" stroke-width="5" stroke-linecap="round"/>
+  <!-- Real optical hierarchy: magnifier is the hero, map remains readable. -->
+  <path d="M344 269l61 61" stroke="#071121" stroke-width="32" stroke-linecap="round" opacity=".75"/>
+  <path d="M344 267l61 61" stroke="#007dfd" stroke-width="24" stroke-linecap="round"/>
+  <path d="M351 274l44 44" stroke="#9acfff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="272" cy="183" r="106" fill="#0c192f" fill-opacity=".46" stroke="#071326" stroke-width="24"/>
+  <circle cx="272" cy="183" r="105" fill="#007dfd" fill-opacity=".09" stroke="url(#ring)" stroke-width="16"/>
+  <path d="M197 153a80 80 0 0147-43" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <path d="M272 132c-24 0-43 18-43 40 0 30 43 68 43 68s43-38 43-68c0-22-19-40-43-40z" fill="#0a1929" opacity=".65" transform="translate(3 5)"/>
+  <path d="M272 132c-24 0-43 18-43 40 0 30 43 68 43 68s43-38 43-68c0-22-19-40-43-40z" fill="url(#pin)" stroke="#ffd8b5" stroke-width="2"/>
+  <circle cx="272" cy="173" r="15" fill="#0c192f"/>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none">
+  <defs>
+    <linearGradient id="shell" x1="83" y1="42" x2="590" y2="375" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#314e74"/><stop offset=".46" stop-color="#172c48"/><stop offset="1" stop-color="#0a162b"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="118" y1="123" x2="536" y2="342" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102d55"/><stop offset="1" stop-color="#0b1932"/>
+    </linearGradient>
+    <linearGradient id="azure" x1="312" y1="131" x2="493" y2="285" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#acd9ff"/><stop offset=".38" stop-color="#158dff"/><stop offset="1" stop-color="#0044bd"/>
+    </linearGradient>
+    <linearGradient id="azureSide" x1="372" y1="170" x2="510" y2="289" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0455b6"/><stop offset="1" stop-color="#08316d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="457" y1="172" x2="509" y2="231" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd6b0"/><stop offset=".52" stop-color="#ff9d50"/><stop offset="1" stop-color="#ee6021"/>
+    </linearGradient>
+    <linearGradient id="white" x1="460" y1="249" x2="640" y2="382" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c7dcf1"/>
+    </linearGradient>
+    <linearGradient id="blueChip" x1="475" y1="289" x2="529" y2="347" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4aa8ff"/><stop offset="1" stop-color="#0067e5"/>
+    </linearGradient>
+  </defs>
+  <!-- A precision studio artboard with a real material hierarchy. -->
+  <rect x="82" y="61" width="505" height="316" rx="24" fill="#081322" opacity=".85"/>
+  <rect x="74" y="48" width="505" height="316" rx="24" fill="url(#shell)" stroke="#6685b1" stroke-width="1.5"/>
+  <path d="M96 48h460a23 23 0 0 1 23 23v34H74V71a23 23 0 0 1 22-23Z" fill="#192d49"/>
+  <path d="M74 105h505" stroke="#6b8cb8" stroke-opacity=".35"/>
+  <path d="M96 63h26a7 7 0 0 1 7 7v13H89V70a7 7 0 0 1 7-7Z" fill="#23486e"/>
+  <path d="m101 78 8-10 8 10-8 6-8-6Z" fill="#9acfff"/>
+  <path d="M147 75h105m11 0h44" stroke="#91afdb" stroke-width="4" stroke-linecap="round" opacity=".42"/>
+  <rect x="510" y="65" width="46" height="17" rx="8.5" stroke="#92b5e5" stroke-opacity=".6"/>
+  <path d="M520 73.5h26" stroke="#90bafa" stroke-width="2" stroke-linecap="round"/>
+  <!-- Inner artboard: layout design, type and a distinctive abstract sculpture. -->
+  <rect x="96" y="120" width="461" height="221" rx="12" fill="#eef5ff"/>
+  <rect x="105" y="129" width="443" height="203" rx="9" fill="url(#ink)"/>
+  <g stroke="#779bcd" stroke-opacity=".215" stroke-width="1">
+    <path d="M126 145v171m197-171v171m202-171v171M126 145h399M126 316h399" stroke-dasharray="4 5"/>
+    <path d="M323 145h202v171H323z"/>
+  </g>
+  <!-- Hand-drawn type sample: Aa, without using a poorly rendered font or logo. -->
+  <g fill="#f1f7ff">
+    <path d="m143 238 38-76h20l39 76h-21l-9-19h-38l-9 19h-20Zm37-35h22l-11-25-11 25Z"/>
+    <path d="M288 188v50h-17v-6c-4 5-11 8-18 8-14 0-24-11-24-27s10-27 24-27c7 0 14 3 18 8v-6h17Zm-29 13c-7 0-12 5-12 12s5 12 12 12c8 0 13-5 13-12s-5-12-13-12Z"/>
+  </g>
+  <rect x="143" y="257" width="140" height="6" rx="3" fill="#8fc5ff" opacity=".85"/>
+  <rect x="143" y="270" width="120" height="5" rx="2.5" fill="#6c91be" opacity=".62"/>
+  <rect x="143" y="283" width="96" height="5" rx="2.5" fill="#6c91be" opacity=".45"/>
+  <rect x="143" y="300" width="75" height="17" rx="5" fill="#ff8c42"/>
+  <path d="M153 308.5h47" stroke="#0a1931" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Large dimensional ribbon: the brand language designed in the canvas. -->
+  <ellipse cx="426" cy="304" rx="91" ry="14" fill="#071525" opacity=".6"/>
+  <path d="m354 186 85-49 70 40-17 25-53-30-65 37-20-23Z" fill="url(#azureSide)"/>
+  <path d="m346 177 91-52 77 44-17 27-60-35-70 40-21-24Z" fill="url(#azure)" stroke="#a3d4ff" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="m346 177 21 24 70 42 60-35 17 27-77 45-91-52v-51Z" fill="url(#azureSide)"/>
+  <path d="m346 177 91 53 60-34 17 25-77 45-91-53v-36Z" fill="url(#azure)" stroke="#6aafff" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M437 230v36" stroke="#b6e2ff" stroke-opacity=".5" stroke-width="1.2"/>
+  <ellipse cx="482" cy="190" rx="31" ry="31" fill="#081b38" opacity=".68" transform="translate(5 7)"/>
+  <circle cx="482" cy="190" r="30" fill="url(#orange)" stroke="#ffd8bd" stroke-width="1.5"/>
+  <path d="M462 181a23 23 0 0 1 28-12" stroke="#fff2d4" stroke-width="2.4" stroke-linecap="round" opacity=".82"/>
+  <!-- Artboard selection handles and a floating precision colour palette. -->
+  <g fill="#a9d5ff" opacity=".75"><rect x="320" y="142" width="6" height="6" rx="1"/><rect x="522" y="142" width="6" height="6" rx="1"/><rect x="320" y="313" width="6" height="6" rx="1"/><rect x="522" y="313" width="6" height="6" rx="1"/></g>
+  <rect x="464" y="257" width="176" height="126" rx="16" fill="#051122" opacity=".86" transform="translate(5 8)"/>
+  <rect x="464" y="257" width="176" height="126" rx="16" fill="url(#white)" stroke="#d6e8ff" stroke-width="1.8"/>
+  <path d="M482 276h87" stroke="#506c92" stroke-width="4" stroke-linecap="round"/>
+  <path d="M482 285h49" stroke="#849eba" stroke-width="3" stroke-linecap="round"/>
+  <rect x="480" y="296" width="43" height="46" rx="7" fill="url(#blueChip)"/>
+  <rect x="530" y="296" width="43" height="46" rx="7" fill="#0b1e39"/>
+  <rect x="580" y="296" width="43" height="46" rx="7" fill="url(#orange)"/>
+  <path d="M483 355h35m15 0h35m15 0h35" stroke="#6c88a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M483 365h23m27 0h23m27 0h23" stroke="#a5b9d0" stroke-width="3" stroke-linecap="round"/>
+</svg>
